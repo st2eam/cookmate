@@ -3,7 +3,8 @@ import Taro, { useRouter } from '@tarojs/taro';
 import type { ReactNode } from 'react';
 import ButtonBase from '../../../components/beui/ButtonBase';
 import { catalogRoute, openRecipeEntry } from '../../../features/recipes/routes';
-import { getEntry, type EntryLink, type EntrySection } from '../../entries';
+import { useRecipeResource } from '../../../features/recipes/useRecipeResource';
+import type { EntryLink, EntrySection } from '../../entries';
 import './index.css';
 
 function LinkedText({ text, links }: { text: string; links?: EntryLink[] }) {
@@ -94,16 +95,18 @@ function returnToPreviousPage() {
 
 export default function DetailPage() {
   const { params } = useRouter();
-  const entry = typeof params.id === 'string' ? getEntry(params.id) : undefined;
+  const id = typeof params.id === 'string' ? params.id : '';
+  const { result, retry } = useRecipeResource('entry', id);
+  const entry = result.status === 'ready' ? result.data : null;
 
   return (
     <View className="cookmate-surface">
       <View className="detail">
+        {process.env.TARO_ENV === 'h5' && id && (entry || result.status !== 'ready') && (
+          <View className="detail-back"><ButtonBase variant="ghost" onClick={returnToPreviousPage}>返回</ButtonBase></View>
+        )}
         {entry ? (
           <>
-            {process.env.TARO_ENV === 'h5' ? (
-              <View className="detail-back"><ButtonBase variant="ghost" onClick={returnToPreviousPage}>返回</ButtonBase></View>
-            ) : null}
             <View className="detail-title" ariaRole="heading"><LinkedText text={entry.name} links={entry.titleLinks} /></View>
             {entry.sections.map((section, index) => {
               const previous = entry.sections[index - 1];
@@ -132,6 +135,13 @@ export default function DetailPage() {
               <Text className="detail-muted" userSelect>CookLikeHOC · {entry.source.path}</Text>
             </View>
           </>
+        ) : id && result.status === 'loading' ? (
+          <View className="detail-empty"><Text className="detail-muted" ariaRole="status">正在加载详情…</Text></View>
+        ) : result.status === 'error' ? (
+          <View className="detail-empty">
+            <Text className="detail-title" ariaRole="heading">详情加载失败</Text>
+            <ButtonBase onClick={retry}>重试</ButtonBase>
+          </View>
         ) : (
           <View className="detail-empty">
             <Text className="detail-title" ariaRole="heading">找不到这条菜谱</Text>

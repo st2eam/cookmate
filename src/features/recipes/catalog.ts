@@ -1,13 +1,15 @@
-import catalog from '../../data/generated/catalog.json';
-
-type CatalogRecipe = (typeof catalog.recipes)[number];
-const recipeNameCounts = new Map<string, number>();
-for (const { name } of catalog.recipes) {
-  recipeNameCounts.set(name, (recipeNameCounts.get(name) ?? 0) + 1);
+interface CatalogRecipe {
+  id: string;
+  categoryId: string;
+  name: string;
+  aliases: string[];
+  ingredientNames: string[];
 }
 
-export function recipeDisplayName({ name, aliases }: CatalogRecipe) {
-  return (recipeNameCounts.get(name) ?? 0) > 1 ? (aliases[0] ?? name) : name;
+export interface CatalogData {
+  schemaVersion: number;
+  categories: { id: string; name: string }[];
+  recipes: CatalogRecipe[];
 }
 
 interface CatalogQuery {
@@ -19,28 +21,35 @@ function normalize(value: string) {
   return value.normalize('NFKC').trim().toLowerCase();
 }
 
-export function listCategories() {
-  return catalog.categories;
-}
-
-export function searchRecipes({ categoryId, keyword = '' }: CatalogQuery = {}) {
-  const query = normalize(keyword);
-  const rows = categoryId
-    ? catalog.recipes.filter((recipe) => recipe.categoryId === categoryId)
-    : catalog.recipes;
-
-  if (!query) return rows;
-
-  const byName: typeof rows = [];
-  const byAlias: typeof rows = [];
-  const byIngredient: typeof rows = [];
-  const matches = (value: string) => normalize(value).includes(query);
-
-  for (const recipe of rows) {
-    if (matches(recipe.name)) byName.push(recipe);
-    else if (recipe.aliases.some(matches)) byAlias.push(recipe);
-    else if (recipe.ingredientNames.some(matches)) byIngredient.push(recipe);
+export function createCatalog({ categories, recipes }: CatalogData) {
+  const recipeNames = new Map<string, number>();
+  for (const { name } of recipes) {
+    recipeNames.set(name, (recipeNames.get(name) ?? 0) + 1);
   }
 
-  return [...byName, ...byAlias, ...byIngredient];
+  const namesById = new Map(recipes.map(({ id, name, aliases }) => [
+    id, (recipeNames.get(name) ?? 0) > 1 ? (aliases[0] ?? name) : name,
+  ]));
+
+  function searchRecipes({ categoryId, keyword = '' }: CatalogQuery = {}) {
+    const query = normalize(keyword);
+    const rows = categoryId ? recipes.filter((recipe) => recipe.categoryId === categoryId) : recipes;
+
+    if (!query) return rows;
+
+    const byName: CatalogRecipe[] = [];
+    const byAlias: CatalogRecipe[] = [];
+    const byIngredient: CatalogRecipe[] = [];
+    const matches = (value: string) => normalize(value).includes(query);
+
+    for (const recipe of rows) {
+      if (matches(recipe.name)) byName.push(recipe);
+      else if (recipe.aliases.some(matches)) byAlias.push(recipe);
+      else if (recipe.ingredientNames.some(matches)) byIngredient.push(recipe);
+    }
+
+    return [...byName, ...byAlias, ...byIngredient];
+  }
+
+  return { categories, namesById, searchRecipes };
 }

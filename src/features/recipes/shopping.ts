@@ -1,6 +1,3 @@
-import shopping from '../../data/generated/shopping.json';
-import { recipeDisplayName, searchRecipes } from './catalog';
-
 interface IngredientUse {
   name: string;
   archiveId?: string;
@@ -24,8 +21,10 @@ interface IngredientGroup {
   uses: DishUse[];
 }
 
-const recipes = new Map(searchRecipes().map((recipe) => [recipe.id, recipe]));
-const entries: Record<string, IngredientUse[]> = shopping.entries;
+export interface ShoppingData {
+  schemaVersion: number;
+  entries: Record<string, IngredientUse[]>;
+}
 
 function normalizeIngredient(name: string) {
   return name.normalize('NFKC').replace(/\s+/g, '').toLowerCase();
@@ -54,18 +53,22 @@ export function formatIngredientAmount(use: IngredientUse) {
 
 export function validShoppingSelection(value: unknown) {
   if (!Array.isArray(value)) return [];
-  return [...new Set(value.filter((id): id is string => typeof id === 'string' && recipes.has(id)))];
+  return [...new Set(value.filter((id): id is string => typeof id === 'string'))];
 }
 
-export function getShoppingList(selectedIds: readonly string[]) {
-  const dishes = [...new Set(selectedIds)].flatMap((id) => {
-    const recipe = recipes.get(id);
-    return recipe ? [{ id, name: recipeDisplayName(recipe) }] : [];
+export function getShoppingList(
+  selectedIds: readonly string[],
+  namesById: ReadonlyMap<string, string>,
+  entries?: ShoppingData['entries'],
+) {
+  const dishes = selectedIds.flatMap((id) => {
+    const name = namesById.get(id);
+    return name === undefined ? [] : [{ id, name }];
   });
   const groups = new Map<string, IngredientGroup>();
 
   for (const dish of dishes) {
-    for (const use of entries[dish.id] ?? []) {
+    for (const use of entries?.[dish.id] ?? []) {
       const name = normalizeIngredient(use.name);
       // These generic names identify a preparation within a dish.
       const key = use.archiveId ?? (/^(?:固形物|汤汁|酱汁|调料|肉馅)$/.test(name) ? `${dish.id}:${name}` : name);

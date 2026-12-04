@@ -4,16 +4,14 @@ import { useEffect, useMemo, useState } from 'react';
 import ButtonBase from '../../components/beui/ButtonBase';
 import Input from '../../components/beui/Input';
 import Tabs from '../../components/beui/Tabs';
-import { listCategories, recipeDisplayName, searchRecipes } from '../../features/recipes/catalog';
+import { createCatalog } from '../../features/recipes/catalog';
 import { openRecipeEntry } from '../../features/recipes/routes';
 import { getShoppingList, validShoppingSelection } from '../../features/recipes/shopping';
+import { useRecipeResource } from '../../features/recipes/useRecipeResource';
 import ShoppingList from './ShoppingList';
 import './index.css';
 
 const pageSize = 24;
-const categories = listCategories();
-const categoryTabs = [{ id: '', name: '全部' }, ...categories];
-const categoryNames = new Map(categories.map(({ id, name }) => [id, name]));
 const storageKey = 'cookmate.shopping.selection.v1';
 
 function restoreSelection() {
@@ -31,9 +29,17 @@ export default function CatalogPage() {
   const [selected, setSelected] = useState(restoreSelection);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
-  const sheetVisible = pageVisible && sheetOpen && selected.length > 0;
-  const results = useMemo(() => searchRecipes({ categoryId, keyword }), [categoryId, keyword]);
-  const shopping = useMemo(() => getShoppingList(selected), [selected]);
+  const { result: catalogResult, retry: retryCatalog } = useRecipeResource('catalog');
+  const catalogData = catalogResult.status === 'ready' ? catalogResult.data : undefined;
+  const catalog = useMemo(() => catalogData && createCatalog(catalogData), [catalogData]);
+  const categoryNames = useMemo(() => new Map(catalog?.categories.map(({ id, name }) => [id, name])), [catalog]);
+  const results = useMemo(() => catalog?.searchRecipes({ categoryId, keyword }) ?? [], [catalog, categoryId, keyword]);
+  const hasSelection = selected.some((id) => catalog?.namesById.has(id));
+  const { result: shoppingResult, retry: retryShopping } = useRecipeResource('shopping', '', hasSelection);
+  const shoppingEntries = shoppingResult.status === 'ready' ? shoppingResult.data.entries : undefined;
+  const shopping = useMemo(() =>
+    catalog && getShoppingList(selected, catalog.namesById, shoppingEntries), [selected, catalog, shoppingEntries]);
+  const sheetVisible = pageVisible && sheetOpen && hasSelection;
   const selectedIds = useMemo(() => new Set(selected), [selected]);
 
   useDidShow(() => setPageVisible(true));
@@ -57,7 +63,7 @@ export default function CatalogPage() {
 
   function removeRecipe(id: string) {
     setSelected((current) => current.filter((recipeId) => recipeId !== id));
-    if (selected.length === 1) setSheetOpen(false);
+    if (shopping?.dishes.length === 1) setSheetOpen(false);
   }
 
   async function openEntry(id: string) {
@@ -80,18 +86,26 @@ export default function CatalogPage() {
     <>
       {process.env.TARO_ENV === 'weapp' ? <PageMeta pageStyle={sheetVisible ? 'overflow: hidden;' : ''} /> : null}
       <View className="cookmate-surface">
-        <View className={`catalog${selected.length ? ' catalog--shopping' : ''}`} ariaHidden={process.env.TARO_ENV === 'weapp' && sheetVisible}>
+        <View className={`catalog${hasSelection ? ' catalog--shopping' : ''}`} ariaHidden={process.env.TARO_ENV === 'weapp' && sheetVisible}>
           <View className="catalog-header">
             <Text className="catalog-title" ariaRole="heading">菜谱</Text>
             <Input value={keyword} placeholder="搜索菜名或食材" onChange={updateKeyword} />
           </View>
 
-          <Tabs label="菜谱分类" value={categoryId} items={categoryTabs} onChange={selectCategory} />
+          {catalog && (
+            <Tabs label="菜谱分类" value={categoryId}
+              items={[{ id: '', name: '全部' }, ...catalog.categories]} onChange={selectCategory} />
+          )}
 
-          {results.length ? (
+          {!catalog ? (
+            <View className="catalog-empty">
+              <Text ariaRole="status">{catalogResult.status === 'error' ? '菜谱加载失败' : '正在加载菜谱…'}</Text>
+              {catalogResult.status === 'error' && <ButtonBase onClick={retryCatalog}>重试</ButtonBase>}
+            </View>
+          ) : results.length ? (
             <View className="catalog-results">
               {results.slice(0, visibleCount).map((recipe) => {
-                const name = recipeDisplayName(recipe);
+                const name = catalog.namesById.get(recipe.id) ?? recipe.name;
                 const checked = selectedIds.has(recipe.id);
                 return (
                   <View className="catalog-row" key={recipe.id}>
@@ -124,13 +138,17 @@ export default function CatalogPage() {
           )}
         </View>
 
-        <ShoppingList
-          list={shopping}
-          open={sheetVisible}
-          onOpenChange={setSheetOpen}
-          onRemove={removeRecipe}
-          onOpenEntry={(id) => void openEntry(id)}
-        />
+        {shopping && (
+          <ShoppingList
+            list={shopping}
+            ingredientsStatus={shoppingResult.status}
+            open={sheetVisible}
+            onOpenChange={setSheetOpen}
+            onRemove={removeRecipe}
+            onOpenEntry={(id) => void openEntry(id)}
+            onRetry={retryShopping}
+          />
+        )}
       </View>
     </>
   );

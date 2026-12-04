@@ -122,10 +122,10 @@ const categoryOrder = new Map(categoryIndex.map(({ id }, index) => [id, index]))
 catalog.sort((a, b) => categoryOrder.get(a.categoryId) - categoryOrder.get(b.categoryId) ||
   (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 
-await writeJson('src/data/generated/catalog.json', { ...metadata, categories: categoryIndex, recipes: catalog });
-await writeJson('src/data/generated/shopping.json', { ...metadata, entries: buildShoppingIndex(details) });
-await writeJson('src/package-recipe/data/recipes.json', { ...metadata, entries: details });
-await writeJson('src/package-recipe/data/ingredients.json', { ...metadata, entries: ingredients });
+await writeJson('data/recipes/catalog.json', { ...metadata, categories: categoryIndex, recipes: catalog });
+await writeJson('data/recipes/shopping.json', { ...metadata, entries: buildShoppingIndex(details) });
+await writeJson('data/recipes/recipes.json', { ...metadata, entries: details });
+await writeJson('data/recipes/ingredients.json', { ...metadata, entries: ingredients });
 await writeJson('scripts/import-recipes/import-report.json', {
   commit, recipes: catalog.length, ingredientArchives: Object.keys(ingredients).length,
   entriesWithoutMethod, issues,

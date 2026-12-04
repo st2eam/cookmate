@@ -1,14 +1,14 @@
 # Cookmate 项目指南
 
-Cookmate 使用 Taro、React 和 TypeScript，从同一套源码构建微信小程序和 H5。菜谱数据由 CookLikeHOC 的 Markdown 离线生成，目录、搜索和详情可以使用本地数据。
+Cookmate 使用 Taro、React 和 TypeScript，从同一套源码构建微信小程序和 H5。菜谱数据由 CookLikeHOC 的 Markdown 离线生成，再发布到服务端供客户端按需读取。
 
 ## 架构与模块
 
 ### 架构选型
 
-保持一个按菜谱功能组织的 Taro 应用，分别构建微信小程序和 H5。菜谱数据按快照随各端产物发布，分类、搜索和详情在客户端读取本地数据。CloudBase 暂承担微信端的云能力初始化，后续在有明确的在线数据需求时再决定云端职责。
+保持一个按菜谱功能组织的 Taro 应用，分别构建微信小程序和 H5。两端从同一份快照生成服务端产物。微信小程序用 CloudBase 云函数，H5 用站点同源的静态 JSON。目录加载后在客户端执行分类和搜索。
 
-当前代码已具备离线导入、分类浏览、关键词搜索、菜谱与配料详情，以及微信云初始化。 [Archify 架构图](.archify/architecture-cookmate-20261204-132530/cookmate.html)
+当前代码支持离线导入、在线加载、分类浏览、关键词搜索、食材清单及菜谱与配料详情。
 
 ### 模块与依赖方向
 
@@ -16,11 +16,13 @@ Cookmate 使用 Taro、React 和 TypeScript，从同一套源码构建微信小�
 | --- | --- |
 | `scripts/import-recipes/` | `parse.mjs` 解析 CookLikeHOC 的 Markdown 及内部引用。`import.mjs` 读取上游 Git 快照、生成稳定 ID、输出目录索引和详情 JSON。导入阶段集中处理上游格式差异。 |
 | `src/pages/catalog/` | 处理分类选择、关键词输入、结果展示和页面跳转。页面持有分类与关键词状态，选中结果时将菜谱 `id` 交给详情路由。 |
-| `src/features/recipes/catalog.ts` | 目录与搜索的共享查询模块。提供 `listCategories()` 和 `searchRecipes({ categoryId, keyword })`，只读取 `src/data/generated/catalog.json`。分类和关键词同时生效，匹配顺序为菜名、别名、配料，同级沿用目录顺序。 |
-| `src/package-recipe/` | `pages/detail/index.tsx` 按路由 `id` 展示详情。`entries.ts` 提供 `getEntry(id)`，只在包内读取菜谱和配料 JSON。用条目的 `type` 区分展示内容，配料内部链接沿用同一详情入口。 |
+| `src/features/recipes/catalog.ts` | 用返回的目录数据构建分类和搜索入口。分类和关键词同时生效，匹配顺序为菜名、别名、配料，同级沿用目录顺序。 |
+| `src/features/recipes/useRecipeResource.ts` | 按平台选择云函数或同源 JSON，负责加载状态、会话内缓存和重试。 |
+| `src/package-recipe/` | `pages/detail/index.tsx` 按路由 `id` 获取详情，按条目 `type` 区分渲染。配料内部链接沿用同一详情入口。 |
+| `scripts/package-recipe-data.mjs`、`server/recipe-data/` | 校验并打包目录、食材清单和详情快照。H5 按条目发布 JSON，微信小程序由只读云函数按资源返回数据。 |
 | `src/app.tsx`、`src/app.config.ts` | 应用入口负责微信云初始化，路由配置负责页面注册和分包。菜谱查询模块保持纯 TypeScript，可在两端直接复用。 |
 
-页面依赖对应的查询入口，查询入口依赖本地 JSON。离线导入器只通过生成文件向运行时提供数据。目录到详情的边界是路由参数 `id`，主入口只加载目录索引，详情数据由详情入口加载。
+页面首次打开时加载目录，选择菜品时加载食材清单索引，进入详情时按路由参数 `id` 加载单条数据。
 
 ### 数据契约与双端加载
 
@@ -30,7 +32,7 @@ Cookmate 使用 Taro、React 和 TypeScript，从同一套源码构建微信小�
 
 ### 模式选用
 
-- 本阶段用函数表达目录查询和详情读取。搜索词变化时复用查询逻辑。有两种需要切换的实际算法时，再评估 Strategy。有本地和云端等多个实际读取来源时，再评估共享的数据读取接口。
+- 搜索词变化时复用目录查询逻辑。页面共用数据读取入口，按平台选择服务器请求方式。
 - 调整模块时用删除测试判断接口是否让多个调用方少承担复杂度。涉及系统选型或新增模式时，分别依据本项目的部署、数据一致性和实际变化点说明原因。 [模块设计](.agents/skills/codebase-design/SKILL.md) · [架构选型](.agents/skills/arch-identify/SKILL.md) · [模式选用](.agents/skills/gof-identify/SKILL.md)
 
 ## UI 实现
@@ -42,9 +44,9 @@ Cookmate 使用 Taro、React 和 TypeScript，从同一套源码构建微信小�
 
 ## 数据与运行入口
 
-- `scripts/import-recipes/` 负责 Git 快照读取、Markdown 解析和数据生成。`src/data/generated/` 保存目录索引，`src/package-recipe/data/` 保存详情和配料档案。用导入脚本更新生成文件，并保留菜谱 ID、来源和快照一致性。
+- `scripts/import-recipes/` 负责 Git 快照读取、Markdown 解析和数据生成。`data/recipes/` 保存目录、食材清单、菜谱详情和配料档案。用导入脚本更新生成文件，并保留菜谱 ID、来源和快照一致性。
 - `src/app.config.ts` 管理页面和小程序分包。按实际访问路径和构建体积决定分包，目录命名本身不会创建分包。
-- 微信云初始化在 `src/app.tsx` 的应用启动入口，目标环境从 `.cloudbase/project.json` 读取。云调用与菜谱本地查询分别保持各自的依赖边界。
+- 微信云初始化在 `src/app.tsx` 的应用启动入口，目标环境从 `.cloudbase/project.json` 读取。H5 自动部署服务端 JSON，微信云函数更新方式见 [项目说明](README.md)。
 
 ## 开发与验证
 

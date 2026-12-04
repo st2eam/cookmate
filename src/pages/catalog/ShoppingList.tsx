@@ -6,25 +6,31 @@ import './shopping.css';
 
 interface ShoppingListProps {
   list: ReturnType<typeof getShoppingList>;
+  ingredientsStatus: 'loading' | 'error' | 'ready';
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onRemove: (id: string) => void;
   onOpenEntry: (id: string) => void;
+  onRetry: () => void;
 }
 
-export default function ShoppingList({ list, open, onOpenChange, onRemove, onOpenEntry }: ShoppingListProps) {
+export default function ShoppingList({
+  list, ingredientsStatus, open, onOpenChange, onRemove, onOpenEntry, onRetry,
+}: ShoppingListProps) {
   const { dishes, ingredients, preview } = list;
   if (!dishes.length) return null;
 
   const summary = preview.map(({ name, use }) =>
     `${name} ${formatIngredientAmount(use)}${use.basis ? `／${use.basis}` : ''}`).join(' · ');
+  const count = `已选 ${dishes.length} 道菜`;
+  const ingredientCount = ingredientsStatus === 'ready' ? ` · ${ingredients.length} 种食材` : '';
 
   return (
     <>
       <View className="shopping-bar" ariaHidden={process.env.TARO_ENV === 'weapp' && open}>
         <View className="shopping-bar__summary" ariaRole="status">
           <Text className="shopping-bar__title">
-            {dishes.length === 1 ? dishes[0].name : `已选 ${dishes.length} 道菜 · ${ingredients.length} 种食材`}
+            {dishes.length === 1 ? dishes[0].name : count + ingredientCount}
           </Text>
           {summary ? <Text className="shopping-bar__preview">{summary}</Text> : null}
         </View>
@@ -70,7 +76,15 @@ export default function ShoppingList({ list, open, onOpenChange, onRemove, onOpe
               </View>
             ))}
           </View>
-          {!ingredients.length ? <Text className="shopping-list__empty">所选菜品的来源未列出食材。</Text> : null}
+          {ingredientsStatus === 'loading' && <Text className="shopping-list__empty" ariaRole="status">正在加载食材…</Text>}
+          {ingredientsStatus === 'error' && (
+            <View className="shopping-list__empty shopping-list__retry">
+              <Text ariaRole="status">食材加载失败</Text>
+              <ButtonBase onClick={onRetry}>重试</ButtonBase>
+            </View>
+          )}
+          {ingredientsStatus === 'ready' && !ingredients.length &&
+            <Text className="shopping-list__empty">所选菜品的来源未列出食材。</Text>}
         </View>
       </BottomSheet>
     </>

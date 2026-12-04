@@ -1,6 +1,3 @@
-import recipes from './data/recipes.json';
-import ingredients from './data/ingredients.json';
-
 export interface EntryLink {
   label: string;
   targetId?: string;
@@ -23,7 +20,7 @@ export interface EntrySection {
   blocks: EntryBlock[];
 }
 
-interface Entry {
+interface BaseEntry {
   id: string;
   name: string;
   titleLinks?: EntryLink[];
@@ -31,14 +28,7 @@ interface Entry {
   source: { path: string; url: string };
 }
 
-type Recipe = Entry & { type: 'recipe'; hasMethod: boolean };
-type Ingredient = Entry & { type: 'ingredient'; componentsStatus: 'partially-documented' | 'undisclosed' };
+type Recipe = BaseEntry & { type: 'recipe'; hasMethod: boolean };
+type Ingredient = BaseEntry & { type: 'ingredient'; componentsStatus: 'partially-documented' | 'undisclosed' };
 
-const recipeEntries = recipes.entries as Record<string, Recipe>;
-const ingredientEntries = ingredients.entries as Record<string, Ingredient>;
-
-export function getEntry(id: string): Recipe | Ingredient | undefined {
-  if (Object.prototype.hasOwnProperty.call(recipeEntries, id)) return recipeEntries[id];
-  if (Object.prototype.hasOwnProperty.call(ingredientEntries, id)) return ingredientEntries[id];
-  return undefined;
-}
+export type Entry = Recipe | Ingredient;
