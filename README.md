@@ -15,7 +15,7 @@ npm run build:h5
 
 ## H5 自动部署
 
-推送到 `main` 后，GitHub Actions 会安装锁定的依赖、检查 TypeScript 并构建 H5，再将 `dist/h5/` 发布到 [GitHub Pages](https://st2eam.github.io/cookmate/)。构建会把同一份菜谱快照发布为 `recipe-data/v1/` 下的静态 JSON。可在仓库的 [Actions](https://github.com/st2eam/cookmate/actions/workflows/deploy-h5.yml) 查看部署结果，也可选择 `main` 手动运行。
+推送到 `main` 后，H5 源码、构建配置或菜谱数据的变更会触发部署。GitHub Actions 在缓存未命中时安装依赖、检查 TypeScript 并构建 H5。仅更新菜谱数据时，流程优先复用已验证的前端产物，并重新打包当前提交的菜谱快照。可在仓库的 [Actions](https://github.com/st2eam/cookmate/actions/workflows/deploy-h5.yml) 手动运行或查看发布结果，也可直接打开 [H5 站点](https://st2eam.github.io/cookmate/)。
 
 如果在其他仓库复用此流程，先在仓库的 **Settings → Pages → Build and deployment** 中将 **Source** 设为 **GitHub Actions**。
 

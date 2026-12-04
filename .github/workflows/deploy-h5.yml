@@ -3,6 +3,17 @@ name: Deploy H5 to GitHub Pages
 on:
   push:
     branches: [main]
+    paths:
+      - '.github/workflows/deploy-h5.yml'
+      - '.cloudbase/project.json'
+      - 'src/**'
+      - 'config/**'
+      - 'data/recipes/**'
+      - 'scripts/package-recipe-data.mjs'
+      - 'babel.config.cjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
   workflow_dispatch:
 
 permissions: {}
@@ -21,16 +32,33 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Restore validated frontend
+        id: frontend
+        uses: actions/cache/restore@v5
+        with:
+          path: dist/h5
+          key: h5-frontend-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.github/workflows/deploy-h5.yml', '.cloudbase/project.json', 'src/**', 'config/**', 'babel.config.cjs', 'package.json', 'package-lock.json', 'tsconfig.json') }}
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
-          cache: npm
+          cache: ${{ steps.frontend.outputs.cache-hit != 'true' && 'npm' || '' }}
       - name: Install dependencies
-        run: npm ci --registry=https://registry.npmjs.org
+        if: steps.frontend.outputs.cache-hit != 'true'
+        run: npm ci --registry=https://registry.npmjs.org --prefer-offline --no-audit --no-fund
       - name: Check TypeScript
+        if: steps.frontend.outputs.cache-hit != 'true'
         run: npm run typecheck
-      - name: Build H5
-        run: npm run build:h5
+      - name: Build H5 frontend
+        if: steps.frontend.outputs.cache-hit != 'true'
+        run: npm run build:h5:frontend
+      - name: Save validated frontend
+        if: steps.frontend.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: dist/h5
+          key: ${{ steps.frontend.outputs.cache-primary-key }}
+      - name: Package current recipe snapshot
+        run: node scripts/package-recipe-data.mjs h5
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
