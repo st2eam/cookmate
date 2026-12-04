@@ -1,0 +1,95 @@
+.catalog {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 760PX;
+  margin: 0 auto;
+  padding: 40px 36px 56px;
+}
+
+.catalog-header {
+  margin-bottom: 20px;
+}
+
+.catalog-title {
+  display: block;
+  margin-bottom: 28px;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.catalog-results {
+  margin-top: 8px;
+}
+
+.catalog-row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1PX solid var(--beui-border);
+}
+
+.catalog-row .beui-button--row {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 16px;
+}
+
+.catalog-row .beui-button--ghost {
+  padding: 0 14px;
+}
+
+.catalog-recipe-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 32px;
+  font-weight: 580;
+}
+
+.catalog-row-category {
+  flex: 0 0 auto;
+  color: var(--beui-muted);
+  font-size: 26px;
+  white-space: nowrap;
+}
+
+.catalog-checkbox {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 35px;
+  height: 35px;
+  border: 1PX solid var(--beui-ring);
+  border-radius: 8px;
+}
+
+.beui-button--checked .catalog-checkbox {
+  background: var(--beui-accent);
+}
+
+.beui-button--checked .catalog-checkbox::after {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  width: 9px;
+  height: 16px;
+  border: solid #fffefa;
+  border-width: 0 2PX 2PX 0;
+  content: '';
+  transform: rotate(45deg);
+}
+
+.catalog--shopping {
+  padding-bottom: calc(240px + env(safe-area-inset-bottom, 0px));
+}
+
+.catalog-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+}
+
+.catalog-empty {
+  padding: 84px 0 40px;
+  color: var(--beui-muted);
+  text-align: center;
+}

@@ -1,0 +1,150 @@
+.shopping-bar {
+  position: fixed;
+  right: 0;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  left: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: calc(100% - 36px);
+  max-width: 720PX;
+  min-height: 128px;
+  margin: 0 auto;
+  padding: 18px 18px 18px 24px;
+  border: 1PX solid var(--beui-border);
+  border-radius: 26px;
+  background: #fffefa;
+}
+
+.shopping-bar__summary {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.shopping-bar__title,
+.shopping-bar__preview {
+  display: block;
+}
+
+.shopping-bar__title {
+  font-size: 32px;
+  font-weight: 680;
+  line-height: 1.25;
+}
+
+.shopping-bar__preview {
+  margin-top: 6px;
+  color: var(--beui-muted);
+  font-size: 27px;
+  line-height: 1.35;
+}
+
+.shopping-bar .beui-button {
+  flex: 0 0 auto;
+  min-height: 44PX;
+  padding-inline: 22px;
+  font-size: 29px;
+  white-space: nowrap;
+}
+
+.shopping-list {
+  padding: 0 36px 40px;
+  overflow-wrap: anywhere;
+}
+
+.shopping-dishes {
+  padding: 10px 0;
+  background: var(--beui-hover);
+}
+
+.shopping-dish {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-left: 20px;
+}
+
+.shopping-dish__name {
+  min-width: 0;
+  font-size: 32px;
+  font-weight: 590;
+}
+
+.shopping-dish .beui-button {
+  min-height: 44PX;
+}
+
+.shopping-ingredient {
+  padding: 24px 0 14px;
+  border-bottom: 1PX solid var(--beui-border);
+}
+
+.shopping-ingredient__header,
+.shopping-usage {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.shopping-ingredient__name {
+  min-width: 0;
+  font-size: 37px;
+  font-weight: 680;
+}
+
+.shopping-ingredient__total {
+  flex-shrink: 0;
+  color: var(--beui-accent);
+  font-size: 34px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.shopping-usage {
+  min-height: 44PX;
+  font-size: 32px;
+  line-height: 1.42;
+}
+
+.shopping-usage .beui-button,
+.shopping-archive .beui-button {
+  justify-content: flex-start;
+  min-height: 44PX;
+  min-width: 0;
+}
+
+.shopping-usage__measure {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  max-width: 52%;
+  padding: 10px 0;
+  color: var(--beui-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.shopping-usage__measure > * {
+  display: block;
+}
+
+.shopping-usage__amount {
+  color: var(--beui-foreground);
+  font-size: 33px;
+  font-weight: 600;
+}
+
+.shopping-archive,
+.shopping-list__empty {
+  color: var(--beui-muted);
+  font-size: 28px;
+}
+
+.shopping-list__empty {
+  display: block;
+  padding: 36px 0;
+}

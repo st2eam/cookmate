@@ -1,0 +1,9 @@
+/sources/CookLikeHOC/
+/scripts/import-recipes/node_modules/
+/node_modules/
+/dist/
+/project.private.config.json
+.DS_Store
+/.swc/
+/.archify/**/*.delivery.json
+/.archify/**/review-*/

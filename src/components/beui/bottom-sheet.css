@@ -1,0 +1,85 @@
+/* Adapted from beUI Bottom Sheet, including its drawer easing and contained scroll area. */
+.beui-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+}
+
+.beui-sheet--web {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.beui-sheet--web::backdrop,
+.beui-sheet__shade {
+  background: #20281e70;
+}
+
+.beui-sheet__shade {
+  position: absolute;
+  inset: 0;
+}
+
+.beui-sheet__panel {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720PX;
+  height: 76vh;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  overflow: hidden;
+  border-radius: 32px 32px 0 0;
+  background: var(--beui-background);
+  transform: translateX(-50%);
+  animation: sheet-enter 260ms cubic-bezier(.32, .72, 0, 1) both;
+}
+
+.beui-sheet__header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 108px;
+  padding: 0 36px;
+  border-bottom: 1PX solid var(--beui-border);
+}
+
+.beui-sheet__title {
+  font-size: 44px;
+  font-weight: 700;
+}
+
+.beui-sheet__header .beui-button {
+  min-height: 44PX;
+}
+
+.beui-sheet__scroll {
+  flex: 1 1 0;
+  box-sizing: border-box;
+  min-height: 0;
+  height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@keyframes sheet-enter {
+  from { transform: translate(-50%, 100%); }
+  to { transform: translate(-50%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beui-sheet__panel { animation: none; }
+}

@@ -1,0 +1,6 @@
+{
+  "projectname": "cookmate",
+  "appid": "wxa55dd04a05c11fde",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "dist/weapp/"
+}

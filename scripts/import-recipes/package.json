@@ -1,0 +1,8 @@
+{
+  "name": "cookmate-recipe-importer",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "import": "node import.mjs" },
+  "dependencies": { "markdown-it": "15.0.3" }
+}

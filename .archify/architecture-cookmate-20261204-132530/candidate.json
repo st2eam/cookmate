@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Cookmate 菜谱浏览目标架构",
+    "locale": "zh-CN",
+    "output": ".archify/architecture-cookmate-20261204-132530/cookmate.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "frontend": { "label": "页面" },
+        "backend": { "label": "查询与导入逻辑" },
+        "database": { "label": "静态 JSON" },
+        "external": { "label": "读者与上游" }
+      }
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "reader", "type": "external", "label": "读者" },
+    { "id": "catalog-page", "type": "frontend", "label": "菜谱目录页" },
+    { "id": "detail-page", "type": "frontend", "label": "详情页", "sublabel": "菜谱与配料" },
+    { "id": "catalog-query", "type": "backend", "label": "目录查询", "sublabel": "分类、检索与排序" },
+    { "id": "entry-lookup", "type": "backend", "label": "详情查询", "sublabel": "按 ID 读取" },
+    { "id": "catalog-json", "type": "database", "label": "目录索引" },
+    { "id": "entry-json", "type": "database", "label": "详情与配料 JSON" },
+    { "id": "importer", "type": "backend", "label": "离线菜谱导入" },
+    { "id": "upstream", "type": "external", "label": "CookLikeHOC", "sublabel": "Git 快照" }
+  ],
+  "connections": [
+    { "id": "browse", "from": "reader", "to": "catalog-page", "label": "分类或搜索", "variant": "emphasis" },
+    { "id": "open-detail", "from": "catalog-page", "to": "detail-page", "label": "传菜谱 ID", "variant": "emphasis" },
+    { "id": "query-catalog", "from": "catalog-page", "to": "catalog-query", "label": "分类与关键词" },
+    { "id": "read-index", "from": "catalog-query", "to": "catalog-json", "label": "读索引" },
+    { "id": "query-entry", "from": "detail-page", "to": "entry-lookup", "label": "传条目 ID" },
+    { "id": "read-json", "from": "entry-lookup", "to": "entry-json", "label": "读详情" },
+    { "id": "read-upstream", "from": "importer", "to": "upstream", "label": "读取 Markdown" },
+    { "id": "emit-index", "from": "importer", "to": "catalog-json", "label": "生成索引" },
+    { "id": "emit-details", "from": "importer", "to": "entry-json", "label": "生成详情" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "双端加载",
+      "items": ["微信目录走主包，详情走普通分包。H5 按详情路由拆分加载。", "详情入口接收稳定 ID，支持菜谱、配料引用和 H5 直达。"]
+    },
+    {
+      "dot": "emerald",
+      "title": "数据快照",
+      "items": ["目录与详情由同一次离线导入生成，发布时随端产物一起交付。", "微信 CloudBase 初始化保留在应用入口，菜谱浏览读取本地数据。"]
+    }
+  ]
+}

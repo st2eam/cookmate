@@ -1,0 +1,1453 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "name": "CookLikeHOC",
+    "repository": "https://github.com/Gar-b-age/CookLikeHOC",
+    "commit": "4d8e06812f501b8369bb9f00804141462f22bf7c",
+    "notes": "CookLikeHOC 根据《老乡鸡菜品溯源报告》整理。原文可能描述门店或中央厨房工艺，产品用量与未公开配比以原文披露为准。",
+    "reports": [
+      {
+        "title": "老乡鸡菜品溯源报告",
+        "url": "https://www.lxjchina.com.cn/display.asp?id=4226"
+      },
+      {
+        "title": "老乡鸡菜品溯源报告 2.0",
+        "url": "https://www.lxjchina.com.cn/info.php?class_id=102106"
+      }
+    ]
+  },
+  "entries": {
+    "ingredients-5c8855f1afe9e454": {
+      "id": "ingredients-5c8855f1afe9e454",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "三鲜豆腐汤料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "水、干咸肉、母鸡、菜籽油、盐等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/三鲜豆腐汤料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E4%B8%89%E9%B2%9C%E8%B1%86%E8%85%90%E6%B1%A4%E6%96%99.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-62322faecc60edd6": {
+      "id": "ingredients-62322faecc60edd6",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "剁椒酱",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "剁椒、小米辣、蒜子、盐等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/剁椒酱.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E5%89%81%E6%A4%92%E9%85%B1.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-14a016d2dbd411c4": {
+      "id": "ingredients-14a016d2dbd411c4",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "剁椒鱼头料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "蒜子、青椒、鲜红椒、剁椒、生姜、豆瓣酱等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/剁椒鱼头料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E5%89%81%E6%A4%92%E9%B1%BC%E5%A4%B4%E6%96%99.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-ce38804d761a1874": {
+      "id": "ingredients-ce38804d761a1874",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "卤油",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "大豆油、花椒、辣椒、生姜等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/卤油.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E5%8D%A4%E6%B2%B9.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-7b35cc3dbce073d2": {
+      "id": "ingredients-7b35cc3dbce073d2",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "原味酸菜鱼底料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "盐水渍萝卜、鸡精调味料、盐水渍辣椒、饮用水、大豆油等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/原味酸菜鱼底料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E5%8E%9F%E5%91%B3%E9%85%B8%E8%8F%9C%E9%B1%BC%E5%BA%95%E6%96%99.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-21519589dffcead6": {
+      "id": "ingredients-21519589dffcead6",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "姜汁",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "水、生姜"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/姜汁.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E5%A7%9C%E6%B1%81.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-61a235949015ab46": {
+      "id": "ingredients-61a235949015ab46",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "宫保鸡丁调味酱",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "生姜、蒜、番茄酱、醋等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/宫保鸡丁调味酱.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E5%AE%AB%E4%BF%9D%E9%B8%A1%E4%B8%81%E8%B0%83%E5%91%B3%E9%85%B1.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-a7d934dd27473007": {
+      "id": "ingredients-a7d934dd27473007",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "家常小炒料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "生抽、蒸鱼豉油、白胡椒、蚝油等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/家常小炒料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E5%AE%B6%E5%B8%B8%E5%B0%8F%E7%82%92%E6%96%99.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-685d3279f4764078": {
+      "id": "ingredients-685d3279f4764078",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "小炒河虾料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "生抽、蚝油、鸡精味精、蒸鱼豉油、白胡椒"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/小炒河虾料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E5%B0%8F%E7%82%92%E6%B2%B3%E8%99%BE%E6%96%99.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-2d68b27a8b80f536": {
+      "id": "ingredients-2d68b27a8b80f536",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "小炒肉调味汁",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "老抽、海皇汁、青椒酱等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/小炒肉调味汁.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E5%B0%8F%E7%82%92%E8%82%89%E8%B0%83%E5%91%B3%E6%B1%81.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-de1ea73e85031661": {
+      "id": "ingredients-de1ea73e85031661",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "小炒肉调料",
+      "aliases": [
+        "小炒肉调料(2026年更新)"
+      ],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "老抽、青椒酱、白砂糖等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/小炒肉调料(2026年更新).md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E5%B0%8F%E7%82%92%E8%82%89%E8%B0%83%E6%96%99(2026%E5%B9%B4%E6%9B%B4%E6%96%B0).md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-2ab42769dd4a020f": {
+      "id": "ingredients-2ab42769dd4a020f",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "小炒肉调料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "老抽、海皇汁、青椒酱、白砂糖等。"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/小炒肉调料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E5%B0%8F%E7%82%92%E8%82%89%E8%B0%83%E6%96%99.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-4c62f8f0c2045cd9": {
+      "id": "ingredients-4c62f8f0c2045cd9",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "果味糖醋酱",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "生姜、蒜、番茄酱、白砂糖、食醋等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/果味糖醋酱.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E6%9E%9C%E5%91%B3%E7%B3%96%E9%86%8B%E9%85%B1.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-ee79da5173ab1afb": {
+      "id": "ingredients-ee79da5173ab1afb",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "毛豆烧鸡料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "水、香辛料、酱油、蚝油、盐等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/毛豆烧鸡料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E6%AF%9B%E8%B1%86%E7%83%A7%E9%B8%A1%E6%96%99.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-a71861704f001594": {
+      "id": "ingredients-a71861704f001594",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "水煮料调味酱",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "植物油、牛油、豆瓣等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/水煮料调味酱.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E6%B0%B4%E7%85%AE%E6%96%99%E8%B0%83%E5%91%B3%E9%85%B1.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-3547a92e8e1a9084": {
+      "id": "ingredients-3547a92e8e1a9084",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "油焖茄子料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "味极鲜酱油、蒸鱼豉油、白砂糖等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/油焖茄子料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E6%B2%B9%E7%84%96%E8%8C%84%E5%AD%90%E6%96%99.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-f906d6b6bc70629f": {
+      "id": "ingredients-f906d6b6bc70629f",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "炒菜基料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "生抽、蒸鱼豉油、盐、蚝油等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/炒菜基料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E7%82%92%E8%8F%9C%E5%9F%BA%E6%96%99.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-e702481224a13680": {
+      "id": "ingredients-e702481224a13680",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "番茄汤膏",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "番茄酱、植物油、白砂糖、食用盐、香辛料复合调味酱、味精等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/番茄汤膏.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E7%95%AA%E8%8C%84%E6%B1%A4%E8%86%8F.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-070b959802aeab04": {
+      "id": "ingredients-070b959802aeab04",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "糊辣油",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "京葱、辣椒、花椒等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/糊辣油.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E7%B3%8A%E8%BE%A3%E6%B2%B9.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-c15d490855b8d130": {
+      "id": "ingredients-c15d490855b8d130",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "糯米酒汁",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "米酒"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/糯米酒汁.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E7%B3%AF%E7%B1%B3%E9%85%92%E6%B1%81.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-9c4af28d05538123": {
+      "id": "ingredients-9c4af28d05538123",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "素鸡煲调味料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "菜籽油、猪油、五花肉片、姜片、干红椒等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/素鸡煲调味料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E7%B4%A0%E9%B8%A1%E7%85%B2%E8%B0%83%E5%91%B3%E6%96%99.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-e6c90f1c0bb831a8": {
+      "id": "ingredients-e6c90f1c0bb831a8",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "肥肠鸡酱料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "火锅底料、红油豆瓣、牛油、大豆油、菜籽油、干红椒、八角、陈皮、山奈等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/肥肠鸡酱料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E8%82%A5%E8%82%A0%E9%B8%A1%E9%85%B1%E6%96%99.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-b8e5570d4ca3b480": {
+      "id": "ingredients-b8e5570d4ca3b480",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "花椒汁",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "花椒、食用酒精"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/花椒汁.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E8%8A%B1%E6%A4%92%E6%B1%81.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-2a645815921e0a3b": {
+      "id": "ingredients-2a645815921e0a3b",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "葱油",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "大豆油、香葱、洋葱、火葱"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/葱油.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E8%91%B1%E6%B2%B9.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-7a4b0aeaa87e97cc": {
+      "id": "ingredients-7a4b0aeaa87e97cc",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "蒜蓉酱",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "大豆油、大蒜、生抽、蚝油、白砂糖等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/蒜蓉酱.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E8%92%9C%E8%93%89%E9%85%B1.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-3e792ff4a63c2b41": {
+      "id": "ingredients-3e792ff4a63c2b41",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "蒸蛋料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "水、咸鸡油、食用盐、清酱汁、鸡汤料等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/蒸蛋料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E8%92%B8%E8%9B%8B%E6%96%99.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-cc5d5a93d936f1b2": {
+      "id": "ingredients-cc5d5a93d936f1b2",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "蒸鱼调味汁",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "金标生抽、味极鲜、蒸鱼豉油、豉油汁"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/蒸鱼调味汁.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E8%92%B8%E9%B1%BC%E8%B0%83%E5%91%B3%E6%B1%81.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-3ec35d621444b850": {
+      "id": "ingredients-3ec35d621444b850",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "血旺料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "剁椒、香葱、鸡油、蒸鱼豉油、蒜子、生姜等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/血旺料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E8%A1%80%E6%97%BA%E6%96%99.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-807154d7cce8b691": {
+      "id": "ingredients-807154d7cce8b691",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "调味料",
+      "aliases": [
+        "调味料（小炒鸡丁）"
+      ],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "生抽、蒸鱼豉油、鸡精、白胡椒、蚝油等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/调味料（小炒鸡丁）.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E8%B0%83%E5%91%B3%E6%96%99%EF%BC%88%E5%B0%8F%E7%82%92%E9%B8%A1%E4%B8%81%EF%BC%89.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-5c7521e0ab2dcc89": {
+      "id": "ingredients-5c7521e0ab2dcc89",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "鸡汤料",
+      "aliases": [
+        "调味料（鸡汤专用）"
+      ],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "鸡精粉调味料、食用猪油、味精"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/调味料（鸡汤专用）.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E8%B0%83%E5%91%B3%E6%96%99%EF%BC%88%E9%B8%A1%E6%B1%A4%E4%B8%93%E7%94%A8%EF%BC%89.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-9c191a8dc440726a": {
+      "id": "ingredients-9c191a8dc440726a",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "豉油汁",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "大豆油、酱油、白砂糖、小葱等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/豉油汁.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E8%B1%89%E6%B2%B9%E6%B1%81.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-710db523368696e9": {
+      "id": "ingredients-710db523368696e9",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "酱蒸白干料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "螺丝椒、鸡油、蚕豆辣酱、老干妈等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/酱蒸白干料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E9%85%B1%E8%92%B8%E7%99%BD%E5%B9%B2%E6%96%99.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-63229c791475f5bc": {
+      "id": "ingredients-63229c791475f5bc",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "风干牛肉酱料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "text",
+              "text": "新一代辣椒、三樱椒辣椒、蚕豆辣酱、火锅底料等"
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/风干牛肉酱料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E9%A3%8E%E5%B9%B2%E7%89%9B%E8%82%89%E9%85%B1%E6%96%99.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-5c7c84e4bec1159c": {
+      "id": "ingredients-5c7c84e4bec1159c",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "鱼香风味酱",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "蒜、泡黄姜、泡二荆条、豆瓣酱、盐、白砂糖等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/鱼香风味酱.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E9%B1%BC%E9%A6%99%E9%A3%8E%E5%91%B3%E9%85%B1.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-ea3748205d711772": {
+      "id": "ingredients-ea3748205d711772",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "鸡杂料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "火锅底料、熟猪油、黄酒、蚕豆辣酱、鸡油、干红椒等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/鸡杂料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E9%B8%A1%E6%9D%82%E6%96%99.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-b04e8fb70437f7c2": {
+      "id": "ingredients-b04e8fb70437f7c2",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "鸡汁辣鱼料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "text",
+              "text": "-鸡油、蚕豆辣酱、干红椒、生姜、火葱、鸡精等"
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/鸡汁辣鱼料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E9%B8%A1%E6%B1%81%E8%BE%A3%E9%B1%BC%E6%96%99.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-abec4924c0690a2e": {
+      "id": "ingredients-abec4924c0690a2e",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "鸡油料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [
+            {
+              "type": "text",
+              "text": "成分未知，老乡鸡官方未公布。"
+            },
+            {
+              "type": "text",
+              "text": "参考老鸡汤，可能以鸡油为主，",
+              "links": [
+                {
+                  "label": "老鸡汤",
+                  "targetId": "soup-8075cd4c5c3d5060"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/鸡油料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E9%B8%A1%E6%B2%B9%E6%96%99.md"
+      },
+      "componentsStatus": "undisclosed"
+    },
+    "ingredients-6cf92fcb3335f516": {
+      "id": "ingredients-6cf92fcb3335f516",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "鸡翅调料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "小米辣、剁椒、姜、蒜、白砂糖、黄豆酱等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/鸡翅调料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E9%B8%A1%E7%BF%85%E8%B0%83%E6%96%99.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-1e684a99bdbc2d2a": {
+      "id": "ingredients-1e684a99bdbc2d2a",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "鸡胸肉调味汁",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "水、味极鲜、海皇汁、白砂糖等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/鸡胸肉调味汁.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E9%B8%A1%E8%83%B8%E8%82%89%E8%B0%83%E5%91%B3%E6%B1%81.md"
+      },
+      "componentsStatus": "partially-documented"
+    },
+    "ingredients-e2871fd8497a4ca3": {
+      "id": "ingredients-e2871fd8497a4ca3",
+      "categoryId": "ingredients",
+      "type": "ingredient",
+      "name": "麻婆豆腐料",
+      "aliases": [],
+      "sections": [
+        {
+          "kind": "components",
+          "headings": [
+            "已知成分"
+          ],
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                {
+                  "depth": 0,
+                  "text": "郫县红油豆瓣、大豆油、去皮夹座肉、老干妈、菜籽油等"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整"
+            }
+          ]
+        }
+      ],
+      "source": {
+        "path": "配料/麻婆豆腐料.md",
+        "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E9%85%8D%E6%96%99/%E9%BA%BB%E5%A9%86%E8%B1%86%E8%85%90%E6%96%99.md"
+      },
+      "componentsStatus": "partially-documented"
+    }
+  }
+}

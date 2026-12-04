@@ -1,0 +1,207 @@
+/* Taro adaptations of beUI's pill input, line tabs and Button Base variants. */
+.cookmate-surface {
+  --beui-background: #f8f7f3;
+  --beui-foreground: #23261f;
+  --beui-muted: #55594f;
+  --beui-border: #d8d8cf;
+  --beui-ring: #426349;
+  --beui-accent: #33583a;
+  --beui-hover: #eeefe7;
+  box-sizing: border-box;
+  min-height: 100vh;
+  color: var(--beui-foreground);
+  background: var(--beui-background);
+}
+
+.beui-button {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 88px;
+  min-width: 88px;
+  margin: 0;
+  padding: 0 28px;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  line-height: 1.45;
+  text-align: start;
+  transition: background-color 160ms ease-out, color 160ms ease-out;
+}
+
+.beui-button::after {
+  border: 0;
+}
+
+.beui-button--outline {
+  border-color: var(--beui-border);
+}
+
+.beui-button--solid {
+  color: #fffefa;
+  background: var(--beui-accent);
+  font-weight: 650;
+}
+
+.beui-button--ghost {
+  flex: 0 0 auto;
+  color: var(--beui-muted);
+  font-size: 28px;
+}
+
+.beui-button--row {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 12px;
+  border-radius: 0;
+}
+
+.beui-button--link {
+  min-width: 0;
+  min-height: 60px;
+  padding: 0;
+  border-radius: 0;
+  color: var(--beui-accent);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  vertical-align: baseline;
+}
+
+.beui-button--tab {
+  padding: 0 20px;
+  border-radius: 0;
+  color: var(--beui-muted);
+  white-space: nowrap;
+}
+
+.beui-button--tab::before {
+  position: absolute;
+  right: 20px;
+  bottom: 0;
+  left: 20px;
+  height: 4px;
+  border-radius: 4px;
+  background: transparent;
+  content: '';
+  transition: background-color 160ms ease-out;
+}
+
+.beui-button--selected {
+  color: var(--beui-accent);
+  font-weight: 650;
+}
+
+.beui-button--selected::before {
+  background: var(--beui-accent);
+}
+
+.beui-button--pressed,
+button.beui-button:active {
+  background: var(--beui-hover);
+}
+
+.beui-button--solid.beui-button--pressed,
+button.beui-button--solid:active {
+  background: #29492f;
+}
+
+.beui-button:focus-visible {
+  outline: 2PX solid var(--beui-ring);
+  outline-offset: -3PX;
+}
+
+.beui-button[disabled] {
+  opacity: .55;
+}
+
+.beui-field {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 96px;
+  padding-left: 28px;
+  border: 1PX solid var(--beui-border);
+  border-radius: 48px;
+  background: #fffefa;
+  transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
+}
+
+.beui-field--focused {
+  border-color: var(--beui-ring);
+  box-shadow: 0 0 0 2PX #42634930;
+}
+
+.beui-field__input {
+  flex: 1 1 auto;
+  width: 0;
+  min-height: 84px;
+  margin-right: 14px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: var(--beui-foreground);
+  background: transparent;
+  font-size: 32px;
+}
+
+.beui-field__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.beui-field__input::placeholder {
+  color: var(--beui-muted);
+  opacity: 1;
+}
+
+.beui-field__placeholder {
+  color: var(--beui-muted);
+}
+
+.beui-field__icon {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  margin: 0 4px 4px 0;
+  border: 2PX solid var(--beui-muted);
+  border-radius: 50%;
+}
+
+.beui-field__icon::after {
+  position: absolute;
+  right: -8px;
+  bottom: -5px;
+  width: 10px;
+  height: 2PX;
+  border-radius: 2px;
+  background: var(--beui-muted);
+  transform: rotate(45deg);
+  content: '';
+}
+
+.beui-tabs {
+  width: 100%;
+  border-bottom: 1PX solid var(--beui-border);
+  white-space: nowrap;
+}
+
+.beui-tabs__list {
+  display: inline-flex;
+  min-width: 100%;
+  gap: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beui-button, .beui-button--tab::before, .beui-field {
+    transition: none;
+  }
+}

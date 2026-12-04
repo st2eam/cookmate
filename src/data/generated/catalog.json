@@ -1,0 +1,4095 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "name": "CookLikeHOC",
+    "repository": "https://github.com/Gar-b-age/CookLikeHOC",
+    "commit": "4d8e06812f501b8369bb9f00804141462f22bf7c",
+    "notes": "CookLikeHOC 根据《老乡鸡菜品溯源报告》整理。原文可能描述门店或中央厨房工艺，产品用量与未公开配比以原文披露为准。",
+    "reports": [
+      {
+        "title": "老乡鸡菜品溯源报告",
+        "url": "https://www.lxjchina.com.cn/display.asp?id=4226"
+      },
+      {
+        "title": "老乡鸡菜品溯源报告 2.0",
+        "url": "https://www.lxjchina.com.cn/info.php?class_id=102106"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "stir-fried",
+      "name": "炒菜",
+      "count": 71
+    },
+    {
+      "id": "steamed",
+      "name": "蒸菜",
+      "count": 49
+    },
+    {
+      "id": "stewed",
+      "name": "炖菜",
+      "count": 14
+    },
+    {
+      "id": "clay-pot",
+      "name": "砂锅菜",
+      "count": 15
+    },
+    {
+      "id": "soup",
+      "name": "汤",
+      "count": 6
+    },
+    {
+      "id": "braised",
+      "name": "卤菜",
+      "count": 11
+    },
+    {
+      "id": "blanched",
+      "name": "烫菜",
+      "count": 12
+    },
+    {
+      "id": "cold-dishes",
+      "name": "凉拌",
+      "count": 4
+    },
+    {
+      "id": "hot-pot",
+      "name": "煮锅",
+      "count": 11
+    },
+    {
+      "id": "roasted",
+      "name": "烤类",
+      "count": 1
+    },
+    {
+      "id": "fried",
+      "name": "炸品",
+      "count": 18
+    },
+    {
+      "id": "staples",
+      "name": "主食",
+      "count": 32
+    },
+    {
+      "id": "breakfast",
+      "name": "早餐",
+      "count": 35
+    },
+    {
+      "id": "drinks",
+      "name": "饮品",
+      "count": 21
+    }
+  ],
+  "recipes": [
+    {
+      "id": "stir-fried-1bc3e8993d570c4c",
+      "categoryId": "stir-fried",
+      "name": "什锦蛋炒饭",
+      "aliases": [],
+      "ingredientNames": [
+        "三色杂菜（玉米、豌豆、胡萝卜）",
+        "香肠",
+        "鸡蛋",
+        "米饭",
+        "大豆油"
+      ]
+    },
+    {
+      "id": "stir-fried-f727bf7f772f852b",
+      "categoryId": "stir-fried",
+      "name": "农家小炒肉（玉耳版本）",
+      "aliases": [],
+      "ingredientNames": [
+        "五花肉片（河南双汇、牧原肉食、北京二商大红门）",
+        "瘦肉片（河南双汇、牧原肉食、北京二商大红门）",
+        "螺丝椒块（东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "玉耳（东宁山友科技研发）",
+        "小炒肉调料（聚慧（重庆）、烟台欣和）",
+        "盐",
+        "蒜子",
+        "大豆油"
+      ]
+    },
+    {
+      "id": "stir-fried-54fd1690f1109491",
+      "categoryId": "stir-fried",
+      "name": "农家小炒肉（玉耳版本）",
+      "aliases": [
+        "农家小炒肉（玉耳）"
+      ],
+      "ingredientNames": [
+        "肉片（五花肉、前夹肉）",
+        "螺丝椒",
+        "玉耳",
+        "盐",
+        "蒜子",
+        "大豆油",
+        "小炒肉调味汁"
+      ]
+    },
+    {
+      "id": "stir-fried-10dfc6ef4a4c2f40",
+      "categoryId": "stir-fried",
+      "name": "农家小炒肉（鸡蛋干版本）",
+      "aliases": [],
+      "ingredientNames": [
+        "五花肉片（河南双汇、牧原肉食、北京二商大红门）",
+        "瘦肉片（河南双汇、牧原肉食、北京二商大红门）",
+        "螺丝椒（润苗（福建）贸易、安徽源海、合肥元良、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "鸡蛋干（四川众润、沈师傅）",
+        "小炒肉调料（聚慧（重庆）、烟台欣和）",
+        "盐",
+        "蒜子",
+        "大豆油"
+      ]
+    },
+    {
+      "id": "stir-fried-c4d893739b2acd36",
+      "categoryId": "stir-fried",
+      "name": "农家小炒肉（鸡蛋干版本）",
+      "aliases": [
+        "农家小炒肉（鸡蛋干）"
+      ],
+      "ingredientNames": [
+        "肉片（前夹肉、五花肉）",
+        "螺丝椒",
+        "鸡蛋干",
+        "盐",
+        "蒜子",
+        "大豆油",
+        "小炒肉调料"
+      ]
+    },
+    {
+      "id": "stir-fried-124e5e9f6e840ad1",
+      "categoryId": "stir-fried",
+      "name": "剁椒木耳炒鸡蛋",
+      "aliases": [],
+      "ingredientNames": [
+        "木耳",
+        "鸡蛋",
+        "菜籽油",
+        "蒜子",
+        "香葱",
+        "剁椒",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-f78c6d9f03071030",
+      "categoryId": "stir-fried",
+      "name": "包菜炒鸡蛋",
+      "aliases": [],
+      "ingredientNames": [
+        "圆包菜（大年初一（上海）、邯郸阔邦、湖北广鹏嘉业、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "鸡蛋（寿县老乡鸡家禽养殖、利辛老乡鸡养殖、北京惠乐之源）",
+        "胡萝卜（安徽源海、大年初一（上海）、湖北广鹏嘉业、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "熟猪油（老乡鸡中央厨房）",
+        "大豆油",
+        "蒜子",
+        "生抽",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-69220274256507f7",
+      "categoryId": "stir-fried",
+      "name": "外婆菜炒鸡蛋",
+      "aliases": [],
+      "ingredientNames": [
+        "外婆菜（湖南巧佳宴、湖南湘典）",
+        "鸡蛋",
+        "青豌豆",
+        "大豆油",
+        "鲜红小米辣",
+        "生抽",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-ca7177e65883f0a6",
+      "categoryId": "stir-fried",
+      "name": "宫保鸡丁",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡丁（去骨鸡腿肉）",
+        "胡萝卜",
+        "干红椒",
+        "大葱",
+        "宫保鸡丁调味酱（生姜、蒜、番茄酱、醋等）（来自成都圣恩生物）",
+        "花生米",
+        "大豆油"
+      ]
+    },
+    {
+      "id": "stir-fried-0a86ab2a53e1e720",
+      "categoryId": "stir-fried",
+      "name": "家常土豆片",
+      "aliases": [],
+      "ingredientNames": [
+        "土豆（黄心）",
+        "炒菜基料",
+        "大豆油",
+        "蒜子",
+        "干红椒",
+        "泡小米辣",
+        "葱段"
+      ]
+    },
+    {
+      "id": "stir-fried-704e2d9440a8f29a",
+      "categoryId": "stir-fried",
+      "name": "家常小炒",
+      "aliases": [],
+      "ingredientNames": [
+        "芹菜段",
+        "大油片丝",
+        "木耳",
+        "调理肉丝（后座肉、盐、老抽、大豆油等）（老乡鸡中央厨房分切、滚揉，详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整）",
+        "胡萝卜丝",
+        "家常小炒料",
+        "蒜子",
+        "大豆油",
+        "老抽"
+      ]
+    },
+    {
+      "id": "stir-fried-b5d91afaef35488e",
+      "categoryId": "stir-fried",
+      "name": "小炒河虾",
+      "aliases": [],
+      "ingredientNames": [
+        "大豆油",
+        "鸡蛋",
+        "蒜子",
+        "鲜红小米辣",
+        "青椒",
+        "盐",
+        "河虾",
+        "小炒河虾料（生抽、蒸鱼豉油、鸡精、白胡椒、蚝油等）（老乡鸡中央厨房搅拌均匀，详细成分与配比官方未公布，请依据个人口味适量调整）"
+      ]
+    },
+    {
+      "id": "stir-fried-85ad920bb2c1449e",
+      "categoryId": "stir-fried",
+      "name": "小炒脆笋",
+      "aliases": [],
+      "ingredientNames": [
+        "五花肉（北京二商大红门、牧原肉食、河南双汇）",
+        "笋片（成都吉食道、四川纤多多、福建领峰）",
+        "青蒜（上海鑫之丰、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "调味料（聚慧（重庆）、烟台欣和）",
+        "蒜子",
+        "大豆油",
+        "鲜红小米辣"
+      ]
+    },
+    {
+      "id": "stir-fried-ab8062f45df32e59",
+      "categoryId": "stir-fried",
+      "name": "小炒花菜",
+      "aliases": [],
+      "ingredientNames": [
+        "花菜",
+        "肉片（五花肉）",
+        "大豆油",
+        "蒜子",
+        "鲜红小米辣",
+        "炒菜基料"
+      ]
+    },
+    {
+      "id": "stir-fried-ce4a4b20765b56c8",
+      "categoryId": "stir-fried",
+      "name": "小炒面筋",
+      "aliases": [],
+      "ingredientNames": [
+        "面筋",
+        "青椒",
+        "红椒",
+        "大豆油",
+        "熟猪油",
+        "炒菜基料",
+        "蒜子"
+      ]
+    },
+    {
+      "id": "stir-fried-fcca04cf2200d42c",
+      "categoryId": "stir-fried",
+      "name": "小炒香干",
+      "aliases": [],
+      "ingredientNames": [
+        "香干",
+        "大豆油",
+        "熟猪油",
+        "蒜子",
+        "鲜红小米辣",
+        "青椒",
+        "炒菜基料"
+      ]
+    },
+    {
+      "id": "stir-fried-0b8d02aef5c8f366",
+      "categoryId": "stir-fried",
+      "name": "小炒鸡丁",
+      "aliases": [],
+      "ingredientNames": [
+        "青线椒",
+        "鸡丁（去骨鸡腿肉）",
+        "调味料",
+        "老抽",
+        "蒜子",
+        "鲜红小米辣",
+        "大豆油",
+        "藤椒油"
+      ]
+    },
+    {
+      "id": "stir-fried-3b0497d8df67e667",
+      "categoryId": "stir-fried",
+      "name": "小炒黄牛肉",
+      "aliases": [],
+      "ingredientNames": [
+        "调理牛肉片（牛霖、盐、鸡精、蚝油、老抽等）（老乡鸡中央厨房分切、调理，详细成分与配比官方未公布，请依据个人口味适量调整）",
+        "小炒黄牛肉汁（来自湖南鹏城远方食品、成都圣恩生物）",
+        "大豆油",
+        "牛油",
+        "蒜子",
+        "泡小米辣",
+        "玉耳",
+        "鲜红小米辣",
+        "青蒜或香芹"
+      ]
+    },
+    {
+      "id": "stir-fried-02c79f8daeb6c2c3",
+      "categoryId": "stir-fried",
+      "name": "山药炒木耳",
+      "aliases": [],
+      "ingredientNames": [
+        "山药",
+        "木耳",
+        "胡萝卜",
+        "大豆油（非转基因）",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-91c4ccf254522b2d",
+      "categoryId": "stir-fried",
+      "name": "毛豆烧土鸡",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡块（雪山草、小母鸡、鸡边腿）",
+        "豆米",
+        "菜籽油",
+        "熟猪油",
+        "姜片",
+        "拍蒜",
+        "剁椒",
+        "皮冻",
+        "毛豆烧鸡料（来自四川新雅轩、成都圣恩、青岛日辰）"
+      ]
+    },
+    {
+      "id": "stir-fried-cfe4a94df0d62391",
+      "categoryId": "stir-fried",
+      "name": "油渣大白菜",
+      "aliases": [],
+      "ingredientNames": [
+        "大白菜",
+        "油渣(猪板油)",
+        "鸡油",
+        "熟猪油",
+        "蒜子",
+        "生姜",
+        "干红椒",
+        "盐",
+        "炒菜基料"
+      ]
+    },
+    {
+      "id": "stir-fried-9a942cfacdec1378",
+      "categoryId": "stir-fried",
+      "name": "清炒春菜",
+      "aliases": [],
+      "ingredientNames": [
+        "春菜",
+        "大豆油",
+        "熟猪油",
+        "蒜子",
+        "盐",
+        "鸡精",
+        "白砂糖"
+      ]
+    },
+    {
+      "id": "stir-fried-3f8b502023108e0e",
+      "categoryId": "stir-fried",
+      "name": "清炒毛白菜",
+      "aliases": [],
+      "ingredientNames": [
+        "毛白菜",
+        "大豆油",
+        "熟猪油",
+        "蒜子",
+        "鸡精",
+        "白砂糖",
+        "盐"
+      ]
+    },
+    {
+      "id": "stir-fried-6d34dcb67cc1d828",
+      "categoryId": "stir-fried",
+      "name": "清炒油麦菜",
+      "aliases": [],
+      "ingredientNames": [
+        "油麦菜",
+        "大豆油",
+        "熟猪油",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-ffc13cc6ce7e3b2f",
+      "categoryId": "stir-fried",
+      "name": "清炒莴笋片",
+      "aliases": [],
+      "ingredientNames": [
+        "莴笋",
+        "大豆油",
+        "熟猪油",
+        "鲜红小米辣",
+        "蒜子",
+        "蒸鱼豉油",
+        "盐",
+        "鸡精",
+        "白砂糖"
+      ]
+    },
+    {
+      "id": "stir-fried-adcfda990cde5c88",
+      "categoryId": "stir-fried",
+      "name": "清炒菜心",
+      "aliases": [],
+      "ingredientNames": [
+        "菜心",
+        "大豆油",
+        "熟猪油",
+        "蒜子",
+        "鸡精",
+        "白砂糖",
+        "盐"
+      ]
+    },
+    {
+      "id": "stir-fried-af768146a49d1995",
+      "categoryId": "stir-fried",
+      "name": "清炒西兰花",
+      "aliases": [],
+      "ingredientNames": [
+        "西兰花",
+        "大豆油",
+        "蒜子",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-a52a9f82d28d32e0",
+      "categoryId": "stir-fried",
+      "name": "清炒青菜",
+      "aliases": [],
+      "ingredientNames": [
+        "青菜",
+        "大豆油",
+        "熟猪油",
+        "盐",
+        "鸡精",
+        "白砂糖"
+      ]
+    },
+    {
+      "id": "stir-fried-0b7ce55dcf4e46da",
+      "categoryId": "stir-fried",
+      "name": "爆炒牛肉",
+      "aliases": [],
+      "ingredientNames": [
+        "调理牛肉片（北京泓睿国际贸易）",
+        "小炒黄牛肉汁（湖南鹏城远方）",
+        "混合剁椒（湖南津山口福）",
+        "香芹（湖北广鹏嘉业、江苏甜甜雨、上海瑞鲜途、上海鑫之丰、安徽旺康、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "大豆油",
+        "牛油",
+        "蒜子"
+      ]
+    },
+    {
+      "id": "stir-fried-618b3d3a94f19a00",
+      "categoryId": "stir-fried",
+      "name": "生炒上海青",
+      "aliases": [],
+      "ingredientNames": [
+        "上海青",
+        "大豆油",
+        "熟猪油",
+        "蒜子",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-2763453d71862550",
+      "categoryId": "stir-fried",
+      "name": "笋子烧肉",
+      "aliases": [],
+      "ingredientNames": [
+        "五花肉",
+        "笋干",
+        "葱",
+        "大豆油",
+        "猪油",
+        "盐",
+        "烧肉汁（老抽、麦芽糖、南乳、醪糟、生抽、酱油等）（成都圣恩、湖南鹏城远方）"
+      ]
+    },
+    {
+      "id": "stir-fried-dad21f89dc36dd0d",
+      "categoryId": "stir-fried",
+      "name": "笋子鸡丁盖饭",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡丁（去骨鸡腿肉）",
+        "剁椒酱",
+        "罗汉笋块",
+        "茶叶蛋",
+        "菜苔",
+        "豉油汁（大豆油、酱油、白砂糖、洋葱、大葱）",
+        "盐",
+        "鸡精",
+        "老抽",
+        "蒜花"
+      ]
+    },
+    {
+      "id": "stir-fried-18663a108ce1373b",
+      "categoryId": "stir-fried",
+      "name": "糖醋排骨",
+      "aliases": [],
+      "ingredientNames": [
+        "排骨（猪肋排、猪小排、水、冰糖、酿造食醋、黄酒、酱油等）（老乡鸡中央厨房或供应商分切、滚揉、炸制、熬煮，详细成分、配比与步骤老乡鸡官方未公布，请依据个人口味适量调整）",
+        "糖醋汁（水、猪排骨、冰糖、淀粉、胡椒粉等）（来自老乡鸡中央厨房、江苏淮安苏食肉品、浙江浔味堂）",
+        "陈醋"
+      ]
+    },
+    {
+      "id": "stir-fried-e30b030d178b000f",
+      "categoryId": "stir-fried",
+      "name": "红烧茄子",
+      "aliases": [],
+      "ingredientNames": [
+        "茄子",
+        "熟猪油",
+        "鸡油",
+        "蒜子",
+        "剁椒",
+        "油焖茄子料"
+      ]
+    },
+    {
+      "id": "stir-fried-e7dc73e8f462cb88",
+      "categoryId": "stir-fried",
+      "name": "经典毛豆烧鸡",
+      "aliases": [],
+      "ingredientNames": [
+        "小母鸡（合肥温氏）",
+        "鸡边腿（蚌埠大成、大成食品（河北）、漯河万中、青岛中新致和）",
+        "豆米（绍兴绿容、浙江银河、慈溪三星、浙江弘扬、绍兴弘扬）",
+        "皮冻（老乡鸡中央厨房）",
+        "熟猪油（老乡鸡中央厨房）",
+        "毛豆烧鸡料（湖南鹏城远方、聚慧（重庆）、四川新雅轩）",
+        "菜籽油",
+        "生姜",
+        "蒜子",
+        "剁椒",
+        "葱段"
+      ]
+    },
+    {
+      "id": "stir-fried-c66dfac35832db4e",
+      "categoryId": "stir-fried",
+      "name": "肥肠鸡",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡块（鸡边腿）",
+        "肥肠（猪大肠、黄酒、青花椒、大豆油、冰糖、小茴香、草果、白胡椒、十三香、二锅头等）（来自牧原肉食品）",
+        "生姜",
+        "蒜子",
+        "京葱",
+        "肥肠鸡酱料",
+        "熟猪油",
+        "大豆油",
+        "肥肠鸡泡菜包（白萝卜、豇豆、大叶芥菜、二荆条、野山椒）（来自四川民福记）",
+        "配菜（莴笋、土豆、香菜、芋艿、线椒、鲜红小米辣等）",
+        "宽粉",
+        "芝麻香油",
+        "花椒油",
+        "干青花椒",
+        "干红辣椒",
+        "白芝麻"
+      ]
+    },
+    {
+      "id": "stir-fried-db39bde074cfeda7",
+      "categoryId": "stir-fried",
+      "name": "胡萝卜炒木耳",
+      "aliases": [],
+      "ingredientNames": [
+        "胡萝卜",
+        "木耳",
+        "大豆油",
+        "熟猪油",
+        "生抽",
+        "盐",
+        "鸡精",
+        "青蒜"
+      ]
+    },
+    {
+      "id": "stir-fried-cdf6bde4f9d6a4c7",
+      "categoryId": "stir-fried",
+      "name": "胡萝卜炒肉丝",
+      "aliases": [],
+      "ingredientNames": [
+        "胡萝卜（安徽源海、大年初一（上海）、北京惠乐之源、湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "后座肉（河南双汇、牧原肉食、北京二商大红门）",
+        "剁椒（长沙贺福记、湖南津山口福、红河宏斌）",
+        "大豆油",
+        "蒜子",
+        "盐",
+        "鸡精",
+        "老抽",
+        "香葱"
+      ]
+    },
+    {
+      "id": "stir-fried-8c0ce5256bbb8739",
+      "categoryId": "stir-fried",
+      "name": "胡萝卜炒肉片",
+      "aliases": [],
+      "ingredientNames": [
+        "胡萝卜",
+        "调理肉片（后座肉、盐、鸡精、老抽、大豆油等）（老乡鸡中央厨房分切、滚揉，详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整）",
+        "木耳",
+        "大豆油",
+        "生抽",
+        "盐",
+        "鸡精",
+        "蒜花"
+      ]
+    },
+    {
+      "id": "stir-fried-fa96c5d0f440662d",
+      "categoryId": "stir-fried",
+      "name": "胡萝卜炒鸡蛋",
+      "aliases": [],
+      "ingredientNames": [
+        "胡萝卜",
+        "鸡蛋",
+        "大豆油",
+        "盐",
+        "鸡精",
+        "香葱"
+      ]
+    },
+    {
+      "id": "stir-fried-020b0d6372f0c383",
+      "categoryId": "stir-fried",
+      "name": "芋儿鸡",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡块（鸡边腿）",
+        "生姜",
+        "蒜子",
+        "京葱",
+        "肥肠鸡酱料",
+        "熟猪油",
+        "大豆油",
+        "肥肠鸡泡菜包（白萝卜、豇豆、大叶芥菜、二荆条、野山椒）（来自四川民福记）",
+        "配菜（莴笋、土豆、香菜、芋艿、线椒、鲜红小米辣等）",
+        "宽粉",
+        "芝麻香油",
+        "花椒油",
+        "干青花椒",
+        "干红辣椒",
+        "白芝麻"
+      ]
+    },
+    {
+      "id": "stir-fried-6ec2eeb12e742de9",
+      "categoryId": "stir-fried",
+      "name": "芹菜炒香干",
+      "aliases": [],
+      "ingredientNames": [
+        "芹菜",
+        "香干",
+        "红椒",
+        "大豆油",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-000ecf265b8abb98",
+      "categoryId": "stir-fried",
+      "name": "芹菜香干炒肉丝",
+      "aliases": [],
+      "ingredientNames": [
+        "芹菜",
+        "香干",
+        "调理肉丝（后座肉、盐、老抽、大豆油等）（老乡鸡中央厨房分切、滚揉，详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整）",
+        "红椒",
+        "大豆油",
+        "盐"
+      ]
+    },
+    {
+      "id": "stir-fried-25dedc84961c0f59",
+      "categoryId": "stir-fried",
+      "name": "莴笋丝炒鸡蛋",
+      "aliases": [],
+      "ingredientNames": [
+        "莴笋",
+        "鸡蛋",
+        "大豆油",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-0723962cfbb3a975",
+      "categoryId": "stir-fried",
+      "name": "菠萝咕咾肉",
+      "aliases": [],
+      "ingredientNames": [
+        "咕咾肉（鸡肉）（来自正大卜蜂食品安徽）",
+        "大豆油",
+        "菠萝",
+        "果味糖醋酱（来自四川新雅轩、成都圣恩）"
+      ]
+    },
+    {
+      "id": "stir-fried-5e6de9bec6b7caf5",
+      "categoryId": "stir-fried",
+      "name": "菠萝咕咾肉时蔬饭",
+      "aliases": [],
+      "ingredientNames": [
+        "咕咾肉（鸡肉）（来自正大卜蜂食品安徽）",
+        "果味糖醋酱（来自四川新雅轩、成都圣恩）",
+        "菠萝",
+        "米饭",
+        "鸡蛋液",
+        "老抽",
+        "盐",
+        "西兰花",
+        "南瓜",
+        "玉米",
+        "大豆油"
+      ]
+    },
+    {
+      "id": "stir-fried-6d1de238ff48225b",
+      "categoryId": "stir-fried",
+      "name": "蒜泥菠菜",
+      "aliases": [],
+      "ingredientNames": [
+        "菠菜",
+        "大豆油",
+        "熟猪油",
+        "蒜子",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-83ce6f2fdbc724b9",
+      "categoryId": "stir-fried",
+      "name": "蒜苔炒木耳",
+      "aliases": [],
+      "ingredientNames": [
+        "蒜苔（蜀海北京）",
+        "木耳（产地：黑龙江）",
+        "大豆油",
+        "蒜子",
+        "红椒",
+        "生抽",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-2db7a07d1aaeed2e",
+      "categoryId": "stir-fried",
+      "name": "蒜苔炒香干",
+      "aliases": [],
+      "ingredientNames": [
+        "蒜苔（上海鑫之丰、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "香干（安吉祖名、扬州龙伟、杭州豆制食品、武汉祖名、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "熟猪油（老乡鸡中央厨房）",
+        "红椒",
+        "菜籽油",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-9f2274aee5b910d1",
+      "categoryId": "stir-fried",
+      "name": "蒜苔炒鸡胗",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡胗片（福建圣农、山东众客、山东邹平亚太中慧）",
+        "混合剁椒（湖南津山口福）",
+        "蒜苔（上海鑫之丰、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "小炒河虾料（聚慧（重庆）、烟台欣和）",
+        "菜籽油",
+        "熟猪油",
+        "拍蒜",
+        "鲜红小米辣",
+        "姜片"
+      ]
+    },
+    {
+      "id": "stir-fried-eb7981e8f66db21b",
+      "categoryId": "stir-fried",
+      "name": "蒜黄炒鸡蛋",
+      "aliases": [],
+      "ingredientNames": [
+        "蒜黄（合肥元良、安徽源海、上海鑫之丰、江苏甜甜雨）",
+        "鸡蛋（寿县老乡鸡家禽养殖、利辛老乡鸡养殖、北京惠乐之源）",
+        "红椒（安徽源海、上海鑫之丰、湖北广鹏嘉业、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "大豆油",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-f64189e9198bf3bf",
+      "categoryId": "stir-fried",
+      "name": "蚕豆炒虾仁",
+      "aliases": [],
+      "ingredientNames": [
+        "蚕豆（余姚谷满仓）",
+        "虾仁（湛江港洋水产、湛江国联水产）",
+        "大豆油",
+        "红椒",
+        "蒜子",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-19fb9d762ab8303c",
+      "categoryId": "stir-fried",
+      "name": "蚕豆炒鸡蛋",
+      "aliases": [],
+      "ingredientNames": [
+        "蚕豆",
+        "鸡蛋",
+        "大豆油",
+        "红椒",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-814765d3b06cc1ac",
+      "categoryId": "stir-fried",
+      "name": "西兰花炒鸡胸肉",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡胸肉片（山东邹平亚太中慧、福建圣农、山东众客）",
+        "胡萝卜片（江苏甜甜雨、蜀海深圳、老乡鸡中央厨房）",
+        "西兰花（浙江弘扬、余姚谷满仓、绍兴绿容）",
+        "鸡胸肉调味汁（老乡鸡中央厨房）",
+        "大豆油",
+        "蒜子"
+      ]
+    },
+    {
+      "id": "stir-fried-820754635e23e730",
+      "categoryId": "stir-fried",
+      "name": "西红柿炒鸡蛋",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡蛋",
+        "西红柿",
+        "大豆油",
+        "盐",
+        "鸡精",
+        "玉米淀粉"
+      ]
+    },
+    {
+      "id": "stir-fried-d73818d14ec0e1ad",
+      "categoryId": "stir-fried",
+      "name": "西芹炒虾仁",
+      "aliases": [],
+      "ingredientNames": [
+        "西芹段（江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "虾仁（湛江港洋水产、湛江国联水产）",
+        "胡萝卜片（江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "大豆油",
+        "盐",
+        "白砂糖",
+        "鸡精",
+        "玉米淀粉"
+      ]
+    },
+    {
+      "id": "stir-fried-d149ed51db030836",
+      "categoryId": "stir-fried",
+      "name": "豆皮毛白菜",
+      "aliases": [],
+      "ingredientNames": [
+        "毛白菜（上海顺贤、上海鑫之丰、安徽华欣蔬菜合作社、湖北广鹏嘉业、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "干豆腐皮（安吉祖名、扬州龙伟、武汉祖名）",
+        "熟猪油（老乡鸡中央厨房）",
+        "大豆油",
+        "蒜子",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-334d6b38cf9df05a",
+      "categoryId": "stir-fried",
+      "name": "贵州风味辣子鸡",
+      "aliases": [],
+      "ingredientNames": [
+        "炸制鸡块",
+        "辣子鸡酱料（来自四川新雅轩、重庆聚慧）",
+        "蒜子",
+        "菜籽油"
+      ]
+    },
+    {
+      "id": "stir-fried-9d99d4a1862efec5",
+      "categoryId": "stir-fried",
+      "name": "酸辣包菜",
+      "aliases": [],
+      "ingredientNames": [
+        "圆包菜（大年初一（上海）、邯郸阔邦、湖北广鹏嘉业、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "剁椒（长沙贺福记、湖南津山口福、红河宏斌）",
+        "大豆油",
+        "蒜子",
+        "陈醋",
+        "盐",
+        "鸡精",
+        "白砂糖"
+      ]
+    },
+    {
+      "id": "stir-fried-fb443137d93e5f91",
+      "categoryId": "stir-fried",
+      "name": "酸辣土豆丝",
+      "aliases": [],
+      "ingredientNames": [
+        "土豆（黄心）",
+        "大豆油",
+        "干红椒",
+        "盐",
+        "鸡精",
+        "白醋"
+      ]
+    },
+    {
+      "id": "stir-fried-acaa5a4a674f7648",
+      "categoryId": "stir-fried",
+      "name": "酸辣大白菜",
+      "aliases": [],
+      "ingredientNames": [
+        "大白菜（上海鑫之丰、邯郸阔邦、台州椒江垚鑫商行、安徽老乡农场、江苏甜甜雨、湖北广鹏嘉业、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "剁椒（长沙贺福记、湖南津山口福、红河宏斌）",
+        "熟猪油（老乡鸡中央厨房）",
+        "大豆油",
+        "蒜子",
+        "生抽",
+        "陈醋",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-cc23a14ceaaa89c2",
+      "categoryId": "stir-fried",
+      "name": "酸辣海带丝",
+      "aliases": [],
+      "ingredientNames": [
+        "干海带丝",
+        "大豆油",
+        "蒜子",
+        "干红椒",
+        "剁椒",
+        "盐",
+        "鸡精",
+        "生抽",
+        "陈醋"
+      ]
+    },
+    {
+      "id": "stir-fried-df7e6db801d04ab0",
+      "categoryId": "stir-fried",
+      "name": "青椒毛豆米",
+      "aliases": [],
+      "ingredientNames": [
+        "青椒（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "豆米（安徽金华萃、慈溪三星农业、浙江弘扬、余姚谷满仓、浙江银河、绍兴绿容）",
+        "菜籽油",
+        "蒜子",
+        "盐",
+        "鸡精",
+        "白砂糖"
+      ]
+    },
+    {
+      "id": "stir-fried-870fefe12d17eea1",
+      "categoryId": "stir-fried",
+      "name": "青椒炒豆芽",
+      "aliases": [],
+      "ingredientNames": [
+        "绿豆芽",
+        "大豆油",
+        "青椒",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-14f3b41d958c3671",
+      "categoryId": "stir-fried",
+      "name": "青椒炒鸡蛋",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡蛋",
+        "青椒",
+        "大豆油",
+        "蒜子",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-3d2272d0ae0cda4b",
+      "categoryId": "stir-fried",
+      "name": "香椿炒鸡蛋",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡蛋",
+        "香椿",
+        "大豆油",
+        "红椒",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stir-fried-77b937d605e6da7a",
+      "categoryId": "stir-fried",
+      "name": "香菇青菜",
+      "aliases": [],
+      "ingredientNames": [
+        "青菜（上海鑫之丰、上海顺贤、安徽华欣蔬菜合作社、上海崇明蔬菜、湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "香菇（产地：福建、浙江）",
+        "熟猪油（老乡鸡中央厨房）",
+        "大豆油",
+        "盐",
+        "鸡精",
+        "白砂糖"
+      ]
+    },
+    {
+      "id": "stir-fried-7e8d5915b5360529",
+      "categoryId": "stir-fried",
+      "name": "鱼香肉丝",
+      "aliases": [],
+      "ingredientNames": [
+        "大豆油",
+        "调理肉丝（后座肉、盐、鸡精、老抽、大豆油等）（老乡鸡中央厨房分切、滚揉，详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整）",
+        "清水笋丝（麻笋）",
+        "胡萝卜",
+        "木耳",
+        "鱼香风味酱（来自四川新雅轩）"
+      ]
+    },
+    {
+      "id": "stir-fried-07d87715fd23d96a",
+      "categoryId": "stir-fried",
+      "name": "鱼香肉丝盖饭",
+      "aliases": [],
+      "ingredientNames": [
+        "大豆油",
+        "调理肉丝（后座肉、盐、老抽、大豆油等）（老乡鸡中央厨房分切、滚揉，详细成分与配比老乡鸡官方未公布，请依据个人口味适量调整）",
+        "清水笋丝（麻笋）",
+        "胡萝卜",
+        "木耳",
+        "鱼香风味酱（来自四川新雅轩）",
+        "大米"
+      ]
+    },
+    {
+      "id": "stir-fried-dce0a637283e6f36",
+      "categoryId": "stir-fried",
+      "name": "鹌鹑蛋红烧肉",
+      "aliases": [],
+      "ingredientNames": [
+        "五花肉块（老乡鸡中央厨房）",
+        "鹌鹑蛋（老乡鸡中央厨房）",
+        "酱汁（老乡鸡中央厨房）",
+        "西兰花（浙江弘扬、余姚谷满仓、绍兴绿容）",
+        "玉米淀粉（益海嘉里（安徽）粮油）",
+        "大豆油",
+        "熟猪油"
+      ]
+    },
+    {
+      "id": "stir-fried-5611dbacc01a32c9",
+      "categoryId": "stir-fried",
+      "name": "黄瓜炒红肠",
+      "aliases": [],
+      "ingredientNames": [
+        "黄瓜（湖北广鹏嘉业、江苏甜甜雨）",
+        "红肠（上海山林枫、淮安拾分味道）",
+        "大豆油",
+        "蒜子",
+        "鸡精",
+        "盐",
+        "白砂糖"
+      ]
+    },
+    {
+      "id": "steamed-09645f45d8ae9ea0",
+      "categoryId": "steamed",
+      "name": "三色虾仁",
+      "aliases": [],
+      "ingredientNames": [
+        "三色杂菜（玉米、豌豆、胡萝卜）",
+        "虾仁",
+        "盐",
+        "鸡精",
+        "香葱",
+        "生姜",
+        "玉米淀粉",
+        "白糖",
+        "大豆油"
+      ]
+    },
+    {
+      "id": "steamed-80001dfc1006bb25",
+      "categoryId": "steamed",
+      "name": "农家蒸蛋",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡蛋",
+        "鸡油",
+        "清酱汁",
+        "蚕豆酱"
+      ]
+    },
+    {
+      "id": "steamed-8a5925e511f9f7f2",
+      "categoryId": "steamed",
+      "name": "凤爪蒸豆米",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡爪或鸭爪",
+        "毛豆米",
+        "鸡油",
+        "鸡精",
+        "盐",
+        "老鸡汤"
+      ]
+    },
+    {
+      "id": "steamed-718282264219e81e",
+      "categoryId": "steamed",
+      "name": "剁椒鱼头",
+      "aliases": [],
+      "ingredientNames": [
+        "白鲢鱼头或草鱼头",
+        "剁椒鱼头料",
+        "葱"
+      ]
+    },
+    {
+      "id": "steamed-ad9cf9eb6b0dbe83",
+      "categoryId": "steamed",
+      "name": "剁椒鱼头（白鲢鱼头版）",
+      "aliases": [],
+      "ingredientNames": [
+        "白鲢鱼头（兴化大泽水产、湖北浔味堂）",
+        "剁椒鱼头料（聚慧（重庆）、烟台欣和）",
+        "香葱"
+      ]
+    },
+    {
+      "id": "steamed-fc622560b9cb414e",
+      "categoryId": "steamed",
+      "name": "剁椒鱼头（草鱼头版）",
+      "aliases": [],
+      "ingredientNames": [
+        "草鱼头（兴化大泽水产、湖北浔味堂）",
+        "剁椒鱼头料（聚慧（重庆）、烟台欣和）",
+        "葱"
+      ]
+    },
+    {
+      "id": "steamed-1701ad62df026a83",
+      "categoryId": "steamed",
+      "name": "咸蛋黄狮子头（蒸制版）",
+      "aliases": [],
+      "ingredientNames": [
+        "咸蛋黄狮子头（正大卜蜂（安徽）、淮安拾分味道、江苏金陵）",
+        "咸蛋黄（福建光阳蛋业、开平旭日蛋品）",
+        "葱花"
+      ]
+    },
+    {
+      "id": "steamed-a6f240f1ba296538",
+      "categoryId": "steamed",
+      "name": "奥尔良鸡翅",
+      "aliases": [],
+      "ingredientNames": [
+        "翅根",
+        "翅中",
+        "奥尔良腌料（来自青岛日辰食品）"
+      ]
+    },
+    {
+      "id": "steamed-08b20d3ad9c9239b",
+      "categoryId": "steamed",
+      "name": "松糕",
+      "aliases": [],
+      "ingredientNames": [
+        "松糕（小麦粉、南瓜、淀粉、白砂糖等）（佛山市顺德区屏荣）"
+      ]
+    },
+    {
+      "id": "steamed-879c270e7ba0e6e0",
+      "categoryId": "steamed",
+      "name": "梅菜扣肉",
+      "aliases": [],
+      "ingredientNames": [
+        "虎皮扣肉（五花肉）（老乡鸡称经由中央厨房清洗、漂烫、过油、卤制、速冻、分切，但未公布具体步骤",
+        "梅干菜",
+        "老抽",
+        "蚝油",
+        "大豆油",
+        "白砂糖",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "steamed-d5147f93be86b621",
+      "categoryId": "steamed",
+      "name": "活珠子/凤凰蛋",
+      "aliases": [
+        "活珠子"
+      ],
+      "ingredientNames": [
+        "凤凰蛋"
+      ]
+    },
+    {
+      "id": "steamed-98a6878dde4d52f4",
+      "categoryId": "steamed",
+      "name": "珍珠糯米肉丸",
+      "aliases": [],
+      "ingredientNames": [
+        "珍珠糯米肉丸（江苏夯乐）",
+        "葱花"
+      ]
+    },
+    {
+      "id": "steamed-136c93bdc57ccc5c",
+      "categoryId": "steamed",
+      "name": "番茄菌菇肉丸",
+      "aliases": [],
+      "ingredientNames": [
+        "肉丸（淮安拾分味道、江苏淮安苏食肉品）",
+        "菌菇（云南鸿贵、广运农业江苏）",
+        "番茄汤膏（聚慧重庆、四川新雅轩）",
+        "西红柿（产地：四川、山东）"
+      ]
+    },
+    {
+      "id": "steamed-1ef25c8f82ce28a9",
+      "categoryId": "steamed",
+      "name": "白切鸡",
+      "aliases": [],
+      "ingredientNames": [
+        "岭南黄（熟）（来自湖州南浔温氏佳味）",
+        "生抽",
+        "味极鲜酱油",
+        "芝麻香油",
+        "白砂糖",
+        "葱花"
+      ]
+    },
+    {
+      "id": "steamed-3079b12221b8f5f4",
+      "categoryId": "steamed",
+      "name": "百叶包肉",
+      "aliases": [],
+      "ingredientNames": [
+        "鲜肉百叶包（正大卜蜂（安徽）、淮安拾分味道）",
+        "老母鸡（老乡鸡中央厨房）",
+        "鸡油（老乡鸡中央厨房）",
+        "葱花"
+      ]
+    },
+    {
+      "id": "steamed-0b6162b9517fd801",
+      "categoryId": "steamed",
+      "name": "秘汁卤肉饭",
+      "aliases": [],
+      "ingredientNames": [
+        "卤肉（五花肉、后座肉、香菇、红葱酥等）（老乡鸡中央厨房分切、卤制，详细成分与配比官方未公布，请依据个人口味适量调整）",
+        "茶叶蛋",
+        "菜苔",
+        "豉油汁（大豆油、酱油、白砂糖、洋葱、大葱等）（来自青岛日辰、成都圣恩、四川新雅轩、必斐艾）",
+        "大米"
+      ]
+    },
+    {
+      "id": "steamed-34732ed6e83913e0",
+      "categoryId": "steamed",
+      "name": "竹笋蒸鸡翅",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡翅（鸡中翅、鸡翅根）",
+        "清水笋丝",
+        "鸡翅调料"
+      ]
+    },
+    {
+      "id": "steamed-68821380c26a63bd",
+      "categoryId": "steamed",
+      "name": "粉蒸肉",
+      "aliases": [],
+      "ingredientNames": [
+        "肉片（五花肉、夹座肉）",
+        "蒸肉米粉（来自湖南鹏城远方食品）",
+        "蒸肉酱（芝麻酱、花生酱、海鲜酱、蚝油、南乳汁等）（来自湖南鹏城远方食品）",
+        "黄心红薯块"
+      ]
+    },
+    {
+      "id": "steamed-8c9f0d0f4a0890d9",
+      "categoryId": "steamed",
+      "name": "粗粮盒",
+      "aliases": [],
+      "ingredientNames": [
+        "玉米块",
+        "南瓜块",
+        "红薯块",
+        "红枣"
+      ]
+    },
+    {
+      "id": "steamed-5eefbaf561775a29",
+      "categoryId": "steamed",
+      "name": "肉饼蒸蛋",
+      "aliases": [],
+      "ingredientNames": [
+        "调理肉丝（后座肉、盐、老抽、大豆油等）（老乡鸡官方未给出配比，请依据个人口味适量调整）",
+        "淀粉",
+        "老鸡汤",
+        "生抽",
+        "水",
+        "鸡蛋",
+        "红椒",
+        "葱",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "steamed-b7b8f7e112f212f8",
+      "categoryId": "steamed",
+      "name": "肉饼蒸蛋（常规版）",
+      "aliases": [],
+      "ingredientNames": [
+        "调理肉馅（老乡鸡中央厨房）",
+        "调味料（老乡鸡中央厨房）",
+        "鸡蛋（利辛老乡鸡养殖、寿县老乡鸡家禽养殖）",
+        "生抽",
+        "葱花",
+        "红椒丁"
+      ]
+    },
+    {
+      "id": "steamed-7f0f6afaf640b471",
+      "categoryId": "steamed",
+      "name": "肉饼蒸蛋（马蹄版）",
+      "aliases": [],
+      "ingredientNames": [
+        "调理肉馅（老乡鸡中央厨房）",
+        "调味料（老乡鸡中央厨房）",
+        "鸡蛋（利辛老乡鸡养殖、寿县老乡鸡家禽养殖、北京惠乐之源）",
+        "生抽",
+        "葱花",
+        "红椒丁"
+      ]
+    },
+    {
+      "id": "steamed-afbf7a044d7d5d9e",
+      "categoryId": "steamed",
+      "name": "胡萝卜牛肉",
+      "aliases": [],
+      "ingredientNames": [
+        "红烧牛肉（牛霖、水、菜籽油、牛油、豆瓣酱、花椒、干红椒、京葱、盐等）（老乡鸡中央厨房分切、烧制，详细成分、配比与步骤老乡鸡官方未公布，请依据个人口味适量调整）",
+        "胡萝卜",
+        "葱"
+      ]
+    },
+    {
+      "id": "steamed-6bcfa23044af4481",
+      "categoryId": "steamed",
+      "name": "葱油鸡",
+      "aliases": [],
+      "ingredientNames": [
+        "小母鸡",
+        "葱油",
+        "味极鲜酱油",
+        "水",
+        "香葱"
+      ]
+    },
+    {
+      "id": "steamed-ed0a2a1aa0746bde",
+      "categoryId": "steamed",
+      "name": "葱油鸡（小母鸡版）",
+      "aliases": [],
+      "ingredientNames": [
+        "小母鸡（合肥温氏）",
+        "葱油（老乡鸡中央厨房）",
+        "味极鲜酱油",
+        "盐",
+        "鸡精",
+        "生姜",
+        "香葱",
+        "葱花"
+      ]
+    },
+    {
+      "id": "steamed-3321771b1d5dfb32",
+      "categoryId": "steamed",
+      "name": "葱油鸡（白切鸡版）",
+      "aliases": [],
+      "ingredientNames": [
+        "白切鸡（湖州南浔温氏佳味）",
+        "葱油（老乡鸡中央厨房）",
+        "味极鲜酱油",
+        "香葱",
+        "葱花"
+      ]
+    },
+    {
+      "id": "steamed-0f75b3d29da776e1",
+      "categoryId": "steamed",
+      "name": "葱油鸡（鸡排腿版）",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡排腿（蚌埠大成）",
+        "葱油（老乡鸡中央厨房）",
+        "味极鲜酱油",
+        "盐",
+        "鸡精",
+        "生姜",
+        "香葱",
+        "葱花"
+      ]
+    },
+    {
+      "id": "steamed-d71c36793a175d69",
+      "categoryId": "steamed",
+      "name": "蒜蓉娃娃菜",
+      "aliases": [],
+      "ingredientNames": [
+        "娃娃菜",
+        "蒜蓉酱（新雅轩、聚慧食品生产，淘宝有售）",
+        "盐",
+        "鸡精",
+        "白砂糖",
+        "剁椒",
+        "蒸鱼豉油"
+      ]
+    },
+    {
+      "id": "steamed-51fccd9824220c93",
+      "categoryId": "steamed",
+      "name": "蒜蓉粉丝虾",
+      "aliases": [],
+      "ingredientNames": [
+        "开背虾",
+        "粉丝",
+        "蒜蓉酱（来自四川新雅轩、聚慧食品）",
+        "葱油（大豆油、香葱、洋葱、火葱）",
+        "红椒",
+        "味极鲜酱油",
+        "水",
+        "香葱"
+      ]
+    },
+    {
+      "id": "steamed-f1bf0e9bebaf26c7",
+      "categoryId": "steamed",
+      "name": "蒸南瓜",
+      "aliases": [],
+      "ingredientNames": [
+        "南瓜（上海鑫之丰、邯郸阔邦、湖北广鹏嘉业、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "红枣（沧州美枣王）"
+      ]
+    },
+    {
+      "id": "steamed-b4ae180dc0103e20",
+      "categoryId": "steamed",
+      "name": "蒸嫩豆腐",
+      "aliases": [],
+      "ingredientNames": [
+        "嫩豆腐（安吉祖名、扬州龙伟、杭州豆制食品、武汉祖名、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "熟猪油（老乡鸡中央厨房）",
+        "豉油汁（老乡鸡中央厨房）",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "steamed-7036648a63f7d2df",
+      "categoryId": "steamed",
+      "name": "虾仁蒸鸡蛋",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡蛋",
+        "鸡油",
+        "清酱汁",
+        "盐",
+        "蚕豆酱",
+        "虾仁",
+        "蒸鱼豉油",
+        "芝麻香油",
+        "葱花"
+      ]
+    },
+    {
+      "id": "steamed-baf09c882c3d943e",
+      "categoryId": "steamed",
+      "name": "蜜汁南瓜",
+      "aliases": [],
+      "ingredientNames": [
+        "南瓜",
+        "白砂糖"
+      ]
+    },
+    {
+      "id": "steamed-855b5f28b9710e9d",
+      "categoryId": "steamed",
+      "name": "豉汁鱼块",
+      "aliases": [],
+      "ingredientNames": [
+        "草鱼块（兴化大泽水产、湖北浔味堂）",
+        "蒸鱼调味汁（老乡鸡中央厨房）",
+        "红椒丝",
+        "葱姜丝"
+      ]
+    },
+    {
+      "id": "steamed-0fc1243971279d26",
+      "categoryId": "steamed",
+      "name": "豌豆肉末",
+      "aliases": [],
+      "ingredientNames": [
+        "甜青豌豆（浙江银河）",
+        "肉末（老乡鸡中央厨房）",
+        "胡萝卜（安徽源海、合肥元良、湖北广鹏嘉业、江苏甜甜雨）"
+      ]
+    },
+    {
+      "id": "steamed-2d2702528a3ec39a",
+      "categoryId": "steamed",
+      "name": "酱椒蒜香片片鱼",
+      "aliases": [],
+      "ingredientNames": [
+        "黑鱼片",
+        "娃娃菜",
+        "玉耳",
+        "酱椒蒜香调味酱（来自湖南鹏城远方食品、湖南汇湘轩生物）",
+        "豉油汁（大豆油、酱油、白砂糖、洋葱、大葱等）",
+        "葱"
+      ]
+    },
+    {
+      "id": "steamed-df3f42961ee2b9a4",
+      "categoryId": "steamed",
+      "name": "酱蒸白干",
+      "aliases": [],
+      "ingredientNames": [
+        "白干",
+        "酱蒸白干料"
+      ]
+    },
+    {
+      "id": "steamed-c3fb04b1e5456e49",
+      "categoryId": "steamed",
+      "name": "酱蒸豆腐",
+      "aliases": [],
+      "ingredientNames": [
+        "豆腐",
+        "酱蒸白干料"
+      ]
+    },
+    {
+      "id": "steamed-31230f43f0944adc",
+      "categoryId": "steamed",
+      "name": "酱香小河虾",
+      "aliases": [],
+      "ingredientNames": [
+        "河虾",
+        "香干",
+        "河虾酱料（干辣椒、黄酒、蚕豆辣酱、火葱、鸡油等）（老乡鸡中央厨房分切、调理，详细成分与配比官方未公布，请依据个人口味适量调整）"
+      ]
+    },
+    {
+      "id": "steamed-e9b8a94cdabdcd13",
+      "categoryId": "steamed",
+      "name": "青椒蒸豆米",
+      "aliases": [],
+      "ingredientNames": [
+        "豆米（安徽金华萃、慈溪三星农业、浙江弘扬、余姚谷满仓、浙江银河、绍兴绿容）",
+        "螺丝椒（产地：山东、海南）",
+        "熟猪油（老乡鸡中央厨房）",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "steamed-a0eea2978912559a",
+      "categoryId": "steamed",
+      "name": "风干牛肉蒸白干",
+      "aliases": [],
+      "ingredientNames": [
+        "风干牛肉（牛胸肉）（来自北京泓睿、江苏恒古、江苏紫荆华美实业）",
+        "白干",
+        "风干牛肉酱料",
+        "水"
+      ]
+    },
+    {
+      "id": "steamed-e89640d24516deba",
+      "categoryId": "steamed",
+      "name": "香肠蒸豆干",
+      "aliases": [],
+      "ingredientNames": [
+        "香肠（广州皇上皇）",
+        "香大元（安吉祖名、扬州龙伟、杭州豆制食品、武汉祖名）",
+        "调味料（鸡汤专用）（聚慧（重庆）、烟台欣和）",
+        "生抽"
+      ]
+    },
+    {
+      "id": "steamed-a07054247ab389cb",
+      "categoryId": "steamed",
+      "name": "香肠蒸豆米",
+      "aliases": [],
+      "ingredientNames": [
+        "香肠",
+        "毛豆米",
+        "鸡油",
+        "老鸡汤",
+        "鸡精",
+        "盐"
+      ]
+    },
+    {
+      "id": "steamed-7575cf71a999c466",
+      "categoryId": "steamed",
+      "name": "香芋蒸排骨",
+      "aliases": [],
+      "ingredientNames": [
+        "香芋块（荔浦芋头）",
+        "调理排骨（猪肋排、大豆油、鸡蛋清、玉米淀粉、酱油、料酒、白胡椒等）（老乡鸡中央厨房制作，详细成分与配比官方未公布，请依据个人口味适量调整）",
+        "调味粉（来自益阳世林食品）",
+        "熟猪油"
+      ]
+    },
+    {
+      "id": "steamed-a2ce5eded3e3f75a",
+      "categoryId": "steamed",
+      "name": "香辣红油鸡（小母鸡版）",
+      "aliases": [],
+      "ingredientNames": [
+        "小母鸡（合肥温氏）",
+        "香辣红油蘸料（成都圣恩）",
+        "陈醋",
+        "生抽",
+        "蒜子",
+        "葱花"
+      ]
+    },
+    {
+      "id": "steamed-096bf91e232b970c",
+      "categoryId": "steamed",
+      "name": "香辣红油鸡（白切鸡版）",
+      "aliases": [],
+      "ingredientNames": [
+        "白切鸡（湖州南浔温氏佳味）",
+        "香辣红油蘸料（成都圣恩）",
+        "陈醋",
+        "生抽",
+        "蒜子",
+        "葱花"
+      ]
+    },
+    {
+      "id": "steamed-cfcc30e0049dcfeb",
+      "categoryId": "steamed",
+      "name": "香辣红油鸡（鸡排腿版）",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡排腿（蚌埠大成）",
+        "香辣红油蘸料（成都圣恩）",
+        "陈醋",
+        "生抽",
+        "蒜子",
+        "葱花"
+      ]
+    },
+    {
+      "id": "steamed-2c57233d57e05f23",
+      "categoryId": "steamed",
+      "name": "香辣血旺",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡血",
+        "血旺料"
+      ]
+    },
+    {
+      "id": "steamed-c7ad26d380c620a0",
+      "categoryId": "steamed",
+      "name": "鸡汁辣鱼",
+      "aliases": [],
+      "ingredientNames": [
+        "草鱼块",
+        "鸡汁辣鱼料",
+        "红椒",
+        "老鸡汤"
+      ]
+    },
+    {
+      "id": "stewed-f8b9f7bdebca0884",
+      "categoryId": "stewed",
+      "name": "土豆牛腩",
+      "aliases": [],
+      "ingredientNames": [
+        "牛腩汤料包（牛腩、水、香葱、螺丝椒、菜籽油、剁椒酱、盐等）（浙江浔味堂）",
+        "土豆",
+        "胡萝卜",
+        "葱"
+      ]
+    },
+    {
+      "id": "stewed-88b7853a8487e904",
+      "categoryId": "stewed",
+      "name": "小鸡炖蘑菇",
+      "aliases": [],
+      "ingredientNames": [
+        "小母鸡（合肥温氏）",
+        "鸡边腿（蚌埠大成、大成（河北）、漯河万中、青岛中新致和）",
+        "小鸡炖蘑菇酱料（浙江今味）",
+        "滑子菇（云南鸿贵、广运农业（江苏））",
+        "大豆油",
+        "生姜"
+      ]
+    },
+    {
+      "id": "stewed-2e64be03be69f1b1",
+      "categoryId": "stewed",
+      "name": "梅干菜凤爪翅",
+      "aliases": [],
+      "ingredientNames": [
+        "炸制梅菜（大豆油、梅干菜）（老乡鸡中央厨房浸泡、清洗、挑拣、油炸，详细步骤老乡鸡官方未公布，请依据个人口味适量调整）",
+        "卤鸡爪翅（来自老乡鸡中央厨房、山东邹平亚太中慧食品、山东众客食品、江苏淮安苏食肉品）",
+        "红椒",
+        "香葱"
+      ]
+    },
+    {
+      "id": "stewed-84f2dfd34cfb5edf",
+      "categoryId": "stewed",
+      "name": "甜辣辣年糕烧鸡",
+      "aliases": [],
+      "ingredientNames": [
+        "小母鸡（合肥温氏）",
+        "鸡边腿（蚌埠大成、大成食品（河北）、漯河万中、青岛中新致和）",
+        "甜辣风味酱（成都圣恩）",
+        "年糕（青岛太阳草）",
+        "菜籽油",
+        "熟猪油",
+        "生姜",
+        "蒜子",
+        "干红椒段"
+      ]
+    },
+    {
+      "id": "stewed-aebffe596da3e4a1",
+      "categoryId": "stewed",
+      "name": "白菜炖豆腐",
+      "aliases": [],
+      "ingredientNames": [
+        "豆腐",
+        "大白菜",
+        "炒菜基料",
+        "熟猪油"
+      ]
+    },
+    {
+      "id": "stewed-aed5111066c6032b",
+      "categoryId": "stewed",
+      "name": "红烧冬瓜",
+      "aliases": [],
+      "ingredientNames": [
+        "冬瓜（蜀海北京）",
+        "熟猪油（老乡鸡中央厨房）",
+        "鸡油（老乡鸡中央厨房）",
+        "蒜子",
+        "鲜红小米辣",
+        "盐",
+        "鸡精",
+        "老抽"
+      ]
+    },
+    {
+      "id": "stewed-507a7af59ee0234d",
+      "categoryId": "stewed",
+      "name": "红烧鱼块",
+      "aliases": [],
+      "ingredientNames": [
+        "炸制鱼块",
+        "红烧鱼块料（菜籽油、猪油、蒜子、生姜、干豆豉等）",
+        "鸡油",
+        "盐",
+        "葱"
+      ]
+    },
+    {
+      "id": "stewed-05c7eefb3e14677f",
+      "categoryId": "stewed",
+      "name": "肉汁素鸡",
+      "aliases": [],
+      "ingredientNames": [
+        "油炸素鸡片（扬州龙伟）",
+        "素鸡煲调味料（老乡鸡中央厨房）",
+        "拍蒜",
+        "白砂糖",
+        "木耳"
+      ]
+    },
+    {
+      "id": "stewed-51c558f77b16694d",
+      "categoryId": "stewed",
+      "name": "酸菜血旺豆腐",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡血（老乡鸡中央厨房）",
+        "豆腐（安吉祖名、扬州龙伟、杭州豆制食品、武汉祖名）",
+        "小叶酸菜（吉香居、湖南津山口福、四川民福记）",
+        "鸡油（老乡鸡中央厨房）",
+        "熟猪油（老乡鸡中央厨房）",
+        "剁椒（长沙贺福记、湖南津山口福、红河宏斌）",
+        "蒜子",
+        "生姜",
+        "盐",
+        "鸡精",
+        "生抽",
+        "青蒜"
+      ]
+    },
+    {
+      "id": "stewed-664270fb0f62d5fe",
+      "categoryId": "stewed",
+      "name": "金秋板栗烧鸡",
+      "aliases": [
+        "板栗烧鸡"
+      ],
+      "ingredientNames": [
+        "鸡块（鸡边腿、小母鸡）",
+        "板栗",
+        "菜籽油",
+        "熟猪油",
+        "板栗烧鸡酱料（猪油、酿造酱油、郫县豆瓣、水、食用盐、鸡精调味料、黄酒、干辣椒、酿造酱、盐渍辣椒、白砂糖、蚝汁、香辛料等）",
+        "生姜",
+        "蒜子",
+        "小米辣"
+      ]
+    },
+    {
+      "id": "stewed-6c5ebd8bf2728af5",
+      "categoryId": "stewed",
+      "name": "银鱼浦鸡蛋",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡蛋（寿县老乡鸡家禽养殖、利辛老乡鸡养殖、北京惠乐之源）",
+        "银鱼（兴化大泽水产）",
+        "熟猪油",
+        "蒜子",
+        "香葱",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "stewed-0867dada226e1051",
+      "categoryId": "stewed",
+      "name": "香辣鸡杂",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡肝",
+        "鸡肫",
+        "鸡杂料",
+        "盐",
+        "芝麻香油",
+        "香葱"
+      ]
+    },
+    {
+      "id": "stewed-8f3aa88e0b48876a",
+      "categoryId": "stewed",
+      "name": "鸡血汤",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡血",
+        "蛋皮",
+        "青菜",
+        "老鸡汤"
+      ]
+    },
+    {
+      "id": "stewed-428bdceb75f34f9f",
+      "categoryId": "stewed",
+      "name": "麻婆豆腐",
+      "aliases": [],
+      "ingredientNames": [
+        "豆腐",
+        "麻婆豆腐料",
+        "玉米淀粉",
+        "老抽"
+      ]
+    },
+    {
+      "id": "clay-pot-6a9ada6f4f8680d3",
+      "categoryId": "clay-pot",
+      "name": "砂锅三鲜豆腐",
+      "aliases": [],
+      "ingredientNames": [
+        "豆腐",
+        "木耳",
+        "三鲜豆腐汤料",
+        "白玉菇",
+        "开背虾"
+      ]
+    },
+    {
+      "id": "clay-pot-5fd76de25d81be3f",
+      "categoryId": "clay-pot",
+      "name": "砂锅原味鸡汤米线",
+      "aliases": [],
+      "ingredientNames": [
+        "米线",
+        "西红柿",
+        "木耳",
+        "老鸡汤",
+        "老母鸡块",
+        "青菜"
+      ]
+    },
+    {
+      "id": "clay-pot-f72d3b22ea54a030",
+      "categoryId": "clay-pot",
+      "name": "砂锅木瓜",
+      "aliases": [],
+      "ingredientNames": [
+        "木瓜",
+        "冰糖",
+        "陈皮",
+        "桂花"
+      ]
+    },
+    {
+      "id": "clay-pot-2b84d0e1a6aaeb54",
+      "categoryId": "clay-pot",
+      "name": "砂锅泡椒鸡米花米线",
+      "aliases": [],
+      "ingredientNames": [
+        "米线",
+        "西红柿",
+        "娃娃菜",
+        "木耳",
+        "海带丝",
+        "鸡米花",
+        "汤料（水、猪油、白砂糖、生姜、大葱等）（来自成都圣恩生物）",
+        "泡椒调味料（泡红椒、泡小米辣、泡姜、泡萝卜、白砂糖等）（来自成都圣恩生物）"
+      ]
+    },
+    {
+      "id": "clay-pot-312e7db4998048e6",
+      "categoryId": "clay-pot",
+      "name": "砂锅牛杂煲",
+      "aliases": [],
+      "ingredientNames": [
+        "牛杂（来自浙江浔味堂）",
+        "白萝卜",
+        "蒜花"
+      ]
+    },
+    {
+      "id": "clay-pot-56ae73db064456a9",
+      "categoryId": "clay-pot",
+      "name": "砂锅番茄米线",
+      "aliases": [],
+      "ingredientNames": [
+        "米线",
+        "西红柿",
+        "木耳",
+        "青菜",
+        "番茄汤膏（番茄酱、白砂糖等）（来自成都圣恩生物）"
+      ]
+    },
+    {
+      "id": "clay-pot-0391b88091f37b06",
+      "categoryId": "clay-pot",
+      "name": "砂锅盐焗鸡",
+      "aliases": [],
+      "ingredientNames": [
+        "盐焗鸡（来自湖州南浔温氏佳味食品）",
+        "洋葱",
+        "大豆油",
+        "姜丝"
+      ]
+    },
+    {
+      "id": "clay-pot-4ede8927bb4bfe2c",
+      "categoryId": "clay-pot",
+      "name": "砂锅老坛酸菜鱼",
+      "aliases": [],
+      "ingredientNames": [
+        "小叶酸菜（四川民福记、吉香居、湖南津山口福）",
+        "金针菇（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "粉丝（南京一来一往）",
+        "黑鱼片（欧泰贡（广东））",
+        "糊辣油（老乡鸡中央厨房）",
+        "原味酸菜鱼底料（四川民福记）",
+        "葱花"
+      ]
+    },
+    {
+      "id": "clay-pot-dcd7d357447bb8fb",
+      "categoryId": "clay-pot",
+      "name": "砂锅肉汁素鸡",
+      "aliases": [],
+      "ingredientNames": [
+        "油炸素鸡片（扬州龙伟）",
+        "木耳（产地：黑龙江）",
+        "素鸡煲调味料（老乡鸡中央厨房）",
+        "螺丝椒（产地：山东、海南）",
+        "菜籽油",
+        "蒜子"
+      ]
+    },
+    {
+      "id": "clay-pot-41fbf1be21dd15f0",
+      "categoryId": "clay-pot",
+      "name": "砂锅腐竹",
+      "aliases": [],
+      "ingredientNames": [
+        "腐竹",
+        "蛋皮",
+        "熟猪油",
+        "大豆油",
+        "拍蒜",
+        "蒜花",
+        "盐",
+        "鸡精",
+        "水"
+      ]
+    },
+    {
+      "id": "clay-pot-2ac54072089b0641",
+      "categoryId": "clay-pot",
+      "name": "砂锅蒜蓉粉丝虾",
+      "aliases": [],
+      "ingredientNames": [
+        "开背虾",
+        "粉丝",
+        "金针菇",
+        "蒜蓉酱",
+        "豉油汁",
+        "红椒"
+      ]
+    },
+    {
+      "id": "clay-pot-b2c71063d3b5151d",
+      "categoryId": "clay-pot",
+      "name": "砂锅豆花鸡",
+      "aliases": [],
+      "ingredientNames": [
+        "小母鸡（合肥温氏）",
+        "鸡边腿（蚌埠大成、大成食品（河北）、漯河万中、青岛中新致和）",
+        "熟猪油（老乡鸡中央厨房）",
+        "青花椒风味酱（聚慧（重庆））",
+        "豆花豆腐（安吉祖名、武汉祖名、蜀海北京）",
+        "线椒（湖北广鹏嘉业、江苏甜甜雨、上海鑫之丰、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "菜籽油",
+        "姜片",
+        "拍蒜",
+        "大豆油"
+      ]
+    },
+    {
+      "id": "clay-pot-6f29f9a974df5ba0",
+      "categoryId": "clay-pot",
+      "name": "砂锅酸菜鱼",
+      "aliases": [],
+      "ingredientNames": [
+        "小叶酸菜",
+        "金针菇",
+        "粉丝",
+        "巴沙鱼片",
+        "金汤（来自成都圣恩生物、四川民福记、广东美味源）",
+        "糊辣油"
+      ]
+    },
+    {
+      "id": "clay-pot-9d9729d4c2ff661b",
+      "categoryId": "clay-pot",
+      "name": "砂锅香辣鱿鱼",
+      "aliases": [],
+      "ingredientNames": [
+        "冷冻鱿鱼条（浙江大洋兴和）",
+        "土豆（张家口雪川益农、湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "洋葱（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "香辣爆炒酱（烟台欣和）",
+        "大豆油",
+        "姜片",
+        "拍蒜",
+        "鲜红小米辣",
+        "葱花"
+      ]
+    },
+    {
+      "id": "clay-pot-f3a5c56ee69d7a60",
+      "categoryId": "clay-pot",
+      "name": "酸菜肥肠煲",
+      "aliases": [],
+      "ingredientNames": [
+        "肥肠",
+        "猪杂（肥肠、猪肚、猪肺等）",
+        "泡小米辣",
+        "蒜子",
+        "泡椒调味料（来自成都圣恩）",
+        "炒制酸菜",
+        "鸡精",
+        "白砂糖",
+        "老抽",
+        "陈醋",
+        "藤椒油",
+        "蒜花",
+        "水",
+        "菜籽油"
+      ]
+    },
+    {
+      "id": "soup-cd1b6c05ee3dd67f",
+      "categoryId": "soup",
+      "name": "山药莲子鸡汤",
+      "aliases": [],
+      "ingredientNames": [
+        "老母鸡鸡块",
+        "山药段",
+        "红枣",
+        "莲子",
+        "特色鸡汤汤底（水、鸡肉、盐、冰糖等）",
+        "农夫山泉水"
+      ]
+    },
+    {
+      "id": "soup-8c3c8941c029ab98",
+      "categoryId": "soup",
+      "name": "竹荪鹿茸菇鸡汤",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡块（岭南黄）",
+        "瘦肉块（后座肉）",
+        "菌菇包（竹荪菇、鹿茸菇、白玉菇、虫草花）（来自云南鸿贵、广运农业）",
+        "冰糖",
+        "花雕酒",
+        "姜片",
+        "水"
+      ]
+    },
+    {
+      "id": "soup-8075cd4c5c3d5060",
+      "categoryId": "soup",
+      "name": "老鸡汤",
+      "aliases": [],
+      "ingredientNames": [
+        "老母鸡",
+        "盐",
+        "鸡油"
+      ]
+    },
+    {
+      "id": "soup-323767e79583e320",
+      "categoryId": "soup",
+      "name": "肥西老母鸡汤",
+      "aliases": [
+        "肥西老母鸡汤（单品）"
+      ],
+      "ingredientNames": [
+        "肥西老母鸡",
+        "鸡油料",
+        "水",
+        "盐"
+      ]
+    },
+    {
+      "id": "soup-448d7fe3a9fc54d9",
+      "categoryId": "soup",
+      "name": "菌菇鸡汤",
+      "aliases": [],
+      "ingredientNames": [
+        "老母鸡（老乡鸡中央厨房）",
+        "菌菇混合包（鹿茸菇、虫草花、姬松茸）（云南鸿贵）",
+        "生姜",
+        "冰糖",
+        "花雕酒",
+        "盐",
+        "农夫山泉"
+      ]
+    },
+    {
+      "id": "soup-04f9d4e25dbfa3a5",
+      "categoryId": "soup",
+      "name": "金牌老母鸡汤",
+      "aliases": [],
+      "ingredientNames": [
+        "肥西老母鸡（肥西老母鸡家禽业）",
+        "调味料（鸡汤专用）（聚慧（重庆）、烟台欣和）",
+        "农夫山泉（农夫山泉）",
+        "盐"
+      ]
+    },
+    {
+      "id": "braised-ab1e61f7f0961e20",
+      "categoryId": "braised",
+      "name": "卤大排",
+      "aliases": [],
+      "ingredientNames": [
+        "卤料",
+        "卤油（大豆油、花椒、辣椒、生姜等）（与卤油都来自成都圣恩、四川新雅轩、四川家佳百味）",
+        "油炸大排"
+      ]
+    },
+    {
+      "id": "braised-41f42a3ab8f9aee8",
+      "categoryId": "braised",
+      "name": "卤方干",
+      "aliases": [],
+      "ingredientNames": [
+        "卤料",
+        "卤油（大豆油、花椒、辣椒、生姜等）（与卤油都来自成都圣恩、四川新雅轩、四川家佳百味）",
+        "方干"
+      ]
+    },
+    {
+      "id": "braised-d8e15440a0c83b0a",
+      "categoryId": "braised",
+      "name": "卤翅根",
+      "aliases": [],
+      "ingredientNames": [
+        "卤料",
+        "卤油（大豆油、花椒、辣椒、生姜等）（同卤料来自成都圣恩、四川新雅轩、四川家佳百味）",
+        "鸡翅根"
+      ]
+    },
+    {
+      "id": "braised-bfc5f61ee2537c8d",
+      "categoryId": "braised",
+      "name": "卤肉肠",
+      "aliases": [],
+      "ingredientNames": [
+        "卤肉肠（北京二商肉食、福建御味香）",
+        "卤料（四川新雅轩）",
+        "卤油（四川新雅轩）"
+      ]
+    },
+    {
+      "id": "braised-db07cf27fbb207fb",
+      "categoryId": "braised",
+      "name": "卤鸡爪",
+      "aliases": [],
+      "ingredientNames": [
+        "卤料",
+        "卤油（大豆油、花椒、辣椒、生姜等）（同卤料来自成都圣恩、四川新雅轩、四川家佳百味）",
+        "卤鸡爪（鸡爪）（老乡鸡中央厨房腌制、焯水、卤制、速冻，详细成分、配比与步骤老乡鸡官方未公布，请依据个人口味适量调整）"
+      ]
+    },
+    {
+      "id": "braised-5145a14903b7d6d9",
+      "categoryId": "braised",
+      "name": "卤鸡腿",
+      "aliases": [],
+      "ingredientNames": [
+        "卤料",
+        "卤油（大豆油、花椒、辣椒、生姜等）（同卤料来自成都圣恩、四川新雅轩、四川家佳百味）",
+        "卤鸡腿（琵琶腿）（老乡鸡中央厨房腌制、焯水、卤制、速冻，详细成分、配比与步骤老乡鸡官方未公布，请依据个人口味适量调整）"
+      ]
+    },
+    {
+      "id": "braised-45303b71c251dc9f",
+      "categoryId": "braised",
+      "name": "咸蛋黄狮子头（卤制版）",
+      "aliases": [],
+      "ingredientNames": [
+        "咸蛋黄狮子头（正大卜蜂（安徽）、淮安拾分味道、江苏金陵）",
+        "咸蛋黄（福建光阳蛋业、开平旭日蛋品）",
+        "卤料（四川新雅轩）",
+        "卤油（四川新雅轩）"
+      ]
+    },
+    {
+      "id": "braised-967c4f658dbf7b02",
+      "categoryId": "braised",
+      "name": "嗨嗨桶（红油串串）",
+      "aliases": [],
+      "ingredientNames": [
+        "钵钵鸡红油（藤椒油、辣椒油、辣椒等）",
+        "钵钵鸡汤料（与钵钵鸡红油均来自成都圣恩）",
+        "白芝麻",
+        "钵钵鸡串串（鸡翅尖、牛肉、鸡肉、腊肠、豆干、海带、杏鲍菇、千张、木耳、豆皮）（杭州喜牛哥）"
+      ]
+    },
+    {
+      "id": "braised-f5aa42a42873fbf8",
+      "categoryId": "braised",
+      "name": "把子肉",
+      "aliases": [],
+      "ingredientNames": [
+        "五花肉（北京二商大红门、牧原肉食、河南双汇）",
+        "卤料（四川新雅轩）"
+      ]
+    },
+    {
+      "id": "braised-2eb6e76e6a7be222",
+      "categoryId": "braised",
+      "name": "海带结",
+      "aliases": [],
+      "ingredientNames": [
+        "海带扣（荣成爱伦湾）",
+        "卤料（四川新雅轩）",
+        "卤油（四川新雅轩）"
+      ]
+    },
+    {
+      "id": "braised-8f1a3dba8e38117c",
+      "categoryId": "braised",
+      "name": "薄皮青椒",
+      "aliases": [],
+      "ingredientNames": [
+        "薄皮青椒（湖北广鹏嘉业、东莞市新鲜福、蜀海深圳）",
+        "卤料（四川新雅轩）",
+        "卤油（四川新雅轩）"
+      ]
+    },
+    {
+      "id": "blanched-958cd5251fe45158",
+      "categoryId": "blanched",
+      "name": "浇汁西兰花",
+      "aliases": [],
+      "ingredientNames": [
+        "西兰花",
+        "豉油汁"
+      ]
+    },
+    {
+      "id": "blanched-1479e8b6e79e097c",
+      "categoryId": "blanched",
+      "name": "特色热干面",
+      "aliases": [],
+      "ingredientNames": [
+        "热干面条（武汉金香园）",
+        "胡萝卜丁",
+        "热干面复合调味粉（胡椒粉、鸡精、谷氨酸钠、白砂糖）",
+        "热干面调味汁（酿造酱油、酿造陈醋、白砂糖、芝麻油、姜、蒜等）（武汉金香园）",
+        "芝麻酱"
+      ]
+    },
+    {
+      "id": "blanched-afb4fbd2fa62629f",
+      "categoryId": "blanched",
+      "name": "白灼虾（8只）",
+      "aliases": [],
+      "ingredientNames": [
+        "白灼虾（湛江港洋水产）",
+        "葱油（老乡鸡中央厨房）",
+        "味极鲜酱油",
+        "姜片",
+        "葱段",
+        "葱花"
+      ]
+    },
+    {
+      "id": "blanched-db8dfec7da6c097b",
+      "categoryId": "blanched",
+      "name": "菠菜蛋皮丝",
+      "aliases": [],
+      "ingredientNames": [
+        "菠菜",
+        "蛋皮",
+        "盐",
+        "鸡精",
+        "白砂糖",
+        "红椒",
+        "芝麻香油",
+        "大豆油"
+      ]
+    },
+    {
+      "id": "blanched-7474e94525219443",
+      "categoryId": "blanched",
+      "name": "葱油拌面",
+      "aliases": [],
+      "ingredientNames": [
+        "半干面（上海贺寿）",
+        "拌面葱油（大豆油、小葱、大葱、洋葱等）（浙江今味）",
+        "拌面酱（酿造酱油、黄豆、盐、小麦、白砂糖、甜面酱等）（浙江今味）",
+        "葱花"
+      ]
+    },
+    {
+      "id": "blanched-d36b33e949daf8b8",
+      "categoryId": "blanched",
+      "name": "葱油生菜",
+      "aliases": [],
+      "ingredientNames": [
+        "生菜（上海鑫之丰、湖北广鹏嘉业、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "豉油汁（老乡鸡中央厨房）"
+      ]
+    },
+    {
+      "id": "blanched-609a08ef4dafaf02",
+      "categoryId": "blanched",
+      "name": "葱油菜心",
+      "aliases": [],
+      "ingredientNames": [
+        "菜心",
+        "豉油汁（来自成都圣恩、青岛日辰、重庆聚慧、四川新雅轩品牌，网络有售）"
+      ]
+    },
+    {
+      "id": "blanched-74850578ce5b41ad",
+      "categoryId": "blanched",
+      "name": "葱油菜苔",
+      "aliases": [],
+      "ingredientNames": [
+        "菜苔",
+        "豉油汁"
+      ]
+    },
+    {
+      "id": "blanched-34cc51991a93a12b",
+      "categoryId": "blanched",
+      "name": "葱油青菜",
+      "aliases": [],
+      "ingredientNames": [
+        "青菜（上海鑫之丰、上海顺贤、安徽华欣蔬菜合作社、上海崇明蔬菜、湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "豉油汁（老乡鸡中央厨房）"
+      ]
+    },
+    {
+      "id": "blanched-6dc1b4e71fc3caac",
+      "categoryId": "blanched",
+      "name": "香脆木耳",
+      "aliases": [],
+      "ingredientNames": [
+        "木耳",
+        "生抽",
+        "恒顺陈醋",
+        "芝麻香油",
+        "味极鲜酱油",
+        "红椒",
+        "京葱",
+        "白砂糖"
+      ]
+    },
+    {
+      "id": "blanched-9f05eb87e07de444",
+      "categoryId": "blanched",
+      "name": "鸡汤娃娃菜",
+      "aliases": [],
+      "ingredientNames": [
+        "娃娃菜",
+        "老鸡汤"
+      ]
+    },
+    {
+      "id": "blanched-f00860b121ae916c",
+      "categoryId": "blanched",
+      "name": "麻辣鸡块",
+      "aliases": [],
+      "ingredientNames": [
+        "老鸡块（老母鸡）",
+        "白糖",
+        "味极鲜酱油",
+        "麻辣油（辣椒、花椒、大豆油等）",
+        "水",
+        "红椒丁",
+        "京葱丁"
+      ]
+    },
+    {
+      "id": "cold-dishes-4b47576491361228",
+      "categoryId": "cold-dishes",
+      "name": "凉拌莴笋丝",
+      "aliases": [],
+      "ingredientNames": [
+        "莴笋",
+        "红椒",
+        "芝麻香油",
+        "盐",
+        "鸡精",
+        "白砂糖"
+      ]
+    },
+    {
+      "id": "cold-dishes-c47d2cb2005c3958",
+      "categoryId": "cold-dishes",
+      "name": "口水鸡",
+      "aliases": [],
+      "ingredientNames": [
+        "岭南黄（熟）（来自湖州南浔温氏佳味）",
+        "口水鸡底料（来自成都圣恩）",
+        "拌菜红油",
+        "蒜末",
+        "藤椒油",
+        "熟白芝麻",
+        "葱花"
+      ]
+    },
+    {
+      "id": "cold-dishes-532e489ae8083b33",
+      "categoryId": "cold-dishes",
+      "name": "柠檬凤爪",
+      "aliases": [],
+      "ingredientNames": [
+        "柠檬拆骨鸡爪（来自上海杨景亿康）",
+        "莴笋"
+      ]
+    },
+    {
+      "id": "cold-dishes-944b41836c6a59cc",
+      "categoryId": "cold-dishes",
+      "name": "西芹花生米",
+      "aliases": [],
+      "ingredientNames": [
+        "西芹",
+        "花生米",
+        "红椒",
+        "芝麻香油",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "hot-pot-9f49678e25f7e909",
+      "categoryId": "hot-pot",
+      "name": "冒烤鸭",
+      "aliases": [],
+      "ingredientNames": [
+        "烤鸭（来自四川新雅轩）",
+        "冒菜红油（大豆油、辣椒、芝麻、郫县豆瓣等）（来自四川新雅轩）",
+        "冒烤鸭底料（辣椒、蚕豆仁、盐、大豆油等）（来自四川新雅轩）",
+        "蒜",
+        "香菜",
+        "绿豆芽",
+        "千张丝",
+        "白芝麻",
+        "葱"
+      ]
+    },
+    {
+      "id": "hot-pot-d08ef90a3fb5962b",
+      "categoryId": "hot-pot",
+      "name": "嗨嗨锅（泡椒鸡米花米线）",
+      "aliases": [],
+      "ingredientNames": [
+        "米线",
+        "西红柿",
+        "娃娃菜",
+        "木耳",
+        "海带丝",
+        "鸡米花",
+        "骨汤调味料（水、猪油、白砂糖、生姜、大葱等）（来自成都圣恩生物）",
+        "泡椒调味料（泡红椒、泡小米辣、泡姜、泡萝卜、白砂糖等）（来自成都圣恩生物）"
+      ]
+    },
+    {
+      "id": "hot-pot-0700e5e0139e4db4",
+      "categoryId": "hot-pot",
+      "name": "嗨嗨锅（番茄肥牛锅）",
+      "aliases": [],
+      "ingredientNames": [
+        "娃娃菜",
+        "肥牛卷",
+        "西红柿",
+        "金针菇",
+        "木耳",
+        "青菜",
+        "番茄汤膏（来自成都圣恩生物）"
+      ]
+    },
+    {
+      "id": "hot-pot-0c1ff6ff235a569a",
+      "categoryId": "hot-pot",
+      "name": "嗨嗨锅（酸菜鱼米线）",
+      "aliases": [],
+      "ingredientNames": [
+        "米线",
+        "小叶酸菜",
+        "巴沙鱼片",
+        "豆米骨汤调味料（豆米、猪油、白砂糖、猪骨等）（来自浙江今味）",
+        "泡椒调味料（来自成都圣恩生物）"
+      ]
+    },
+    {
+      "id": "hot-pot-721deddfb986878b",
+      "categoryId": "hot-pot",
+      "name": "嗨嗨锅（鲜蔬锅）",
+      "aliases": [],
+      "ingredientNames": [
+        "娃娃菜",
+        "西红柿",
+        "金针菇",
+        "木耳",
+        "青菜",
+        "豆米骨汤调味料（来自浙江今味生物）"
+      ]
+    },
+    {
+      "id": "hot-pot-38bde9e7a8ba004e",
+      "categoryId": "hot-pot",
+      "name": "金汤酸菜鱼",
+      "aliases": [],
+      "ingredientNames": [
+        "小叶酸菜",
+        "去皮巴沙鱼片",
+        "金汤（来自成都圣恩生物、四川民福记、广东美味源）",
+        "糊辣油",
+        "葱"
+      ]
+    },
+    {
+      "id": "hot-pot-affe78d2ab584625",
+      "categoryId": "hot-pot",
+      "name": "金汤酸菜鱼（大份）",
+      "aliases": [],
+      "ingredientNames": [
+        "娃娃菜",
+        "粉丝",
+        "黑鱼片",
+        "金汤（来自成都圣恩生物、四川民福记、广东美味源）",
+        "小叶酸菜",
+        "大豆油",
+        "干红椒",
+        "干青花椒",
+        "蒜",
+        "芝麻",
+        "葱"
+      ]
+    },
+    {
+      "id": "hot-pot-f4366cfc89be4fb6",
+      "categoryId": "hot-pot",
+      "name": "铜锅安格斯肥牛",
+      "aliases": [],
+      "ingredientNames": [
+        "安格斯肥牛（牛胸腹肉）（北京泓睿国际贸易）",
+        "洋葱（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "金针菇（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "肥牛汁调味料（聚慧（重庆））",
+        "大豆油"
+      ]
+    },
+    {
+      "id": "hot-pot-4df213d2cd4a4e0d",
+      "categoryId": "hot-pot",
+      "name": "铜锅川味水煮肉片",
+      "aliases": [],
+      "ingredientNames": [
+        "调理肉片（河南双汇、牧原肉食、北京二商大红门）",
+        "娃娃菜（产地：甘肃、云南）",
+        "三青莴笋（产地：山东、海南）",
+        "木耳（产地：黑龙江）",
+        "水煮料调味酱（聚慧（重庆）、四川新雅轩）",
+        "毛血旺酱（聚慧（重庆）、四川新雅轩）",
+        "大豆油",
+        "蒜子",
+        "干红椒",
+        "葱花"
+      ]
+    },
+    {
+      "id": "hot-pot-13a2d94ee8a544ed",
+      "categoryId": "hot-pot",
+      "name": "铜锅番茄虾滑",
+      "aliases": [],
+      "ingredientNames": [
+        "虾滑（北海逮虾记）",
+        "西红柿（产地：四川、山东）",
+        "娃娃菜（产地：甘肃、云南）",
+        "金针菇（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "青菜（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "番茄汤膏（聚慧（重庆）、四川新雅轩）",
+        "白砂糖",
+        "葱花"
+      ]
+    },
+    {
+      "id": "hot-pot-4f11ae4207a5ac59",
+      "categoryId": "hot-pot",
+      "name": "铜锅豆花鸡",
+      "aliases": [],
+      "ingredientNames": [
+        "去骨鸡腿肉（漯河万中、朝阳宏发、北票宏发、喀左宏发）",
+        "青花椒风味酱（聚慧（重庆））",
+        "豆花豆腐（安吉祖名、武汉祖名、蜀海北京）",
+        "青线椒（湖北广鹏嘉业、江苏甜甜雨、上海鑫之丰、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "大豆油"
+      ]
+    },
+    {
+      "id": "roasted-dfa8ce4a24d741a9",
+      "categoryId": "roasted",
+      "name": "烤肠",
+      "aliases": [],
+      "ingredientNames": [
+        "烤肠（猪肉）（北京二商肉类、福建御味香）"
+      ]
+    },
+    {
+      "id": "fried-1c78dd760c00a5b5",
+      "categoryId": "fried",
+      "name": "傲椒风味翅尖",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡翅尖（福建圣农）",
+        "起酥油"
+      ]
+    },
+    {
+      "id": "fried-111a5a364db2338b",
+      "categoryId": "fried",
+      "name": "嗨嗨桶（炸物桶）",
+      "aliases": [],
+      "ingredientNames": [
+        "香脆鸡腿（琵琶腿）（福建圣农、滁州太阳谷）",
+        "薯饼（土豆）（合肥菲诺）",
+        "鸡米花（安徽正大卜蜂）",
+        "鸡肉洋葱圈（福建圣农）",
+        "鸡翅尖（福建圣农）",
+        "起酥油"
+      ]
+    },
+    {
+      "id": "fried-d37c03959bd4c758",
+      "categoryId": "fried",
+      "name": "心形鸡排",
+      "aliases": [],
+      "ingredientNames": [
+        "心形鸡排（鸡胸肉）（山东凤祥）",
+        "起酥油"
+      ]
+    },
+    {
+      "id": "fried-d8dd6b9ab6a1f6c2",
+      "categoryId": "fried",
+      "name": "手枪大鸡腿",
+      "aliases": [],
+      "ingredientNames": [
+        "大鸡腿（福建圣农）",
+        "起酥油"
+      ]
+    },
+    {
+      "id": "fried-0fec97532c931a89",
+      "categoryId": "fried",
+      "name": "棒棒虾",
+      "aliases": [],
+      "ingredientNames": [
+        "棒棒虾（南美白虾）（荣成皇朝马汉）",
+        "起酥油"
+      ]
+    },
+    {
+      "id": "fried-ec89bce6336f3d9e",
+      "categoryId": "fried",
+      "name": "炸肉肠",
+      "aliases": [],
+      "ingredientNames": [
+        "烤肠（猪肉）（北京二商肉食、福建御味香）",
+        "起酥油（中粮东海粮油（张家港）、嘉吉粮油（南通））"
+      ]
+    },
+    {
+      "id": "fried-8895fbd1a1a126f7",
+      "categoryId": "fried",
+      "name": "炸鸡排",
+      "aliases": [],
+      "ingredientNames": [
+        "雪花鸡排（鸡胸肉）（安徽正大卜蜂）",
+        "起酥油"
+      ]
+    },
+    {
+      "id": "fried-9f613c1b17e4cf7e",
+      "categoryId": "fried",
+      "name": "炸鸡排（普通鸡排）",
+      "aliases": [],
+      "ingredientNames": [
+        "普通鸡排（正大卜蜂（安徽）、太阳谷（滁州）、山东众客）",
+        "起酥油（中粮东海粮油（张家港）、嘉吉粮油（南通））"
+      ]
+    },
+    {
+      "id": "fried-67b459dd7ed61599",
+      "categoryId": "fried",
+      "name": "炸鸡排（调理鸡排）",
+      "aliases": [],
+      "ingredientNames": [
+        "调理鸡排（正大卜蜂（安徽））",
+        "面包糠（江苏宝立）",
+        "起酥油（中粮东海粮油（张家港）、嘉吉粮油（南通））"
+      ]
+    },
+    {
+      "id": "fried-6c3594d0f3ba6d3d",
+      "categoryId": "fried",
+      "name": "炸鸡腿",
+      "aliases": [],
+      "ingredientNames": [
+        "香脆鸡腿（琵琶腿）（福建圣农、滁州太阳谷）",
+        "起酥油"
+      ]
+    },
+    {
+      "id": "fried-0847c1c174917e39",
+      "categoryId": "fried",
+      "name": "生炸大鸡腿",
+      "aliases": [],
+      "ingredientNames": [
+        "生炸大鸡腿（鸡全腿）（山东凤祥）",
+        "起酥油"
+      ]
+    },
+    {
+      "id": "fried-bc7493a34b3e77c1",
+      "categoryId": "fried",
+      "name": "糖糕（红糖馅）",
+      "aliases": [],
+      "ingredientNames": [
+        "糖糕（新乡富元）",
+        "起酥油（嘉吉粮油（南通）、中粮东海粮油（张家港））"
+      ]
+    },
+    {
+      "id": "fried-09897d5b25c7d4ed",
+      "categoryId": "fried",
+      "name": "脆皮鸡翅",
+      "aliases": [],
+      "ingredientNames": [
+        "脆皮鸡翅（正大卜蜂（安徽）、太阳谷（滁州））",
+        "起酥油（中粮东海粮油（张家港）、嘉吉粮油（南通））"
+      ]
+    },
+    {
+      "id": "fried-c7548b72b7ba30fe",
+      "categoryId": "fried",
+      "name": "薯条",
+      "aliases": [],
+      "ingredientNames": [
+        "薯条（安徽和佳美贸易）",
+        "起酥油（中粮东海粮油（张家港）、嘉吉粮油（南通））"
+      ]
+    },
+    {
+      "id": "fried-ac7c4d5410f65bf2",
+      "categoryId": "fried",
+      "name": "香脆薯饼",
+      "aliases": [],
+      "ingredientNames": [
+        "薯饼（土豆）（合肥菲诺）",
+        "起酥油"
+      ]
+    },
+    {
+      "id": "fried-e9d5d18aa746917a",
+      "categoryId": "fried",
+      "name": "香芋地瓜丸",
+      "aliases": [],
+      "ingredientNames": [
+        "香芋地瓜丸（香芋、红薯、白糖等）（天津快厨）",
+        "起酥油"
+      ]
+    },
+    {
+      "id": "fried-1227c31b93dec0a2",
+      "categoryId": "fried",
+      "name": "香酥鸡米花",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡米花（安徽正大卜蜂）",
+        "起酥油"
+      ]
+    },
+    {
+      "id": "fried-b7cb79425c949f9f",
+      "categoryId": "fried",
+      "name": "鸡肉洋葱圈",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡肉洋葱圈（福建圣农）",
+        "起酥油"
+      ]
+    },
+    {
+      "id": "staples-cd7adc79db72f99c",
+      "categoryId": "staples",
+      "name": "Q 弹虾滑馄饨",
+      "aliases": [],
+      "ingredientNames": [
+        "虾滑馄饨（老乡鸡中央厨房）",
+        "熟猪油（老乡鸡中央厨房）",
+        "蛋丝（老乡鸡中央厨房）",
+        "紫菜（阿一波）",
+        "盐",
+        "鸡精",
+        "味精",
+        "浓缩鸡汁",
+        "白胡椒粉"
+      ]
+    },
+    {
+      "id": "staples-a71d28eab053dc2e",
+      "categoryId": "staples",
+      "name": "五彩鸡丝拌面",
+      "aliases": [],
+      "ingredientNames": [
+        "大麦若叶拉面（江苏科瑞贸易）",
+        "老母鸡鸡丝（老乡鸡中央厨房）",
+        "黄瓜（湖北广鹏嘉业、江苏甜甜雨）",
+        "胡萝卜（江苏甜甜雨、湖北广鹏嘉业）",
+        "绿豆芽（安吉祖名、武汉祖名）",
+        "蛋皮（老乡鸡中央厨房）",
+        "生抽",
+        "葱香调味料",
+        "陈醋",
+        "蚝油",
+        "白砂糖",
+        "鸡精",
+        "藤椒油",
+        "芝麻香油"
+      ]
+    },
+    {
+      "id": "staples-89c91cfb19f960d8",
+      "categoryId": "staples",
+      "name": "大大大块牛腩面",
+      "aliases": [],
+      "ingredientNames": [
+        "鲜面",
+        "牛腩",
+        "青菜",
+        "茶叶蛋",
+        "底料（酱油、水、花椒油、大蒜等）（来自成都圣恩生物）",
+        "红油",
+        "熟猪油",
+        "骨汤调味料（水、猪油、白砂糖、生姜、大葱等）（来自成都圣恩生物）",
+        "蒜子",
+        "香菜",
+        "清油火锅底料(大豆油、郫县豆瓣、辣椒、花椒、黑胡椒等）（来自成都圣恩生物）",
+        "姜片",
+        "菜籽油",
+        "白砂糖",
+        "藤椒油",
+        "老抽"
+      ]
+    },
+    {
+      "id": "staples-08cd9ac19b4b5047",
+      "categoryId": "staples",
+      "name": "大排面",
+      "aliases": [],
+      "ingredientNames": [
+        "手工挂面",
+        "青菜",
+        "茶叶蛋",
+        "油炸大排（来自江苏淮安苏食）",
+        "卤料",
+        "卤油（大豆油、花椒、辣椒、生姜等）",
+        "熟猪油",
+        "盐",
+        "老抽",
+        "蒜花"
+      ]
+    },
+    {
+      "id": "staples-3ab6851c92f29711",
+      "categoryId": "staples",
+      "name": "大盘肥肠鸡手工面",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡块（鸡边腿）",
+        "肥肠",
+        "肥肠鸡酱料（火锅底料、红油豆瓣、牛油、大豆油、菜籽油、干红椒、八角、陈皮、山奈等）（老乡鸡中央厨房切配、炒制，详细成分、配比与步骤老乡鸡官方未公布，请依据个人口味适量调整）",
+        "肥肠鸡泡菜包（白萝卜、豇豆、大叶芥菜、二荆条、野山椒）",
+        "芋艿",
+        "香菜",
+        "生姜",
+        "蒜子",
+        "京葱",
+        "熟猪油",
+        "大豆油",
+        "芝麻香油",
+        "花椒油",
+        "干青花椒",
+        "干红辣椒",
+        "白芝麻",
+        "面胚"
+      ]
+    },
+    {
+      "id": "staples-557abfbafccd1334",
+      "categoryId": "staples",
+      "name": "姬松茸菌子鸡汤面",
+      "aliases": [],
+      "ingredientNames": [
+        "鲜Q 面（南京金吉）",
+        "姬松茸菌菇包（云南鸿贵）",
+        "老鸡汤（老乡鸡中央厨房）",
+        "老鸡块",
+        "葱花"
+      ]
+    },
+    {
+      "id": "staples-8d52611cf4bd6493",
+      "categoryId": "staples",
+      "name": "杂粮饭",
+      "aliases": [],
+      "ingredientNames": [
+        "紫薯杂粮饭：",
+        "杂粮（紫薯纤体饭）",
+        "大米",
+        "大豆油",
+        "三黑元气饭：",
+        "杂粮（三黑元气饭）"
+      ]
+    },
+    {
+      "id": "staples-cbb528b853c351ed",
+      "categoryId": "staples",
+      "name": "泡椒鸡杂面",
+      "aliases": [],
+      "ingredientNames": [
+        "手工挂面/手擀面（金寨先徽、陕西金沙河、老乡鸡中央厨房）",
+        "鸡肝、鸡肫（福建圣农（浦城）、正大（宿迁）、青岛九联、福建圣农、漯河万中、朝阳宏发）",
+        "青菜（湖北广鹏嘉业、江苏甜甜雨、江苏甜甜雨）",
+        "茶叶蛋（老乡鸡中央厨房）",
+        "老鸡汤（老乡鸡中央厨房）",
+        "熟猪油（老乡鸡中央厨房）",
+        "泡椒酱（四川民福记）",
+        "泡小米辣",
+        "泡红椒",
+        "生姜",
+        "蒜子",
+        "香葱",
+        "菜籽油",
+        "生抽",
+        "鸡精",
+        "白胡椒粉"
+      ]
+    },
+    {
+      "id": "staples-966b2d90b6dcb74a",
+      "categoryId": "staples",
+      "name": "浓香整块鸡汤面",
+      "aliases": [],
+      "ingredientNames": [
+        "鲜面",
+        "汤料（水、猪油、白砂糖、生姜、大葱等）",
+        "小母鸡",
+        "青菜",
+        "老鸡汤"
+      ]
+    },
+    {
+      "id": "staples-7372bdb9406f641f",
+      "categoryId": "staples",
+      "name": "炸鸡腿时蔬面",
+      "aliases": [],
+      "ingredientNames": [
+        "意大利面（上海贺寿、河南厨香传奇）",
+        "番茄肉酱（成都圣恩、青岛日辰、合肥昕先）",
+        "手枪鸡腿（福建圣农）",
+        "西兰花",
+        "南瓜",
+        "玉米",
+        "起酥油"
+      ]
+    },
+    {
+      "id": "staples-8b5d921b8e66c1a9",
+      "categoryId": "staples",
+      "name": "特色鸡汤馄饨",
+      "aliases": [],
+      "ingredientNames": [
+        "馄饨（去皮前夹肉、后座肉、清酱汁、淀粉、小麦粉、盐、白砂糖等）（老乡鸡中央厨房和面、拌馅、成型、速冻，详细成分、配比与步骤老乡鸡官方未公布，请依据个人口味适量调整）",
+        "老鸡汤",
+        "葱花"
+      ]
+    },
+    {
+      "id": "staples-9ac33a541e513378",
+      "categoryId": "staples",
+      "name": "番茄鸡蛋面",
+      "aliases": [],
+      "ingredientNames": [
+        "手工挂面",
+        "西红柿",
+        "鸡蛋",
+        "青菜",
+        "葱花",
+        "番茄汤膏（番茄酱、白砂糖等）（来自成都圣恩生物）",
+        "大豆油",
+        "盐"
+      ]
+    },
+    {
+      "id": "staples-c83cd5aac5552350",
+      "categoryId": "staples",
+      "name": "砂锅荠菜鲜肉馄饨",
+      "aliases": [],
+      "ingredientNames": [
+        "西红柿",
+        "木耳",
+        "青菜",
+        "荠菜鲜肉馄饨",
+        "老鸡汤"
+      ]
+    },
+    {
+      "id": "staples-8f134189cb09afb9",
+      "categoryId": "staples",
+      "name": "笋子鸡丁盖饭（包菜版）",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡丁（福建圣农、正大卜蜂（安徽）、山东众客、老乡鸡中央厨房）",
+        "剁椒酱（老乡鸡中央厨房）",
+        "小米辣（红河宏斌）",
+        "罗汉笋块（成都吉食道、四川纤多多）",
+        "茶叶蛋（老乡鸡中央厨房）",
+        "包菜（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "豉油汁（老乡鸡中央厨房）",
+        "大米（产地：黑龙江）",
+        "大豆油",
+        "蒜花",
+        "老抽",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "staples-22b3c0b1b4143491",
+      "categoryId": "staples",
+      "name": "笋子鸡丁盖饭（菜苔版）",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡丁（福建圣农、正大卜蜂（安徽）、山东众客、老乡鸡中央厨房）",
+        "剁椒酱（老乡鸡中央厨房）",
+        "小米辣（红河宏斌）",
+        "罗汉笋块（成都吉食道、四川纤多多）",
+        "茶叶蛋（老乡鸡中央厨房）",
+        "菜苔（安徽华园、安徽金华萃、余姚谷满仓、响水万银、浙江弘扬、慈溪三星、浙江银河、绍兴绿容、江苏三叶）",
+        "豉油汁（老乡鸡中央厨房）",
+        "大米（产地：黑龙江）",
+        "大豆油",
+        "蒜花",
+        "老抽",
+        "盐",
+        "鸡精"
+      ]
+    },
+    {
+      "id": "staples-030f8343e3618faf",
+      "categoryId": "staples",
+      "name": "米饭",
+      "aliases": [],
+      "ingredientNames": [
+        "大米",
+        "大豆油"
+      ]
+    },
+    {
+      "id": "staples-d6755ed37418866a",
+      "categoryId": "staples",
+      "name": "素面",
+      "aliases": [],
+      "ingredientNames": [
+        "手工挂面（合肥吴山、金寨先徽陕西金沙河）",
+        "蒜花",
+        "熟猪油",
+        "草菇老抽"
+      ]
+    },
+    {
+      "id": "staples-a541bfe4bfdc02b2",
+      "categoryId": "staples",
+      "name": "紫薯杂粮饭",
+      "aliases": [],
+      "ingredientNames": [
+        "杂粮（厦门祖贵）",
+        "大米（产地：黑龙江）",
+        "大豆油"
+      ]
+    },
+    {
+      "id": "staples-1f7a56dde5428f06",
+      "categoryId": "staples",
+      "name": "红米糙米红薯饭",
+      "aliases": [],
+      "ingredientNames": [
+        "杂粮（红米糙米红薯饭）",
+        "大米",
+        "大豆油"
+      ]
+    },
+    {
+      "id": "staples-29ac981fb7f884d4",
+      "categoryId": "staples",
+      "name": "老母鸡汤面",
+      "aliases": [],
+      "ingredientNames": [
+        "鲜Q 面（南京金吉）",
+        "老鸡汤（老乡鸡中央厨房）",
+        "老母鸡鸡腿（湖北裕邦）",
+        "青菜（湖北广鹏嘉业、江苏甜甜雨、蜀海深圳、蜀海北京）",
+        "茶叶蛋（老乡鸡中央厨房）",
+        "蒜花"
+      ]
+    },
+    {
+      "id": "staples-0eeab0e4433f8983",
+      "categoryId": "staples",
+      "name": "老鸡扬米面",
+      "aliases": [],
+      "ingredientNames": [
+        "扬米面",
+        "老鸡汤",
+        "老母鸡块",
+        "青菜",
+        "蛋皮",
+        "葱花"
+      ]
+    },
+    {
+      "id": "staples-839c8dde8e62717e",
+      "categoryId": "staples",
+      "name": "肥西老母鸡汤面",
+      "aliases": [],
+      "ingredientNames": [
+        "鲜面",
+        "鸡丝",
+        "蛋皮",
+        "青菜",
+        "老鸡汤"
+      ]
+    },
+    {
+      "id": "staples-c375a494248c1ae6",
+      "categoryId": "staples",
+      "name": "西红柿炒鸡蛋盖饭",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡蛋（寿县老乡鸡家禽养殖、利辛老乡鸡养殖、北京惠乐之源）",
+        "西红柿（产地：四川、山东）",
+        "琵琶腿（北票宏发、朝阳宏发、福建圣农（浦城）、福建圣农、喀左宏发、漯河万中、青岛中新致和）",
+        "卤料（四川新雅轩）",
+        "卤油（四川新雅轩）",
+        "大米",
+        "大豆油",
+        "盐",
+        "鸡精",
+        "玉米淀粉"
+      ]
+    },
+    {
+      "id": "staples-72600b55c93f8528",
+      "categoryId": "staples",
+      "name": "阳春面",
+      "aliases": [],
+      "ingredientNames": [
+        "手工挂面（金寨先徽、陕西金沙河）",
+        "白胡椒粉（长沙彩云）",
+        "熟猪油（老乡鸡中央厨房）",
+        "青蒜花（江苏甜甜雨、蜀海深圳、蜀海北京、老乡鸡中央厨房）",
+        "十三香",
+        "草菇老抽",
+        "盐",
+        "鸡精",
+        "浓缩鸡汁"
+      ]
+    },
+    {
+      "id": "staples-58dad80a5ba8cf48",
+      "categoryId": "staples",
+      "name": "雪菜肉丝面",
+      "aliases": [],
+      "ingredientNames": [
+        "手擀面",
+        "雪菜肉丝（黄雪菜、后座肉、小米辣、红椒、盐、老抽、蚝油等）",
+        "骨汤调味料",
+        "西红柿",
+        "千张丝",
+        "大豆油",
+        "炒菜基料",
+        "葱花"
+      ]
+    },
+    {
+      "id": "staples-d396848558d153ba",
+      "categoryId": "staples",
+      "name": "香菇鸡汤面",
+      "aliases": [],
+      "ingredientNames": [
+        "手工挂面",
+        "鸡杂包（鸡肝、鸡心、肾肠、闷蛋、鸡肫、盐等）",
+        "蛋皮",
+        "老鸡汤",
+        "老母鸡块",
+        "香菇",
+        "青菜",
+        "青蒜花"
+      ]
+    },
+    {
+      "id": "staples-54e90ee345a2f029",
+      "categoryId": "staples",
+      "name": "香辣牛肉面",
+      "aliases": [],
+      "ingredientNames": [
+        "手擀面",
+        "香辣牛肉（牛胸肉）",
+        "茶叶蛋",
+        "牛肉面汤料（咖喱粉、牛油、鸡精等）（老乡鸡中央厨房自制，详细成分、配比与步骤老乡鸡官方未公布，请依据个人口味适量调整）",
+        "青菜",
+        "青蒜花",
+        "香菜"
+      ]
+    },
+    {
+      "id": "staples-84f7a9bdb16d1e44",
+      "categoryId": "staples",
+      "name": "香辣牛腩面",
+      "aliases": [],
+      "ingredientNames": [
+        "生鲜面（上海贺寿）",
+        "红烧牛腩（老乡鸡中央厨房）",
+        "香菜（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "香辣红油（四川翠宏）",
+        "蒜花"
+      ]
+    },
+    {
+      "id": "staples-f1eb9e459e2d4264",
+      "categoryId": "staples",
+      "name": "香辣鸡丁拌面",
+      "aliases": [],
+      "ingredientNames": [
+        "手擀面或鲜面",
+        "鸡丁（去骨鸡腿肉）",
+        "香干丁",
+        "鲜红小米辣",
+        "线椒",
+        "蒜子",
+        "炒菜基料",
+        "大豆油",
+        "底料（酱油、水、花椒油、大蒜等）（来自成都圣恩生物）",
+        "拌菜红油",
+        "芝麻酱",
+        "青菜"
+      ]
+    },
+    {
+      "id": "staples-6f80bd037fd0d75b",
+      "categoryId": "staples",
+      "name": "鱼香肉丝盖饭（包菜版）",
+      "aliases": [],
+      "ingredientNames": [
+        "调理肉丝（老乡鸡中央厨房）",
+        "清水笋丝（福建领峰、漳州明成）",
+        "胡萝卜（安徽源海、大年初一（上海）、北京惠乐之源、湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "木耳（东宁山友、浙江味了得）",
+        "鱼香风味酱（聚慧（重庆）、四川新雅轩）",
+        "包菜（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "豉油汁（老乡鸡中央厨房）",
+        "茶叶蛋（老乡鸡中央厨房）",
+        "大米",
+        "大豆油"
+      ]
+    },
+    {
+      "id": "staples-36120df4f504aab9",
+      "categoryId": "staples",
+      "name": "鱼香肉丝盖饭（菜苔版）",
+      "aliases": [],
+      "ingredientNames": [
+        "调理肉丝（老乡鸡中央厨房）",
+        "清水笋丝（福建领峰、漳州明成）",
+        "胡萝卜（安徽源海、大年初一（上海）、北京惠乐之源、湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "木耳（东宁山友、浙江味了得）",
+        "鱼香风味酱（聚慧（重庆）、四川新雅轩）",
+        "菜苔（安徽华园、安徽金华萃、余姚谷满仓、响水万银、浙江弘扬、慈溪三星、浙江银河、绍兴绿容、江苏三叶）",
+        "豉油汁（老乡鸡中央厨房）",
+        "茶叶蛋（老乡鸡中央厨房）",
+        "大米",
+        "大豆油"
+      ]
+    },
+    {
+      "id": "staples-6967fa3c750ce2c5",
+      "categoryId": "staples",
+      "name": "鸡杂手擀面",
+      "aliases": [],
+      "ingredientNames": [
+        "手擀面（老乡鸡中央厨房）",
+        "鸡肝、鸡肫（福建圣农（浦城）、正大（宿迁）、青岛九联、福建圣农、漯河万中、朝阳宏发）",
+        "鸡杂料（聚慧（重庆）、四川新雅轩）",
+        "老母鸡（老乡鸡中央厨房）",
+        "鸡油（老乡鸡中央厨房）",
+        "葱花",
+        "盐",
+        "调味料（鸡汤专用）"
+      ]
+    },
+    {
+      "id": "breakfast-d0a5fb995560717f",
+      "categoryId": "breakfast",
+      "name": "包子",
+      "aliases": [],
+      "ingredientNames": [
+        "无特别说明外，皆来自南京中茂、山东康喜",
+        "手工香菇青菜包（也来自扬州冶春）",
+        "手工麻辣海带包",
+        "手工鲜肉包（也来自扬州冶春）",
+        "大肉包",
+        "牛肉粉丝包（仅来自南京中茂）"
+      ]
+    },
+    {
+      "id": "breakfast-739990af2173578f",
+      "categoryId": "breakfast",
+      "name": "奶黄鸡包",
+      "aliases": [],
+      "ingredientNames": [
+        "奶黄鸡包（小麦粉、玉米粉、鸡蛋、白砂糖等）（来自郑州千味央厨）"
+      ]
+    },
+    {
+      "id": "breakfast-c225b70ab65007ed",
+      "categoryId": "breakfast",
+      "name": "小米南瓜粥",
+      "aliases": [],
+      "ingredientNames": [
+        "小黄米",
+        "南瓜丁"
+      ]
+    },
+    {
+      "id": "breakfast-11e9f599c2edd65d",
+      "categoryId": "breakfast",
+      "name": "手工春卷",
+      "aliases": [],
+      "ingredientNames": [
+        "手工春卷（来自安徽大狼食品）",
+        "起酥油"
+      ]
+    },
+    {
+      "id": "breakfast-8de6a5d154d68555",
+      "categoryId": "breakfast",
+      "name": "手工烧麦",
+      "aliases": [],
+      "ingredientNames": [
+        "手工烧麦（来自山东康喜）"
+      ]
+    },
+    {
+      "id": "breakfast-49e6b40eb6f67b0a",
+      "categoryId": "breakfast",
+      "name": "水煮蛋",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡蛋"
+      ]
+    },
+    {
+      "id": "breakfast-0d5e157803d49749",
+      "categoryId": "breakfast",
+      "name": "牛肉盒",
+      "aliases": [],
+      "ingredientNames": [
+        "牛肉盒（来自新乡富元）",
+        "起酥油"
+      ]
+    },
+    {
+      "id": "breakfast-f4b3b71e7d86e84a",
+      "categoryId": "breakfast",
+      "name": "现炸大油条",
+      "aliases": [],
+      "ingredientNames": [
+        "酥脆大油条（小麦粉）（来自郑州千味央厨食品、日照天海食品）",
+        "起酥油"
+      ]
+    },
+    {
+      "id": "breakfast-b9aad2add96c9d25",
+      "categoryId": "breakfast",
+      "name": "现熬豆粥",
+      "aliases": [],
+      "ingredientNames": [
+        "粥米",
+        "大米",
+        "糯米",
+        "麻豆或绿豆",
+        "碱粉"
+      ]
+    },
+    {
+      "id": "breakfast-8c9b128e8949c971",
+      "categoryId": "breakfast",
+      "name": "白米粥",
+      "aliases": [],
+      "ingredientNames": [
+        "粥米",
+        "大米",
+        "糯米"
+      ]
+    },
+    {
+      "id": "breakfast-2109a77495147bea",
+      "categoryId": "breakfast",
+      "name": "皮蛋瘦肉粥",
+      "aliases": [],
+      "ingredientNames": [
+        "粥米（五常四海米业）",
+        "大米（产地：黑龙江）",
+        "糯米（南陵永兴米业）",
+        "皮蛋（福建光阳蛋业、开平旭日蛋品）",
+        "瘦肉末（老乡鸡中央厨房）",
+        "姜片",
+        "鸡精",
+        "食盐",
+        "白胡椒粉",
+        "麻油",
+        "葱花",
+        "水"
+      ]
+    },
+    {
+      "id": "breakfast-05f1183d257522d6",
+      "categoryId": "breakfast",
+      "name": "粢饭糕",
+      "aliases": [],
+      "ingredientNames": [
+        "粢饭糕",
+        "起酥油"
+      ]
+    },
+    {
+      "id": "breakfast-16c644fd9ea8ea8c",
+      "categoryId": "breakfast",
+      "name": "糍糕",
+      "aliases": [],
+      "ingredientNames": [
+        "糍糕（老乡鸡中央厨房）",
+        "起酥油（嘉吉粮油南通、中粮东海粮油工业张家港）"
+      ]
+    },
+    {
+      "id": "breakfast-33a57a5e00308d57",
+      "categoryId": "breakfast",
+      "name": "糯米杂谷饭团（奥尔良鸡肉馅）",
+      "aliases": [],
+      "ingredientNames": [
+        "奥尔良鸡肉米汉堡（厦门陈纪乐肴居）"
+      ]
+    },
+    {
+      "id": "breakfast-465369b5e2b5784e",
+      "categoryId": "breakfast",
+      "name": "老面小笼包",
+      "aliases": [],
+      "ingredientNames": [
+        "老面小笼包（老乡鸡中央厨房）"
+      ]
+    },
+    {
+      "id": "breakfast-341ca1a259ee6714",
+      "categoryId": "breakfast",
+      "name": "老面馒头",
+      "aliases": [],
+      "ingredientNames": [
+        "老面馒头（新乡富元）"
+      ]
+    },
+    {
+      "id": "breakfast-2045d490637476a9",
+      "categoryId": "breakfast",
+      "name": "花卷",
+      "aliases": [],
+      "ingredientNames": [
+        "花卷（小麦粉、香葱）（来自新乡富元、天津快厨餐饮）"
+      ]
+    },
+    {
+      "id": "breakfast-2935dd4ff874c4ac",
+      "categoryId": "breakfast",
+      "name": "茶叶蛋",
+      "aliases": [],
+      "ingredientNames": [
+        "茶叶蛋（老乡鸡中央厨房卤制，详细成分、配比与步骤老乡鸡官方未公布，请依据个人口味适量调整）"
+      ]
+    },
+    {
+      "id": "breakfast-5b06a7ef310b7afe",
+      "categoryId": "breakfast",
+      "name": "荠菜鲜肉蒸饺",
+      "aliases": [],
+      "ingredientNames": [
+        "荠菜鲜肉蒸饺（小麦粉、猪肉、荠菜、盐、鸡精等）（来自郑州千味央厨、山东康喜）"
+      ]
+    },
+    {
+      "id": "breakfast-e42e31a047a50b10",
+      "categoryId": "breakfast",
+      "name": "葱香酱肉包",
+      "aliases": [],
+      "ingredientNames": [
+        "葱香酱肉包（南京中茂、山东康喜、扬州东园）"
+      ]
+    },
+    {
+      "id": "breakfast-98ea8f775da70f18",
+      "categoryId": "breakfast",
+      "name": "蔬菜鸡蛋卷饼",
+      "aliases": [],
+      "ingredientNames": [
+        "卷饼（新乡富元）",
+        "包菜（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "鸡蛋（利辛老乡鸡养殖、寿县老乡鸡家禽养殖）",
+        "粉丝（南京一来一往）",
+        "胡萝卜丝（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "大豆油（非转基因）",
+        "鸡精",
+        "蚝油",
+        "生抽"
+      ]
+    },
+    {
+      "id": "breakfast-451e577af12c7472",
+      "categoryId": "breakfast",
+      "name": "蛋饼",
+      "aliases": [],
+      "ingredientNames": [
+        "面粉",
+        "鸡蛋液",
+        "葱花",
+        "大豆油",
+        "盐"
+      ]
+    },
+    {
+      "id": "breakfast-21c09aa7c1b25ddf",
+      "categoryId": "breakfast",
+      "name": "赤豆糊元宵",
+      "aliases": [],
+      "ingredientNames": [
+        "红豆、豆沙、小元宵、藕粉、冰糖"
+      ]
+    },
+    {
+      "id": "breakfast-4157068ab06df141",
+      "categoryId": "breakfast",
+      "name": "酥皮萝卜丝馅饼",
+      "aliases": [],
+      "ingredientNames": [
+        "酥皮萝卜丝馅饼（小麦粉、白萝卜、食用猪油、胡萝卜、香葱、淀粉、姜、盐、白砂糖等）（来自新乡富元食品）",
+        "起酥油"
+      ]
+    },
+    {
+      "id": "breakfast-0e444650caf6823d",
+      "categoryId": "breakfast",
+      "name": "饭团",
+      "aliases": [],
+      "ingredientNames": [
+        "紫米饭团（来自上海桃李）",
+        "原味肉松饭团（来自上海清美）",
+        "蜜枣谷物饭团（来自上海清美）"
+      ]
+    },
+    {
+      "id": "breakfast-10b05cbd591e7ca9",
+      "categoryId": "breakfast",
+      "name": "馒头",
+      "aliases": [],
+      "ingredientNames": [
+        "小麦粉",
+        "黑米粉",
+        "红糖",
+        "红枣",
+        "栗仁",
+        "糜子",
+        "玉米碴子",
+        "纯牛奶",
+        "南瓜泥",
+        "豆沙",
+        "（馒头分为老面馒头、白面馒头、黑米馒头、栗丁红糖大枣馒头、粗粮黄馍馍几类，分别由：老面馒头——新乡富元食品，白面馒头、黑米馒头——安徽青松食品，栗丁红糖大枣馒头、粗粮黄馍馍——青龙满族自治县双合盛生态农产品供应）"
+      ]
+    },
+    {
+      "id": "breakfast-e4161ce94a5b3d05",
+      "categoryId": "breakfast",
+      "name": "香脆土豆丝饼",
+      "aliases": [],
+      "ingredientNames": [
+        "香脆土豆丝饼（湖北真味）",
+        "起酥油（嘉吉粮油（南通）、中粮东海粮油（张家港））"
+      ]
+    },
+    {
+      "id": "breakfast-569d9a74234aff66",
+      "categoryId": "breakfast",
+      "name": "香脆春卷",
+      "aliases": [],
+      "ingredientNames": [
+        "手工春卷（安徽大狼）",
+        "起酥油（嘉吉粮油（南通）、中粮东海粮油（张家港））"
+      ]
+    },
+    {
+      "id": "breakfast-184d8af2f62ef212",
+      "categoryId": "breakfast",
+      "name": "香菇猪肉烧麦",
+      "aliases": [],
+      "ingredientNames": [
+        "香菇猪肉烧麦（新乡富元、南京中茂、山东康喜）"
+      ]
+    },
+    {
+      "id": "breakfast-b629c09bca0aa211",
+      "categoryId": "breakfast",
+      "name": "香菇青菜包（菠菜面皮）",
+      "aliases": [],
+      "ingredientNames": [
+        "香菇青菜包（南京中茂、山东康喜、扬州东园）"
+      ]
+    },
+    {
+      "id": "breakfast-c1c3bc676137ba91",
+      "categoryId": "breakfast",
+      "name": "香酥牛肉饼",
+      "aliases": [],
+      "ingredientNames": [
+        "圆葱牛肉饼（来自新乡富元、山东康喜）"
+      ]
+    },
+    {
+      "id": "breakfast-7b4ccd08e7e75fff",
+      "categoryId": "breakfast",
+      "name": "鸡丝沙汤",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡丝（老乡鸡中央厨房）",
+        "沙汤骨汤料（浙江今味）",
+        "沙汤调味粉（浙江今味）",
+        "芝麻香油（益海嘉里（安徽）粮油、合肥燕庄）",
+        "鸡蛋（利辛老乡鸡养殖、寿县老乡鸡家禽养殖、北京惠乐之源）",
+        "黑胡椒粉（长沙彩云）",
+        "木耳（老乡鸡中央厨房）",
+        "香菜（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "玉米淀粉（益海嘉里（安徽）粮油）"
+      ]
+    },
+    {
+      "id": "breakfast-e11e7be7bf491960",
+      "categoryId": "breakfast",
+      "name": "鸡汁汤包",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡汁汤包（小麦粉、前夹肉、熟猪油、皮冻、生姜、香葱、鸡粉、白胡椒、清酱汁、老抽、白糖、盐）（老乡鸡中央厨房和面、醒发、拌馅、成型、速冻，详细步骤与配比老乡鸡官方未公布，请依据个人口味适量调整）"
+      ]
+    },
+    {
+      "id": "breakfast-e250f248b663491c",
+      "categoryId": "breakfast",
+      "name": "鸡汁辣糊汤",
+      "aliases": [],
+      "ingredientNames": [
+        "鸡丝（老乡鸡中央厨房）",
+        "海带丝（山东海之宝、荣成爱伦湾）",
+        "干丝（安吉祖名、扬州龙伟、杭州豆制食品、武汉祖名）",
+        "鸡蛋（利辛老乡鸡养殖、寿县老乡鸡家禽养殖）",
+        "辣糊汤调料（青岛日辰）",
+        "玉米淀粉（益海嘉里（安徽）粮油）",
+        "芝麻香油"
+      ]
+    },
+    {
+      "id": "breakfast-82c72737522190bd",
+      "categoryId": "breakfast",
+      "name": "黑全麦鸡丁包",
+      "aliases": [],
+      "ingredientNames": [
+        "黑全麦鸡丁包（扬州东园、南京中茂）"
+      ]
+    },
+    {
+      "id": "drinks-a94287a5f0c69138",
+      "categoryId": "drinks",
+      "name": "东方树叶（335mL）",
+      "aliases": [],
+      "ingredientNames": [
+        "东方树叶（335mL）（农夫山泉（淳安坪山））"
+      ]
+    },
+    {
+      "id": "drinks-fcdceb0f464482c8",
+      "categoryId": "drinks",
+      "name": "农夫山泉矿泉水（运动盖）",
+      "aliases": [],
+      "ingredientNames": [
+        "农夫山泉矿泉水（运动盖）（农夫山泉（淳安坪山））"
+      ]
+    },
+    {
+      "id": "drinks-935a34e0c980d599",
+      "categoryId": "drinks",
+      "name": "劲酒",
+      "aliases": [],
+      "ingredientNames": [
+        "劲酒（劲牌）"
+      ]
+    },
+    {
+      "id": "drinks-f2dcc81bce8ba70d",
+      "categoryId": "drinks",
+      "name": "原味豆浆",
+      "aliases": [],
+      "ingredientNames": [
+        "黄豆、水",
+        "豆浆粉（来自北大荒、益海嘉里）",
+        "水"
+      ]
+    },
+    {
+      "id": "drinks-ac3816e158d301d3",
+      "categoryId": "drinks",
+      "name": "原味豆浆（冲调版本）",
+      "aliases": [],
+      "ingredientNames": [
+        "豆浆粉（益海嘉里（安徽）粮油）",
+        "水"
+      ]
+    },
+    {
+      "id": "drinks-8a4fe120c91e48aa",
+      "categoryId": "drinks",
+      "name": "原味豆浆（现磨版本）",
+      "aliases": [],
+      "ingredientNames": [
+        "黄豆（安徽豆宝）",
+        "水"
+      ]
+    },
+    {
+      "id": "drinks-ee6d48481a7565e6",
+      "categoryId": "drinks",
+      "name": "奶皮子酸奶",
+      "aliases": [],
+      "ingredientNames": [
+        "圣牧有机纯牛奶（北京圣牧乳品）",
+        "圣牧挚浓稀奶油（北京圣牧乳品）",
+        "糖",
+        "炼乳",
+        "基料粉",
+        "菌粉"
+      ]
+    },
+    {
+      "id": "drinks-0c8b1ff85e5ebffe",
+      "categoryId": "drinks",
+      "name": "摩登罐装可乐",
+      "aliases": [],
+      "ingredientNames": [
+        "摩登罐装可乐（合肥太古可口可乐、中粮可口可乐（北京）、江苏太古可口可乐、江西太古可口可乐、郑州太古可口可乐、湖北太古可口可乐、广东太古可口可乐深圳、浙江太古可口可乐）"
+      ]
+    },
+    {
+      "id": "drinks-0db83a5a99ecdcbc",
+      "categoryId": "drinks",
+      "name": "摩登罐装芬达",
+      "aliases": [],
+      "ingredientNames": [
+        "摩登罐装芬达（合肥太古可口可乐、中粮可口可乐（北京）、江苏太古可口可乐、江西太古可口可乐、郑州太古可口可乐、湖北太古可口可乐、广东太古可口可乐深圳、浙江太古可口可乐）"
+      ]
+    },
+    {
+      "id": "drinks-a7a7344ce87f6f3b",
+      "categoryId": "drinks",
+      "name": "摩登罐装雪碧",
+      "aliases": [],
+      "ingredientNames": [
+        "摩登罐装雪碧（合肥太古可口可乐、中粮可口可乐（北京）、江苏太古可口可乐、江西太古可口可乐、郑州太古可口可乐、湖北太古可口可乐、广东太古可口可乐深圳、浙江太古可口可乐）"
+      ]
+    },
+    {
+      "id": "drinks-7390c7e6185d0467",
+      "categoryId": "drinks",
+      "name": "摩登零度可乐",
+      "aliases": [],
+      "ingredientNames": [
+        "摩登零度可乐（合肥太古可口可乐、中粮可口可乐（北京）、江苏太古可口可乐、江西太古可口可乐、郑州太古可口可乐、湖北太古可口可乐、广东太古可口可乐深圳、浙江太古可口可乐）"
+      ]
+    },
+    {
+      "id": "drinks-63d0b12390a83ec1",
+      "categoryId": "drinks",
+      "name": "热奶茶",
+      "aliases": [],
+      "ingredientNames": [
+        "苹果山楂风味红茶包（来自大闽食品）",
+        "生椰乳"
+      ]
+    },
+    {
+      "id": "drinks-89624a87e86e6bd2",
+      "categoryId": "drinks",
+      "name": "猴头菇山药玉米糊",
+      "aliases": [],
+      "ingredientNames": [
+        "猴头菇山药玉米糊（黑龙江北大荒）",
+        "水"
+      ]
+    },
+    {
+      "id": "drinks-e8d55c3b391e5ff5",
+      "categoryId": "drinks",
+      "name": "精酿啤酒330mL",
+      "aliases": [],
+      "ingredientNames": [
+        "精酿啤酒330mL（卡斯堡啤酒（芜湖））"
+      ]
+    },
+    {
+      "id": "drinks-9c9555477b819c7a",
+      "categoryId": "drinks",
+      "name": "红豆酒酿",
+      "aliases": [],
+      "ingredientNames": [
+        "红豆酒酿罐头（宜昌安福达）"
+      ]
+    },
+    {
+      "id": "drinks-0e45293180c6d272",
+      "categoryId": "drinks",
+      "name": "苹果山楂红茶",
+      "aliases": [],
+      "ingredientNames": [
+        "苹果山楂红茶茶包（来自大闽食品）"
+      ]
+    },
+    {
+      "id": "drinks-8996b3982a8eace1",
+      "categoryId": "drinks",
+      "name": "蒙牛纯牛奶（150mL）",
+      "aliases": [],
+      "ingredientNames": [
+        "蒙牛纯牛奶（150mL）（蒙牛乳业）"
+      ]
+    },
+    {
+      "id": "drinks-1e89294538cbfe54",
+      "categoryId": "drinks",
+      "name": "酒酿蛋花甜羹",
+      "aliases": [],
+      "ingredientNames": [
+        "爽露爽酒酿（爽露爽（湖北））",
+        "白砂糖（南京甘汁园）",
+        "鸡蛋液（利辛老乡鸡养殖、寿县老乡鸡家禽养殖）",
+        "玉米淀粉（益海嘉里（安徽）粮油）"
+      ]
+    },
+    {
+      "id": "drinks-bda387a925b828ef",
+      "categoryId": "drinks",
+      "name": "银耳莲子炖梨",
+      "aliases": [],
+      "ingredientNames": [
+        "银耳莲子炖梨罐头（宜昌安福达、江西德都）"
+      ]
+    },
+    {
+      "id": "drinks-f7aafb37df34092f",
+      "categoryId": "drinks",
+      "name": "雪花纯生啤酒（罐装）",
+      "aliases": [],
+      "ingredientNames": [
+        "雪花纯生啤酒（罐装）（华润雪花啤酒（安徽））"
+      ]
+    },
+    {
+      "id": "drinks-19988cac3578bb0c",
+      "categoryId": "drinks",
+      "name": "鸡笼香柠檬茶",
+      "aliases": [],
+      "ingredientNames": [
+        "乌龙茶（鸡笼香）调味茶饮料（来自德馨浓缩饮料、浙江博多食品）",
+        "水",
+        "冰块"
+      ]
+    }
+  ]
+}
