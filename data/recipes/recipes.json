@@ -315,6 +315,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/大大大块牛腩面.png",
+              "caption": "大大大块牛腩面",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -469,6 +481,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/大排面.png",
+              "caption": "大排面",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -598,6 +622,18 @@
       "name": "大盘肥肠鸡手工面",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/大盘肥肠鸡手工面.png",
+              "caption": "大盘肥肠鸡手工面",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -904,6 +940,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/杂粮饭.png",
+              "caption": "杂粮饭",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -1175,6 +1223,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/浓香整块鸡汤面.png",
+              "caption": "浓香整块鸡汤面",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -1291,6 +1351,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/炸鸡腿时蔬面.png",
+              "caption": "炸鸡腿时蔬面",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -1393,6 +1465,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/特色鸡汤馄饨.png",
+              "caption": "特色鸡汤馄饨",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -1492,6 +1576,18 @@
       "name": "番茄鸡蛋面",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/番茄鸡蛋面.jpg",
+              "caption": "番茄鸡蛋面",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -1606,6 +1702,18 @@
       "name": "砂锅荠菜鲜肉馄饨",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/砂锅荠菜鲜肉馄饨.png",
+              "caption": "砂锅荠菜鲜肉馄饨",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -2041,6 +2149,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/米饭.png",
+              "caption": "米饭",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -2114,6 +2234,18 @@
       "name": "素面",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/素面.png",
+              "caption": "素面",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -2530,6 +2662,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/老鸡扬米面.png",
+              "caption": "老鸡扬米面",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -2649,6 +2793,18 @@
       "name": "肥西老母鸡汤面",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/肥西老母鸡汤面.png",
+              "caption": "肥西老母鸡汤面",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -3046,6 +3202,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/雪菜肉丝面.png",
+              "caption": "雪菜肉丝面",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -3157,6 +3325,18 @@
       "name": "香菇鸡汤面",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/香菇鸡汤面.png",
+              "caption": "香菇鸡汤面",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -3285,6 +3465,18 @@
       "name": "香辣牛肉面",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/香辣牛肉面.png",
+              "caption": "香辣牛肉面",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -3518,6 +3710,18 @@
       "name": "香辣鸡丁拌面",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/香辣鸡丁拌面.png",
+              "caption": "香辣鸡丁拌面",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -4112,6 +4316,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/凉拌莴笋丝.jpg",
+              "caption": "凉拌莴笋丝",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -4197,6 +4413,18 @@
       "name": "口水鸡",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/口水鸡.png",
+              "caption": "口水鸡",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -4308,6 +4536,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/柠檬凤爪.jpg",
+              "caption": "柠檬凤爪",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -4373,6 +4613,18 @@
       "name": "西芹花生米",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/西芹花生米.jpg",
+              "caption": "西芹花生米",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -4460,6 +4712,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/卤大排.png",
+              "caption": "卤大排",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -4538,6 +4802,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/卤方干.png",
+              "caption": "卤方干",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -4615,6 +4891,18 @@
       "name": "卤翅根",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/卤翅根.png",
+              "caption": "卤翅根",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -4815,6 +5103,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/卤鸡爪.png",
+              "caption": "卤鸡爪",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -4892,6 +5192,18 @@
       "name": "卤鸡腿",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/卤鸡腿.png",
+              "caption": "卤鸡腿",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -5079,6 +5391,18 @@
       "name": "嗨嗨桶（红油串串）",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/嗨嗨桶（红油串串）.png",
+              "caption": "嗨嗨桶（红油串串）",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -5507,6 +5831,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/包子.png",
+              "caption": "包子",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "varieties",
           "headings": [
             "品类"
@@ -5593,6 +5929,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/奶黄鸡包.png",
+              "caption": "奶黄鸡包",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -5650,6 +5998,18 @@
       "name": "小米南瓜粥",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/小米南瓜粥.png",
+              "caption": "小米南瓜粥",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -5725,6 +6085,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/手工春卷.png",
+              "caption": "手工春卷",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -5787,6 +6159,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/手工烧麦.png",
+              "caption": "手工烧麦",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -5845,6 +6229,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/水煮蛋.png",
+              "caption": "水煮蛋",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -5902,6 +6298,18 @@
       "name": "牛肉盒",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/牛肉盒.png",
+              "caption": "牛肉盒",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -5965,6 +6373,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/现炸大油条.png",
+              "caption": "现炸大油条",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -6026,6 +6446,23 @@
       "name": "现熬豆粥",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/现熬豆粥.png",
+              "caption": "现熬豆粥",
+              "beforeBlock": 0
+            },
+            {
+              "path": "images/现熬豆粥2.png",
+              "caption": "现熬豆粥（图 2）",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -6105,6 +6542,12 @@
           "label": "现熬豆粥",
           "path": "images/现熬豆粥.png",
           "headings": []
+        },
+        {
+          "type": "image",
+          "label": "现熬豆粥（图 2）",
+          "path": "images/现熬豆粥2.png",
+          "headings": []
         }
       ],
       "source": {
@@ -6120,6 +6563,18 @@
       "name": "白米粥",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/白米粥.png",
+              "caption": "白米粥",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -6345,6 +6800,18 @@
       "name": "粢饭糕",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/粢饭糕.png",
+              "caption": "粢饭糕",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -6594,6 +7061,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/老面小笼包.png",
+              "caption": "老面小笼包",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -6669,6 +7148,14 @@
               ]
             }
           ]
+        }
+      ],
+      "sourceMedia": [
+        {
+          "type": "image",
+          "label": "老面小笼包",
+          "path": "images/老面小笼包.png",
+          "headings": []
         }
       ],
       "source": {
@@ -6776,6 +7263,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/花卷.png",
+              "caption": "花卷",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -6847,6 +7346,13 @@
                 }
               ]
             }
+          ],
+          "images": [
+            {
+              "path": "images/茶叶蛋.png",
+              "caption": "茶叶蛋",
+              "beforeBlock": 0
+            }
           ]
         },
         {
@@ -6889,6 +7395,18 @@
       "name": "荠菜鲜肉蒸饺",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/荠菜鲜肉蒸饺.png",
+              "caption": "荠菜鲜肉蒸饺",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -7170,6 +7688,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/蛋饼.png",
+              "caption": "蛋饼",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -7264,6 +7794,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/赤豆糊元宵.png",
+              "caption": "赤豆糊元宵",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -7341,6 +7883,18 @@
       "name": "酥皮萝卜丝馅饼",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/酥皮萝卜丝馅饼.png",
+              "caption": "酥皮萝卜丝馅饼",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -7425,6 +7979,23 @@
                 }
               ]
             }
+          ],
+          "images": [
+            {
+              "path": "images/饭团.png",
+              "caption": "饭团",
+              "beforeBlock": 0
+            },
+            {
+              "path": "images/饭团2.png",
+              "caption": "饭团（图 2）",
+              "beforeBlock": 0
+            },
+            {
+              "path": "images/饭团3.png",
+              "caption": "饭团（图 3）",
+              "beforeBlock": 0
+            }
           ]
         },
         {
@@ -7456,6 +8027,18 @@
           "label": "饭团",
           "path": "images/饭团.png",
           "headings": []
+        },
+        {
+          "type": "image",
+          "label": "饭团（图 2）",
+          "path": "images/饭团2.png",
+          "headings": []
+        },
+        {
+          "type": "image",
+          "label": "饭团（图 3）",
+          "path": "images/饭团3.png",
+          "headings": []
         }
       ],
       "source": {
@@ -7471,6 +8054,38 @@
       "name": "馒头",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/馒头.png",
+              "caption": "馒头",
+              "beforeBlock": 0
+            },
+            {
+              "path": "images/馒头2.png",
+              "caption": "馒头（图 2）",
+              "beforeBlock": 0
+            },
+            {
+              "path": "images/馒头3.png",
+              "caption": "馒头（图 3）",
+              "beforeBlock": 0
+            },
+            {
+              "path": "images/馒头4.png",
+              "caption": "馒头（图 4）",
+              "beforeBlock": 0
+            },
+            {
+              "path": "images/馒头5.png",
+              "caption": "馒头（图 5）",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -7553,6 +8168,30 @@
           "type": "image",
           "label": "馒头",
           "path": "images/馒头.png",
+          "headings": []
+        },
+        {
+          "type": "image",
+          "label": "馒头（图 2）",
+          "path": "images/馒头2.png",
+          "headings": []
+        },
+        {
+          "type": "image",
+          "label": "馒头（图 3）",
+          "path": "images/馒头3.png",
+          "headings": []
+        },
+        {
+          "type": "image",
+          "label": "馒头（图 4）",
+          "path": "images/馒头4.png",
+          "headings": []
+        },
+        {
+          "type": "image",
+          "label": "馒头（图 5）",
+          "path": "images/馒头5.png",
           "headings": []
         }
       ],
@@ -7942,6 +8581,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/香酥牛肉饼.png",
+              "caption": "香酥牛肉饼",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -8131,6 +8782,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/鸡汁汤包.png",
+              "caption": "鸡汁汤包",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -8188,6 +8851,18 @@
       "name": "鸡汁辣糊汤",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/鸡汁辣糊汤.png",
+              "caption": "鸡汁辣糊汤",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -8304,6 +8979,14 @@
               ]
             }
           ]
+        }
+      ],
+      "sourceMedia": [
+        {
+          "type": "image",
+          "label": "鸡汁辣糊汤",
+          "path": "images/鸡汁辣糊汤.png",
+          "headings": []
         }
       ],
       "source": {
@@ -8530,6 +9213,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/竹荪鹿茸菇鸡汤.png",
+              "caption": "竹荪鹿茸菇鸡汤",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料"
@@ -8711,6 +9406,18 @@
         "肥西老母鸡汤（单品）"
       ],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/肥西老母鸡汤.png",
+              "caption": "肥西老母鸡汤",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -9080,6 +9787,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/什锦蛋炒饭.png",
+              "caption": "什锦蛋炒饭",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -9173,6 +9892,18 @@
       "name": "农家小炒肉（玉耳版本）",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/农家小炒肉（玉耳版本）.png",
+              "caption": "农家小炒肉（玉耳版本）",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -9280,6 +10011,14 @@
           ]
         }
       ],
+      "sourceMedia": [
+        {
+          "type": "image",
+          "label": "农家小炒肉（玉耳版本）",
+          "path": "images/农家小炒肉（玉耳版本）.png",
+          "headings": []
+        }
+      ],
       "source": {
         "path": "炒菜/农家小炒肉（玉耳版本）.md",
         "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E7%82%92%E8%8F%9C/%E5%86%9C%E5%AE%B6%E5%B0%8F%E7%82%92%E8%82%89%EF%BC%88%E7%8E%89%E8%80%B3%E7%89%88%E6%9C%AC%EF%BC%89.md"
@@ -9295,6 +10034,18 @@
         "农家小炒肉（玉耳）"
       ],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/农家小炒肉（玉耳版本）.png",
+              "caption": "农家小炒肉（玉耳版本）",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -9419,6 +10170,18 @@
       "name": "农家小炒肉（鸡蛋干版本）",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/农家小炒肉(鸡蛋干版本).png",
+              "caption": "农家小炒肉(鸡蛋干版本)",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -9563,6 +10326,14 @@
           ]
         }
       ],
+      "sourceMedia": [
+        {
+          "type": "image",
+          "label": "农家小炒肉(鸡蛋干版本)",
+          "path": "images/农家小炒肉(鸡蛋干版本).png",
+          "headings": []
+        }
+      ],
       "source": {
         "path": "炒菜/农家小炒肉（鸡蛋干版本）.md",
         "url": "https://github.com/Gar-b-age/CookLikeHOC/blob/4d8e06812f501b8369bb9f00804141462f22bf7c/%E7%82%92%E8%8F%9C/%E5%86%9C%E5%AE%B6%E5%B0%8F%E7%82%92%E8%82%89%EF%BC%88%E9%B8%A1%E8%9B%8B%E5%B9%B2%E7%89%88%E6%9C%AC%EF%BC%89.md"
@@ -9578,6 +10349,18 @@
         "农家小炒肉（鸡蛋干）"
       ],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/农家小炒肉(鸡蛋干版本).png",
+              "caption": "农家小炒肉（鸡蛋干版本）",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -9694,6 +10477,18 @@
       "name": "剁椒木耳炒鸡蛋",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/剁椒木耳炒鸡蛋.jpg",
+              "caption": "剁椒木耳炒鸡蛋",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -9911,6 +10706,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/外婆菜炒鸡蛋.png",
+              "caption": "外婆菜炒鸡蛋",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -10021,6 +10828,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/宫保鸡丁.png",
+              "caption": "宫保鸡丁",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -10130,6 +10949,18 @@
       "name": "家常土豆片",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/家常土豆片.jpg",
+              "caption": "家常土豆片",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -10246,6 +11077,18 @@
       "name": "家常小炒",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/家常小炒.jpg",
+              "caption": "家常小炒",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -10370,6 +11213,18 @@
       "name": "小炒河虾",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/小炒河虾.png",
+              "caption": "小炒河虾",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -10616,6 +11471,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/小炒花菜.jpg",
+              "caption": "小炒花菜",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料："
@@ -10736,6 +11603,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/小炒面筋.png",
+              "caption": "小炒面筋",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料"
@@ -10844,6 +11723,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/小炒香干.jpg",
+              "caption": "小炒香干",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料"
@@ -10943,6 +11834,18 @@
       "name": "小炒鸡丁",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/小炒鸡丁.jpg",
+              "caption": "小炒鸡丁",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -11064,6 +11967,23 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/小炒黄牛肉（青蒜段版）.png",
+              "caption": "小炒黄牛肉",
+              "beforeBlock": 0
+            },
+            {
+              "path": "images/小炒黄牛肉（香芹段版）.jpg",
+              "caption": "小炒黄牛肉（香芹段版）",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -11157,6 +12077,12 @@
           "type": "image",
           "label": "小炒黄牛肉",
           "path": "images/小炒黄牛肉（青蒜段版）.png",
+          "headings": []
+        },
+        {
+          "type": "image",
+          "label": "小炒黄牛肉（香芹段版）",
+          "path": "images/小炒黄牛肉（香芹段版）.jpg",
           "headings": []
         }
       ],
@@ -11288,6 +12214,18 @@
       "name": "毛豆烧土鸡",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/毛豆烧土鸡.png",
+              "caption": "毛豆烧土鸡",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -11423,6 +12361,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/油渣大白菜.jpg",
+              "caption": "油渣大白菜",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料"
@@ -11539,6 +12489,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/清炒春菜.jpg",
+              "caption": "清炒春菜",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料"
@@ -11628,6 +12590,18 @@
       "name": "清炒毛白菜",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/清炒毛白菜.jpg",
+              "caption": "清炒毛白菜",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -11727,6 +12701,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/清炒油麦菜.jpg",
+              "caption": "清炒油麦菜",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -11804,6 +12790,18 @@
       "name": "清炒莴笋片",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/清炒莴笋片.jpg",
+              "caption": "清炒莴笋片",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -11907,6 +12905,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/清炒菜心.jpg",
+              "caption": "清炒菜心",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料"
@@ -12001,6 +13011,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/清炒西兰花.jpg",
+              "caption": "清炒西兰花",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -12086,6 +13108,18 @@
       "name": "清炒青菜",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/清炒青菜.jpg",
+              "caption": "清炒青菜",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -12300,6 +13334,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/生炒上海青.jpg",
+              "caption": "生炒上海青",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料"
@@ -12390,6 +13436,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/笋子烧肉.png",
+              "caption": "笋子烧肉",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -12475,6 +13533,18 @@
       "name": "笋子鸡丁盖饭",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/笋子鸡丁盖饭.png",
+              "caption": "笋子鸡丁盖饭",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -12627,6 +13697,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/糖醋排骨.jpg",
+              "caption": "糖醋排骨",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -12712,6 +13794,18 @@
       "name": "红烧茄子",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/红烧茄子.jpg",
+              "caption": "红烧茄子",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -12986,6 +14080,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/肥肠鸡.jpg",
+              "caption": "肥肠鸡",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -13180,6 +14286,18 @@
       "name": "胡萝卜炒木耳",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/胡萝卜炒木耳.jpg",
+              "caption": "胡萝卜炒木耳",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -13403,6 +14521,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/胡萝卜炒肉片.jpg",
+              "caption": "胡萝卜炒肉片",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -13509,6 +14639,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/胡萝卜炒鸡蛋.jpg",
+              "caption": "胡萝卜炒鸡蛋",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -13606,6 +14748,18 @@
       "name": "芋儿鸡",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/芋儿鸡.jpg",
+              "caption": "芋儿鸡",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -13798,6 +14952,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/芹菜炒香干.jpg",
+              "caption": "芹菜炒香干",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -13879,6 +15045,18 @@
       "name": "芹菜香干炒肉丝",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/芹菜香干炒肉丝.jpg",
+              "caption": "芹菜香干炒肉丝",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -13978,6 +15156,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/莴笋丝炒鸡蛋.jpg",
+              "caption": "莴笋丝炒鸡蛋",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -14072,6 +15262,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/菠萝咕咾肉.png",
+              "caption": "菠萝咕咾肉",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -14161,6 +15363,18 @@
       "name": "菠萝咕咾肉时蔬饭",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/菠萝咕咾肉时蔬饭.jpg",
+              "caption": "菠萝咕咾肉时蔬饭",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -14271,6 +15485,18 @@
       "name": "蒜泥菠菜",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/蒜泥菠菜.jpg",
+              "caption": "蒜泥菠菜",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -15010,6 +16236,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/蚕豆炒鸡蛋.jpg",
+              "caption": "蚕豆炒鸡蛋",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -15240,6 +16478,18 @@
       "name": "西红柿炒鸡蛋",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/西红柿炒鸡蛋.jpg",
+              "caption": "西红柿炒鸡蛋",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -15585,6 +16835,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/贵州风味辣子鸡.png",
+              "caption": "贵州风味辣子鸡",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -15798,6 +17060,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/酸辣土豆丝.jpg",
+              "caption": "酸辣土豆丝",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -16005,6 +17279,18 @@
       "name": "酸辣海带丝",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/酸辣海带丝.jpg",
+              "caption": "酸辣海带丝",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -16218,6 +17504,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/青椒炒豆芽.jpg",
+              "caption": "青椒炒豆芽",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料："
@@ -16291,6 +17589,18 @@
       "name": "青椒炒鸡蛋",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/青椒炒鸡蛋.jpg",
+              "caption": "青椒炒鸡蛋",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -16389,6 +17699,18 @@
       "name": "香椿炒鸡蛋",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/香椿炒鸡蛋.jpg",
+              "caption": "香椿炒鸡蛋",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -16558,6 +17880,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/鱼香肉丝.png",
+              "caption": "鱼香肉丝",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -16655,6 +17989,18 @@
       "name": "鱼香肉丝盖饭",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/鱼香肉丝盖饭.png",
+              "caption": "鱼香肉丝盖饭",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -17067,6 +18413,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/土豆牛腩.png",
+              "caption": "土豆牛腩",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料:"
@@ -17429,6 +18787,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/梅干菜凤爪翅.jpg",
+              "caption": "梅干菜凤爪翅",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -17637,6 +19007,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/白菜炖豆腐.jpg",
+              "caption": "白菜炖豆腐",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料："
@@ -17810,6 +19192,18 @@
       "name": "红烧鱼块",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/红烧鱼块.png",
+              "caption": "红烧鱼块",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -18295,6 +19689,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/香辣鸡杂.jpg",
+              "caption": "香辣鸡杂",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -18407,6 +19813,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/鸡血汤.png",
+              "caption": "鸡血汤",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -18486,6 +19904,18 @@
       "name": "麻婆豆腐",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/麻婆豆腐.jpg",
+              "caption": "麻婆豆腐",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -18583,6 +20013,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/傲椒风味翅尖.png",
+              "caption": "傲椒风味翅尖",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -18648,6 +20090,18 @@
       "name": "嗨嗨桶（炸物桶）",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/嗨嗨桶（炸物桶）.png",
+              "caption": "嗨嗨桶（炸物桶）",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -18747,6 +20201,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/心形鸡排.png",
+              "caption": "心形鸡排",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -18812,6 +20278,18 @@
       "name": "手枪大鸡腿",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/手枪大鸡腿.jpg",
+              "caption": "手枪大鸡腿",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -18886,6 +20364,18 @@
       "name": "棒棒虾",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/棒棒虾.png",
+              "caption": "棒棒虾",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -19055,6 +20545,18 @@
       "name": "炸鸡排",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/炸鸡排.png",
+              "caption": "炸鸡排",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -19324,6 +20826,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/炸鸡腿.png",
+              "caption": "炸鸡腿",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -19390,6 +20904,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/生炸大鸡腿.png",
+              "caption": "生炸大鸡腿",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -19455,6 +20981,18 @@
       "name": "糖糕（红糖馅）",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/糖糕.png",
+              "caption": "糖糕",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -19535,6 +21073,14 @@
               ]
             }
           ]
+        }
+      ],
+      "sourceMedia": [
+        {
+          "type": "image",
+          "label": "糖糕",
+          "path": "images/糖糕.png",
+          "headings": []
         }
       ],
       "source": {
@@ -19704,6 +21250,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/香脆薯饼.png",
+              "caption": "香脆薯饼",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -19769,6 +21327,18 @@
       "name": "香芋地瓜丸",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/香芋地瓜丸.png",
+              "caption": "香芋地瓜丸",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -19836,6 +21406,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/香酥鸡米花.png",
+              "caption": "香酥鸡米花",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -19901,6 +21483,18 @@
       "name": "鸡肉洋葱圈",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/鸡肉洋葱圈.png",
+              "caption": "鸡肉洋葱圈",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -19968,6 +21562,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/烤肠.png",
+              "caption": "烤肠",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -20029,6 +21635,18 @@
       "name": "浇汁西兰花",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/浇汁西兰花.jpg",
+              "caption": "浇汁西兰花",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -20109,6 +21727,18 @@
       "name": "特色热干面",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/特色热干面.png",
+              "caption": "特色热干面",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -20329,6 +21959,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/菠菜蛋皮丝.jpg",
+              "caption": "菠菜蛋皮丝",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -20418,6 +22060,18 @@
       "name": "葱油拌面",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/葱油拌面.png",
+              "caption": "葱油拌面",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -20587,6 +22241,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/葱油菜心.jpg",
+              "caption": "葱油菜心",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料"
@@ -20660,6 +22326,18 @@
       "name": "葱油菜苔",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/葱油菜苔.png",
+              "caption": "葱油菜苔",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -20813,6 +22491,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/香脆木耳.jpg",
+              "caption": "香脆木耳",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -20919,6 +22609,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/鸡汤娃娃菜.jpg",
+              "caption": "鸡汤娃娃菜",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料："
@@ -20990,6 +22692,18 @@
       "name": "麻辣鸡块",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/麻辣鸡块.jpg",
+              "caption": "麻辣鸡块",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -21092,6 +22806,18 @@
       "name": "冒烤鸭",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/冒烤鸭.png",
+              "caption": "冒烤鸭",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -21202,6 +22928,18 @@
       "name": "嗨嗨锅（泡椒鸡米花米线）",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/嗨嗨锅（泡椒鸡米花米线）.png",
+              "caption": "嗨嗨锅（泡椒鸡米花米线）",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -21317,6 +23055,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/嗨嗨锅（番茄肥牛锅）.png",
+              "caption": "嗨嗨锅（番茄肥牛锅）",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -21427,6 +23177,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/嗨嗨锅（酸菜鱼米线）.png",
+              "caption": "嗨嗨锅（酸菜鱼米线）",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -21529,6 +23291,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/嗨嗨锅（鲜蔬锅）.png",
+              "caption": "嗨嗨锅（鲜蔬锅）",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -21626,6 +23400,18 @@
       "name": "金汤酸菜鱼",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/金汤酸菜鱼.png",
+              "caption": "金汤酸菜鱼",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -21728,6 +23514,18 @@
       "name": "金汤酸菜鱼（大份）",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/金汤酸菜鱼（大份）.png",
+              "caption": "金汤酸菜鱼（大份）",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -22359,6 +24157,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/砂锅三鲜豆腐.png",
+              "caption": "砂锅三鲜豆腐",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料:"
@@ -22475,6 +24285,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/砂锅原味鸡汤米线.png",
+              "caption": "砂锅原味鸡汤米线",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料:"
@@ -22579,6 +24401,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/砂锅木瓜.png",
+              "caption": "砂锅木瓜",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料："
@@ -22656,6 +24490,18 @@
       "name": "砂锅泡椒鸡米花米线",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/砂锅泡椒鸡米花米线.png",
+              "caption": "砂锅泡椒鸡米花米线",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -22755,6 +24601,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/砂锅牛杂煲.png",
+              "caption": "砂锅牛杂煲",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -22824,6 +24682,18 @@
       "name": "砂锅番茄米线",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/砂锅番茄米线.png",
+              "caption": "砂锅番茄米线",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -22910,6 +24780,18 @@
       "name": "砂锅盐焗鸡",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/砂锅盐焗鸡.png",
+              "caption": "砂锅盐焗鸡",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -23277,6 +25159,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/砂锅腐竹.png",
+              "caption": "砂锅腐竹",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -23398,6 +25292,18 @@
       "name": "砂锅蒜蓉粉丝虾",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/砂锅蒜蓉粉丝虾.png",
+              "caption": "砂锅蒜蓉粉丝虾",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -23648,6 +25554,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/砂锅酸菜鱼.png",
+              "caption": "砂锅酸菜鱼",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -23885,6 +25803,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/酸菜肥肠煲.png",
+              "caption": "酸菜肥肠煲",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -24031,6 +25961,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/三色虾仁.jpg",
+              "caption": "三色虾仁",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -24149,6 +26091,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/农家蒸蛋.jpg",
+              "caption": "农家蒸蛋",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料："
@@ -24230,6 +26184,18 @@
       "name": "凤爪蒸豆米",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/凤爪蒸豆米.png",
+              "caption": "凤爪蒸豆米",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -24343,6 +26309,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/剁椒鱼头（草鱼头版）.png",
+              "caption": "剁椒鱼头",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -24426,6 +26404,18 @@
       "name": "剁椒鱼头（白鲢鱼头版）",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/剁椒鱼头（白鲢鱼头版）.png",
+              "caption": "剁椒鱼头（白鲢鱼头版）",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -24524,6 +26514,14 @@
               ]
             }
           ]
+        }
+      ],
+      "sourceMedia": [
+        {
+          "type": "image",
+          "label": "剁椒鱼头（白鲢鱼头版）",
+          "path": "images/剁椒鱼头（白鲢鱼头版）.png",
+          "headings": []
         }
       ],
       "source": {
@@ -24760,6 +26758,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/奥尔良鸡翅（儿童餐版）.jpg",
+              "caption": "奥尔良鸡翅",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -24834,6 +26844,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/松糕.png",
+              "caption": "松糕",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -24895,6 +26917,18 @@
       "name": "梅菜扣肉",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/梅菜扣肉.png",
+              "caption": "梅菜扣肉",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -25007,6 +27041,18 @@
         "活珠子"
       ],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/凤凰蛋(活珠子).jpg",
+              "caption": "活珠子/凤凰蛋",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -25294,6 +27340,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/白切鸡.png",
+              "caption": "白切鸡",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -25495,6 +27553,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/秘汁卤肉饭.png",
+              "caption": "秘汁卤肉饭",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料："
@@ -25568,6 +27638,18 @@
       "name": "竹笋蒸鸡翅",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/竹笋蒸鸡翅.jpg",
+              "caption": "竹笋蒸鸡翅",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -25668,6 +27750,18 @@
       "name": "粉蒸肉",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/粉蒸肉.png",
+              "caption": "粉蒸肉",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -25783,6 +27877,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/粗粮盒.png",
+              "caption": "粗粮盒",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -25856,6 +27962,18 @@
       "name": "肉饼蒸蛋",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/肉饼蒸蛋.png",
+              "caption": "肉饼蒸蛋",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -26231,6 +28349,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/胡萝卜牛肉.png",
+              "caption": "胡萝卜牛肉",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -26316,6 +28446,18 @@
       "name": "葱油鸡",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/葱油鸡.png",
+              "caption": "葱油鸡",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -26842,6 +28984,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/蒜蓉娃娃菜.jpg",
+              "caption": "蒜蓉娃娃菜",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料:"
@@ -26939,6 +29093,18 @@
       "name": "蒜蓉粉丝虾",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/蒜蓉粉丝虾.png",
+              "caption": "蒜蓉粉丝虾",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -27278,6 +29444,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/虾仁蒸鸡蛋.jpg",
+              "caption": "虾仁蒸鸡蛋",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料："
@@ -27399,6 +29577,18 @@
       "name": "蜜汁南瓜",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/蜜汁南瓜.jpg",
+              "caption": "蜜汁南瓜",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -27645,6 +29835,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/酱椒蒜香片片鱼.png",
+              "caption": "酱椒蒜香片片鱼",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -27751,6 +29953,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/酱蒸白干.png",
+              "caption": "酱蒸白干",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料"
@@ -27822,6 +30036,18 @@
       "name": "酱蒸豆腐",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/酱蒸豆腐.jpg",
+              "caption": "酱蒸豆腐",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -27902,6 +30128,18 @@
       "name": "酱香小河虾",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/酱香小河虾.jpg",
+              "caption": "酱香小河虾",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -28111,6 +30349,18 @@
       "name": "风干牛肉蒸白干",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/风干牛肉蒸白干.jpg",
+              "caption": "风干牛肉蒸白干",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -28341,6 +30591,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/香肠蒸豆米.png",
+              "caption": "香肠蒸豆米",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -28452,6 +30714,18 @@
       "name": "香芋蒸排骨",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/香芋蒸排骨.png",
+              "caption": "香芋蒸排骨",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -28837,6 +31111,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/香辣血旺.png",
+              "caption": "香辣血旺",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "原料:"
@@ -28912,6 +31198,18 @@
       "name": "鸡汁辣鱼",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/鸡汁辣鱼.png",
+              "caption": "鸡汁辣鱼",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -29119,6 +31417,20 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [
+            "现磨版"
+          ],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/原味豆浆（现磨版）.png",
+              "caption": "原味豆浆（现磨版）",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "现磨版",
@@ -29165,6 +31477,20 @@
                   "text": "在豆浆机内加入 1250g 湿黄豆、5000g 水磨制。"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "kind": "notes",
+          "headings": [
+            "冲调版"
+          ],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/原味豆浆（冲调版）.png",
+              "caption": "原味豆浆（冲调版）",
+              "beforeBlock": 0
             }
           ]
         },
@@ -29667,6 +31993,18 @@
       "aliases": [],
       "sections": [
         {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/热奶茶.png",
+              "caption": "热奶茶",
+              "beforeBlock": 0
+            }
+          ]
+        },
+        {
           "kind": "ingredients",
           "headings": [
             "配料"
@@ -29958,6 +32296,18 @@
       "name": "苹果山楂红茶",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/苹果山楂红茶.png",
+              "caption": "苹果山楂红茶",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [
@@ -30294,6 +32644,18 @@
       "name": "鸡笼香柠檬茶",
       "aliases": [],
       "sections": [
+        {
+          "kind": "notes",
+          "headings": [],
+          "blocks": [],
+          "images": [
+            {
+              "path": "images/鸡笼香柠檬茶.png",
+              "caption": "鸡笼香柠檬茶",
+              "beforeBlock": 0
+            }
+          ]
+        },
         {
           "kind": "ingredients",
           "headings": [

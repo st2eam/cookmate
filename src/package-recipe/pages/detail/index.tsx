@@ -1,10 +1,10 @@
-import { ScrollView, Text, View } from '@tarojs/components';
+import { Image, ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useRouter } from '@tarojs/taro';
-import type { ReactNode } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import ButtonBase from '../../../components/beui/ButtonBase';
 import { catalogRoute, openRecipeEntry } from '../../../features/recipes/routes';
 import { useRecipeResource } from '../../../features/recipes/useRecipeResource';
-import type { EntryLink, EntrySection } from '../../entries';
+import type { EntryImage, EntryLink, EntrySection } from '../../entries';
 import './index.css';
 
 function LinkedText({ text, links }: { text: string; links?: EntryLink[] }) {
@@ -28,15 +28,42 @@ function LinkedText({ text, links }: { text: string; links?: EntryLink[] }) {
   return <>{parts}</>;
 }
 
-function SectionBlocks({ blocks }: { blocks: EntrySection['blocks'] }) {
-  return blocks.map((block, index) => {
+function RecipeFigure({ url, caption }: EntryImage) {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <View className="detail-figure">
+      {failed ? (
+        <Text className="detail-image-fallback">图片暂时未能加载</Text>
+      ) : (
+        <Image className="detail-image" src={url} mode="widthFix" lazyLoad ariaHidden
+          onError={() => setFailed(true)} />
+      )}
+      <Text className="detail-image-caption">{caption}</Text>
+    </View>
+  );
+}
+
+function Figures({ images }: { images?: EntryImage[] }) {
+  return <>{images?.map((image, index) => <RecipeFigure key={`${image.url}-${index}`} {...image} />)}</>;
+}
+
+function SectionBlocks({ section: { blocks, images } }: { section: EntrySection }) {
+  const placedImages = new Map<number, EntryImage[]>();
+  for (const image of images ?? []) {
+    const nearby = placedImages.get(image.beforeBlock) ?? [];
+    nearby.push(image);
+    placedImages.set(image.beforeBlock, nearby);
+  }
+
+  function renderBlock(block: EntrySection['blocks'][number]) {
     if (block.type === 'text') {
-      return <View className="detail-paragraph" key={index}><LinkedText {...block} /></View>;
+      return <View className="detail-paragraph"><LinkedText {...block} /></View>;
     }
 
     if (block.type === 'table') {
       return (
-        <ScrollView scrollX className="detail-table-scroll" key={index}>
+        <ScrollView scrollX className="detail-table-scroll beui-scrollbar">
           <View className="detail-table" ariaRole="table">
             {[block.columns, ...block.rows].map((row, rowIndex) => (
               <View className="detail-table-row" ariaRole="row" key={rowIndex}>
@@ -52,12 +79,12 @@ function SectionBlocks({ blocks }: { blocks: EntrySection['blocks'] }) {
       );
     }
 
-    const items = block.items.filter(({ text }) => text.trim());
+    const items = block.items.filter(({ text, images: itemImages }) => text.trim() || itemImages?.length);
     if (items.length === 0) return null;
     const baseDepth = Math.min(...items.map(({ depth }) => depth));
     const numbers: number[] = [];
     return (
-      <View className="detail-list" ariaRole="list" key={index}>
+      <View className="detail-list" ariaRole="list">
         {items.map((item, itemIndex) => {
           const depth = item.depth - baseDepth;
           numbers.length = depth + 1;
@@ -72,17 +99,32 @@ function SectionBlocks({ blocks }: { blocks: EntrySection['blocks'] }) {
               {block.ordered
                 ? <Text className="detail-list-number">{numbers[depth]}.</Text>
                 : <View className="detail-list-dot" ariaHidden />}
-              <View className="detail-list-content"><LinkedText {...item} /></View>
+              <View className="detail-list-content">
+                <LinkedText {...item} />
+                <Figures images={item.images} />
+              </View>
             </View>
           );
         })}
       </View>
     );
-  });
+  }
+
+  return (
+    <>
+      {blocks.map((block, index) => (
+        <Fragment key={index}>
+          <Figures images={placedImages.get(index)} />
+          {renderBlock(block)}
+        </Fragment>
+      ))}
+      <Figures images={placedImages.get(blocks.length)} />
+    </>
+  );
 }
 
 function backToCatalog() {
-  void Taro.reLaunch({ url: catalogRoute });
+  void Taro.switchTab({ url: catalogRoute });
 }
 
 function returnToPreviousPage() {
@@ -120,7 +162,7 @@ export default function DetailPage() {
                       {heading.replace(/[：:]$/, '')}
                     </Text>
                   ))}
-                  <SectionBlocks blocks={section.blocks} />
+                  <SectionBlocks section={section} />
                 </View>
               );
             })}
@@ -136,16 +178,16 @@ export default function DetailPage() {
             </View>
           </>
         ) : id && result.status === 'loading' ? (
-          <View className="detail-empty"><Text className="detail-muted" ariaRole="status">正在加载详情…</Text></View>
+          <View className="detail-empty"><Text className="detail-muted" ariaRole="status">正在打开详情…</Text></View>
         ) : result.status === 'error' ? (
           <View className="detail-empty">
-            <Text className="detail-title" ariaRole="heading">详情加载失败</Text>
-            <ButtonBase onClick={retry}>重试</ButtonBase>
+            <Text className="detail-state-title" ariaRole="heading">详情暂时没加载出来</Text>
+            <ButtonBase onClick={retry}>重新加载</ButtonBase>
           </View>
         ) : (
           <View className="detail-empty">
-            <Text className="detail-title" ariaRole="heading">找不到这条菜谱</Text>
-            <ButtonBase onClick={backToCatalog}><Text>返回菜谱目录</Text></ButtonBase>
+            <Text className="detail-state-title" ariaRole="heading">找不到这条详情</Text>
+            <ButtonBase onClick={backToCatalog}>回到今天吃什么</ButtonBase>
           </View>
         )}
       </View>

@@ -1,5 +1,5 @@
 // Adapted from beUI Button Base (https://beui.dev/r/button-base.json). See LICENSE.
-import { Button } from '@tarojs/components';
+import { Button, View } from '@tarojs/components';
 import type { KeyboardEventHandler, PropsWithChildren } from 'react';
 import './beui.css';
 
@@ -10,37 +10,53 @@ type ButtonBaseProps = PropsWithChildren<{
   selected?: boolean;
   pressed?: boolean;
   label?: string;
-  onKeyDown?: KeyboardEventHandler<HTMLButtonElement>;
+  openType?: 'share';
+  onKeyDown?: KeyboardEventHandler<HTMLElement>;
 }>;
 
 export default function ButtonBase({
-  children, onClick, variant = 'outline', disabled, selected, pressed, label, onKeyDown,
+  children, onClick, variant = 'outline', disabled, selected, pressed, label, openType, onKeyDown,
 }: ButtonBaseProps) {
   const className = `beui-button beui-button--${variant}${selected ? ' beui-button--selected' : ''}${pressed ? ' beui-button--checked' : ''}`;
   const role = variant === 'tab' ? 'tab' : undefined;
 
   if (process.env.TARO_ENV === 'h5') {
+    const webProps = {
+      tabIndex: disabled || (role && !selected) ? -1 : 0,
+      'aria-disabled': disabled || undefined,
+      'aria-pressed': pressed,
+      onKeyDown: ((event) => {
+        if (disabled) return;
+        onKeyDown?.(event);
+        if (event.defaultPrevented || !['Enter', ' '].includes(event.key)) return;
+        event.preventDefault();
+        if (event.key === 'Enter' && !event.repeat) onClick();
+      }) as KeyboardEventHandler<HTMLElement>,
+      onKeyUp: ((event) => {
+        if (disabled || event.key !== ' ') return;
+        event.preventDefault();
+        onClick();
+      }) as KeyboardEventHandler<HTMLElement>,
+    };
+
     return (
-      <button
-        type="button"
+      <View
+        {...webProps}
         className={className}
-        role={role}
-        aria-selected={selected}
-        aria-pressed={pressed}
-        tabIndex={role ? (selected ? 0 : -1) : undefined}
-        aria-label={label}
-        disabled={disabled}
-        onClick={onClick}
-        onKeyDown={onKeyDown}
+        ariaRole={role ?? 'button'}
+        ariaSelected={selected}
+        ariaLabel={label}
+        onClick={disabled ? undefined : onClick}
       >
         {children}
-      </button>
+      </View>
     );
   }
 
   return (
     <Button
       className={className}
+      openType={openType}
       hoverClass="beui-button--pressed"
       hoverStartTime={0}
       hoverStayTime={100}

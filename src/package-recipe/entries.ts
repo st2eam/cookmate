@@ -4,6 +4,11 @@ export interface EntryLink {
   url?: string;
 }
 
+export interface EntryImage {
+  url: string;
+  caption: string;
+}
+
 interface EntryText {
   text: string;
   links?: EntryLink[];
@@ -11,13 +16,14 @@ interface EntryText {
 
 type EntryBlock =
   | ({ type: 'text' } & EntryText)
-  | { type: 'list'; ordered: boolean; items: ({ depth: number } & EntryText)[] }
+  | { type: 'list'; ordered: boolean; items: ({ depth: number; images?: EntryImage[] } & EntryText)[] }
   | { type: 'table'; columns: string[]; rows: string[][] };
 
 export interface EntrySection {
   kind: string;
   headings: string[];
   blocks: EntryBlock[];
+  images?: (EntryImage & { beforeBlock: number })[];
 }
 
 interface BaseEntry {

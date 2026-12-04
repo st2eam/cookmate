@@ -7,6 +7,7 @@
   --beui-ring: #426349;
   --beui-accent: #33583a;
   --beui-hover: #eeefe7;
+  --beui-scroll-thumb: #858e7b;
   box-sizing: border-box;
   min-height: 100vh;
   color: var(--beui-foreground);
@@ -102,12 +103,12 @@
 }
 
 .beui-button--pressed,
-button.beui-button:active {
+.beui-button:active:not([aria-disabled="true"]) {
   background: var(--beui-hover);
 }
 
 .beui-button--solid.beui-button--pressed,
-button.beui-button--solid:active {
+.beui-button--solid:active:not([aria-disabled="true"]) {
   background: #29492f;
 }
 
@@ -116,7 +117,14 @@ button.beui-button--solid:active {
   outline-offset: -3PX;
 }
 
-.beui-button[disabled] {
+.beui-button[role="button"],
+.beui-button[role="tab"] {
+  cursor: pointer;
+}
+
+.beui-button[disabled],
+.beui-button[aria-disabled="true"] {
+  cursor: default;
   opacity: .55;
 }
 
@@ -152,11 +160,26 @@ button.beui-button--solid:active {
   font-size: 32px;
 }
 
-.beui-field__input::-webkit-search-cancel-button {
-  display: none;
+taro-input-core.beui-field__input {
+  display: flex;
+  align-items: center;
 }
 
-.beui-field__input::placeholder {
+taro-input-core.beui-field__input input {
+  appearance: none;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: inherit;
+  background: transparent;
+  caret-color: var(--beui-accent);
+  font: inherit;
+}
+
+.beui-field__input input::placeholder {
   color: var(--beui-muted);
   opacity: 1;
 }
@@ -192,6 +215,21 @@ button.beui-button--solid:active {
   width: 100%;
   border-bottom: 1PX solid var(--beui-border);
   white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.beui-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--beui-scroll-thumb) transparent;
+}
+
+.beui-scrollbar::-webkit-scrollbar {
+  width: 6PX;
+}
+
+.beui-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 6PX;
+  background: var(--beui-scroll-thumb);
 }
 
 .beui-tabs__list {

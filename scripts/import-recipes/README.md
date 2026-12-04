@@ -11,14 +11,16 @@ npm --prefix scripts/import-recipes run import
 
 | 文件 | 用途 |
 | --- | --- |
-| `data/recipes/catalog.json` | 首页分类、菜名、别名和配料检索词 |
+| `data/recipes/catalog.json` | 首页分类、简介、封面引用、菜名、别名和配料检索词 |
 | `data/recipes/shopping.json` | 按菜谱 ID 索引食材和明确关联的原文用量，保留计量基准及配料档案 ID |
 | `data/recipes/recipes.json` | 按 ID 查询菜谱，包含配料、工艺、营养信息和来源 |
 | `data/recipes/ingredients.json` | 按 ID 查询配料档案，包含公开成分和披露状态 |
 | `scripts/import-recipes/import-report.json` | 记录缺少工艺说明的条目和需要人工检查的转换问题 |
 
-`sections` 保留原始章节顺序、章节标题和内容块。列表项保留原文用量与单位，`links[].targetId` 可以跳转到对应的菜谱或配料。`hasMethod: false` 表示源文档没有工艺章节。图片和视频在 `sourceMedia` 中记录来源，客户端发布所用素材可根据授权另行选择。
+`sections` 保留原始章节顺序、章节标题和内容块。列表项保留原文用量与单位，`links[].targetId` 可以跳转到对应的菜谱或配料。`hasMethod: false` 表示源文档没有工艺章节。图片原始路径在 `sourceMedia` 中记录，展示位置与说明记录在对应章节或列表项。原文未引用但文件名可确认对应菜品的照片，由导入脚本显式补到该菜品详情。视频来源继续记录在 `sourceMedia`。
 
 数据 ID 根据源文件路径生成，同一文件在后续内容更新中使用相同 ID。上游改名或移动文件时，发布前应检查已分享的旧 ID 是否需要兼容。四个数据文件中的 `source.commit` 应一致。食材清单用量按明确的原文写法提取，并区分工艺份量、腌制比例、出品用量和每份成品。
 
 H5 构建和微信云函数会从这四个文件生成各自的服务端发布产物。更新发布方式见 [项目说明](../../README.md)。
+
+H5 发布时将固定上游提交的图像写入服务端静态目录 `recipe-data/v1/media/<commit>/`。构建优先从本地上游 Git 对象读取，缺少检出时从对应提交下载。前端按详情接口提供的地址加载图片。

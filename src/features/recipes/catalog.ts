@@ -4,12 +4,15 @@ interface CatalogRecipe {
   name: string;
   aliases: string[];
   ingredientNames: string[];
+  description?: string;
+  imageUrl?: string;
 }
 
 export interface CatalogData {
   schemaVersion: number;
   categories: { id: string; name: string }[];
   recipes: CatalogRecipe[];
+  featuredRecipeIds?: string[];
 }
 
 interface CatalogQuery {
@@ -21,7 +24,7 @@ function normalize(value: string) {
   return value.normalize('NFKC').trim().toLowerCase();
 }
 
-export function createCatalog({ categories, recipes }: CatalogData) {
+export function createCatalog({ categories, recipes, featuredRecipeIds = [] }: CatalogData) {
   const recipeNames = new Map<string, number>();
   for (const { name } of recipes) {
     recipeNames.set(name, (recipeNames.get(name) ?? 0) + 1);
@@ -51,5 +54,21 @@ export function createCatalog({ categories, recipes }: CatalogData) {
     return [...byName, ...byAlias, ...byIngredient];
   }
 
-  return { categories, namesById, searchRecipes };
+  function recommendRecipes(day = new Date()) {
+    const byId = new Map(recipes.map((recipe) => [recipe.id, recipe]));
+    const featured = featuredRecipeIds.flatMap((id) => {
+      const recipe = byId.get(id);
+      return recipe ? [recipe] : [];
+    });
+    const calendarDay = Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()) / 86_400_000;
+    const start = featured.length ? ((calendarDay % featured.length) + featured.length) % featured.length : 0;
+    const ranked = [...featured.slice(start), ...featured.slice(0, start)];
+    if (ranked.length < 3) {
+      ranked.push(...recipes.filter(({ id }) => !featuredRecipeIds.includes(id)).slice(0, 3 - ranked.length));
+    }
+
+    return ranked.slice(0, 3);
+  }
+
+  return { categories, namesById, searchRecipes, recommendRecipes };
 }

@@ -10,7 +10,7 @@
   justify-content: space-between;
   gap: 16px;
   width: calc(100% - 36px);
-  max-width: 720PX;
+  max-width: 600PX;
   min-height: 128px;
   margin: 0 auto;
   padding: 18px 18px 18px 24px;
@@ -51,12 +51,13 @@
 }
 
 .shopping-list {
-  padding: 0 36px 40px;
+  padding: 26px 36px 40px;
   overflow-wrap: anywhere;
 }
 
 .shopping-dishes {
   padding: 10px 0;
+  border-radius: 22px;
   background: var(--beui-hover);
 }
 
@@ -154,4 +155,46 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
+}
+
+/* H5 draws the tab bar within the browser viewport. */
+.taro_tabbar_page .shopping-bar {
+  bottom: calc(var(--taro-tabbar-height, 50PX) + 20px + env(safe-area-inset-bottom, 0px));
+}
+
+.shopping-bar__preview {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.shopping-section-title {
+  display: block;
+  margin: 28px 0 14px;
+  color: var(--beui-foreground);
+  font-size: 38px;
+  font-weight: 700;
+}
+
+.shopping-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-left: 18px;
+  border-radius: 20px;
+  background: var(--beui-hover);
+  color: var(--beui-foreground);
+  font-size: 29px;
+}
+
+.shopping-feedback .beui-button {
+  min-height: 44PX;
+  color: var(--beui-accent);
+  white-space: nowrap;
+}
+
+.shopping-ingredient__header {
+  flex-wrap: wrap;
 }

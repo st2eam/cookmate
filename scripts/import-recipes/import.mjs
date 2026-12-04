@@ -17,6 +17,60 @@ const categories = new Map([
 ]);
 const unheadedIngredients = new Set(['早餐/茶叶蛋.md', '早餐/饭团.md']);
 
+const featuredDescriptions = new Map([
+  ['stir-fried-820754635e23e730', '西红柿和鸡蛋一起炒，适合配米饭。'],
+  ['steamed-80001dfc1006bb25', '鸡蛋蒸至凝固，再搭配清酱汁。'],
+  ['stewed-aebffe596da3e4a1', '大白菜和豆腐一起炖，想吃热乎的可以选它。'],
+  ['stir-fried-1bc3e8993d570c4c', '米饭配鸡蛋、香肠和三色杂菜，一盘就是一餐。'],
+  ['cold-dishes-4b47576491361228', '莴笋切丝，搭配红椒和芝麻香油。'],
+  ['stir-fried-ca7177e65883f0a6', '鸡腿肉配干红椒和花生米，想吃点辣时可以选。'],
+  ['staples-a71d28eab053dc2e', '鸡丝、黄瓜和面条拌在一起，换个口味吃主食。'],
+  ['soup-cd1b6c05ee3dd67f', '老母鸡搭配山药、莲子和红枣，给饭桌添一道汤。'],
+]);
+
+const recipeStyles = new Map([
+  ['stir-fried', '一道家常炒菜'], ['steamed', '一道蒸菜'], ['stewed', '一道炖菜'],
+  ['clay-pot', '一道砂锅菜'], ['soup', '一道汤品'], ['braised', '一道卤味'],
+  ['blanched', '一道烫菜'], ['cold-dishes', '一道凉拌小菜'], ['hot-pot', '一道煮锅菜'],
+  ['roasted', '一道烤制菜品'], ['fried', '一道炸制小吃'], ['staples', '一份主食'],
+  ['breakfast', '一款早餐'], ['drinks', '一款饮品'],
+]);
+const staplesAndSeasonings = /^(?:水|清水|开水|冷水|热水|冰水|盐|食盐|食用盐|白糖|鸡精|味精|酱油|生抽|老抽|[\p{Script=Han}]{0,5}油|固形物|汤汁|调料)$/u;
+
+function recipeDescription({ id, name, categoryId, sections }, ingredients, hasMethod) {
+  if (featuredDescriptions.has(id)) return featuredDescriptions.get(id);
+
+  const words = [...new Set(ingredients.flatMap((ingredient) => {
+    const main = ingredient.split(/[（(]/u, 1)[0].trim();
+    if (/来自|产地|供应商|说明外/u.test(main)) return [];
+    return main.split(/[、，,]/u).map((value) => value.trim());
+  }).filter((value) => value && value !== name && value.length <= 16))];
+  const defining = words.filter((value) => !staplesAndSeasonings.test(value) && !/基料|调味料/u.test(value));
+  const candidates = defining.length ? defining : words;
+  const namedIngredients = new Set(candidates.filter((value) => value.length > 1 && name.includes(value)));
+  const picks = [...namedIngredients, ...candidates.filter((value) => !namedIngredients.has(value))].slice(0, 3);
+  const style = recipeStyles.get(categoryId) ?? '一道菜品';
+  const descriptor = sections.some(({ kind }) => kind === 'varieties') ? '品类有' : '配料有';
+
+  return picks.length
+    ? `${style}，${descriptor}${picks.join('、')}。`
+    : `${style}，详情附${hasMethod ? '配料和做法' : '配料说明'}。`;
+}
+
+// These upstream photos match a dish or variant by filename but are not linked in its Markdown.
+const additionalPhotos = new Map([
+  ['蒸菜/剁椒鱼头（白鲢鱼头版）.md', ['剁椒鱼头（白鲢鱼头版）.png']],
+  ['炒菜/小炒黄牛肉.md', ['小炒黄牛肉（香芹段版）.jpg']],
+  ['炒菜/农家小炒肉（玉耳版本）.md', ['农家小炒肉（玉耳版本）.png']],
+  ['炒菜/农家小炒肉（鸡蛋干版本）.md', ['农家小炒肉(鸡蛋干版本).png']],
+  ['早餐/现熬豆粥.md', ['现熬豆粥2.png']],
+  ['炸品/糖糕（红糖馅）.md', ['糖糕.png']],
+  ['早餐/老面小笼包.md', ['老面小笼包.png']],
+  ['早餐/饭团.md', ['饭团2.png', '饭团3.png']],
+  ['早餐/馒头.md', ['馒头2.png', '馒头3.png', '馒头4.png', '馒头5.png']],
+  ['早餐/鸡汁辣糊汤.md', ['鸡汁辣糊汤.png']],
+]);
+
 function git(...args) {
   return execFileSync('git', ['-C', checkout, ...args], { encoding: 'utf8' });
 }
@@ -33,6 +87,19 @@ function ingredientNames(sections) {
       return block.type === 'text' ? [block.text] : [];
     }));
   return [...new Set(names.filter(Boolean))];
+}
+
+function placeSectionPhotos({ blocks, ...section }) {
+  const content = [];
+  const images = [];
+  for (const block of blocks) {
+    if (block.type === 'image') {
+      images.push({ path: block.path, caption: block.caption, beforeBlock: content.length });
+    } else {
+      content.push(block);
+    }
+  }
+  return { ...section, blocks: content, ...(images.length ? { images } : {}) };
 }
 
 async function writeJson(relativePath, data) {
@@ -84,10 +151,23 @@ for (const [path, record] of recordsByPath) {
   if (unheadedIngredients.has(path) && sections[0]?.headings.length === 0) {
     sections[0].kind = 'ingredients';
   }
+  const extraPhotos = (additionalPhotos.get(path) ?? []).flatMap((file) => {
+    const imagePath = `images/${file}`;
+    if (!trackedPaths.has(imagePath) || media.some((item) => item.path === imagePath)) return [];
+    const caption = posix.basename(file, posix.extname(file)).replace(/(\D)(\d+)$/u, '$1（图 $2）');
+    media.push({ type: 'image', label: caption, path: imagePath, headings: [] });
+    return [{ type: 'image', path: imagePath, caption }];
+  });
+  if (extraPhotos.length) {
+    if (sections[0]?.headings.length !== 0) sections.unshift({ kind: 'notes', headings: [], blocks: [] });
+    const { blocks } = sections[0];
+    blocks.splice(blocks.findLastIndex(({ type }) => type === 'image') + 1, 0, ...extraPhotos);
+  }
+
   const filename = posix.basename(path, '.md');
   const aliases = filename === name ? [] : [filename];
   const entry = {
-    ...record, name, aliases, titleLinks, sections,
+    ...record, name, aliases, titleLinks, sections: sections.map(placeSectionPhotos),
     ...(media.length ? { sourceMedia: media } : {}),
     source: { path, url: `${repository}/blob/${commit}/${path.split('/').map(encodeURIComponent).join('/')}` },
   };
@@ -102,7 +182,12 @@ for (const [path, record] of recordsByPath) {
   if (!hasMethod) entriesWithoutMethod.push(path);
   if (!names.length) issues.push({ path, code: 'missing-ingredient-section' });
   details[record.id] = { ...entry, hasMethod };
-  catalog.push({ id: record.id, categoryId: record.categoryId, name, aliases, ingredientNames: names });
+  const coverPath = entry.sections.flatMap(({ images }) => images ?? [])[0]?.path;
+  catalog.push({
+    id: record.id, categoryId: record.categoryId, name, aliases, ingredientNames: names,
+    description: recipeDescription(entry, names, hasMethod),
+    ...(coverPath ? { coverPath } : {}),
+  });
 }
 
 const metadata = {
@@ -122,7 +207,8 @@ const categoryOrder = new Map(categoryIndex.map(({ id }, index) => [id, index]))
 catalog.sort((a, b) => categoryOrder.get(a.categoryId) - categoryOrder.get(b.categoryId) ||
   (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 
-await writeJson('data/recipes/catalog.json', { ...metadata, categories: categoryIndex, recipes: catalog });
+const featuredRecipeIds = [...featuredDescriptions.keys()].filter((id) => Object.hasOwn(details, id));
+await writeJson('data/recipes/catalog.json', { ...metadata, categories: categoryIndex, featuredRecipeIds, recipes: catalog });
 await writeJson('data/recipes/shopping.json', { ...metadata, entries: buildShoppingIndex(details) });
 await writeJson('data/recipes/recipes.json', { ...metadata, entries: details });
 await writeJson('data/recipes/ingredients.json', { ...metadata, entries: ingredients });

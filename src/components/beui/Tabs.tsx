@@ -11,7 +11,7 @@ interface TabsProps {
 }
 
 export default function Tabs({ label, value, items, onChange }: TabsProps) {
-  function onTabKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+  function onTabKey(event: KeyboardEvent<HTMLElement>, index: number) {
     const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
     if (!direction && event.key !== 'Home' && event.key !== 'End') return;
 
@@ -19,13 +19,13 @@ export default function Tabs({ label, value, items, onChange }: TabsProps) {
     let next = (index + direction + items.length) % items.length;
     if (event.key === 'Home') next = 0;
     if (event.key === 'End') next = items.length - 1;
-    const buttons = event.currentTarget.parentElement?.querySelectorAll('button');
+    const buttons = event.currentTarget.parentElement?.querySelectorAll<HTMLElement>('[role=tab]');
     buttons?.[next]?.focus();
     onChange(items[next].id);
   }
 
   return (
-    <ScrollView className="beui-tabs" scrollX ariaLabel={label}>
+    <ScrollView className="beui-tabs" scrollX enhanced showScrollbar={false} ariaLabel={label}>
       <View className="beui-tabs__list" ariaRole="tablist" ariaLabel={label}>
         {items.map((item, index) => (
           <ButtonBase

@@ -50,6 +50,7 @@ export function parseDocument(body, sourcePath, recordsByPath, trackedPaths) {
   function readInline(token) {
     let text = '';
     const links = [];
+    const images = [];
     let pendingLink;
     for (const child of token.children) {
       switch (child.type) {
@@ -81,13 +82,21 @@ export function parseDocument(body, sourcePath, recordsByPath, trackedPaths) {
         }
         case 'image': {
           const path = resolvePath(child.attrGet('src'));
-          media.push({ type: 'image', label: child.content, path, headings: headings.map(({ title }) => title) });
-          if (!trackedPaths.has(path)) report('unresolved-image', token, path);
+          const titles = headings.map(({ title }) => title);
+          const label = child.content.trim();
+          media.push({ type: 'image', label, path, headings: titles });
+          if (trackedPaths.has(path) && /^images\/[^/]+\.(?:png|jpe?g|webp|gif|avif)$/iu.test(path)) {
+            const variant = titles.at(-1);
+            const caption = child.attrGet('title') || (variant && label === name ? `${label}（${variant}）` : label);
+            images.push({ type: 'image', path, caption: caption || variant || name });
+          } else {
+            report('unresolved-image', token, path);
+          }
           break;
         }
       }
     }
-    return { text: text.trim(), ...(links.length ? { links } : {}) };
+    return { text: text.trim(), ...(links.length ? { links } : {}), images };
   }
 
   function readList(tokens, ordered) {
@@ -102,7 +111,8 @@ export function parseDocument(body, sourcePath, recordsByPath, trackedPaths) {
         activeItems.pop();
       } else if (token.type === 'inline') {
         const item = activeItems.at(-1);
-        const { text, links } = readInline(token);
+        const { text, links, images } = readInline(token);
+        if (images.length) item.images = [...(item.images ?? []), ...images];
         if (text) item.text = [item.text, text].filter(Boolean).join('\n');
         if (links) item.links = [...(item.links ?? []), ...links];
       }
@@ -125,7 +135,10 @@ export function parseDocument(body, sourcePath, recordsByPath, trackedPaths) {
       case 'paragraph_open':
       case 'blockquote_open':
         return tokens.filter(({ type }) => type === 'inline').map(readInline)
-          .filter(({ text }) => text).map((paragraph) => ({ type: 'text', ...paragraph }));
+          .flatMap(({ text, links, images }) => [
+            ...(text ? [{ type: 'text', text, ...(links ? { links } : {}) }] : []),
+            ...images,
+          ]);
       case 'bullet_list_open':
       case 'ordered_list_open':
         return [readList(tokens, token.type === 'ordered_list_open')];
