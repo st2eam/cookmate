@@ -1,7 +1,7 @@
 /* Adapted from beUI Bottom Sheet, including its drawer easing and contained scroll area. */
 .beui-sheet {
   position: fixed;
-  inset: 0;
+  inset: 0 0 var(--beui-sheet-bottom, 0px);
   z-index: 1000;
   margin: 0;
   padding: 0;
@@ -29,6 +29,7 @@
   width: 100%;
   max-width: 720PX;
   height: 76vh;
+  max-height: var(--beui-sheet-available, 100vh);
   padding-bottom: env(safe-area-inset-bottom, 0px);
   overflow: hidden;
   border-radius: 32px 32px 0 0;
@@ -70,6 +71,12 @@
   height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+
+.beui-sheet__footer {
+  flex: 0 0 auto;
+  padding: 20px 34px;
+  border-top: 1PX solid var(--beui-border);
 }
 
 @keyframes sheet-enter {

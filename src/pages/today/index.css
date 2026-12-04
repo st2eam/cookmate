@@ -46,9 +46,30 @@
 
 .today-recommendation {
   margin-top: 24px;
-  padding: 44px 40px 32px;
+  padding: 32px 32px 24px;
   border-radius: 32px;
   background: #e9ecdf;
+}
+
+.today-recommendation-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.today-recommendation-image {
+  display: block;
+  width: 104PX;
+  height: 104PX;
+  border-radius: 20px;
+}
+
+@media (min-width: 600px) {
+  .today-recommendation-image {
+    width: 128PX;
+    height: 128PX;
+  }
 }
 
 .today-recommendation-copy,
@@ -60,7 +81,7 @@
 }
 
 .today-recommendation-title {
-  font-size: 62px;
+  font-size: 60px;
   text-wrap: balance;
 }
 
@@ -68,10 +89,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
-  margin-top: 32px;
-  padding-top: 24px;
+  gap: 8px 20px;
+  margin-top: 24px;
+  padding-top: 20px;
   border-top: 1PX solid var(--beui-border);
 }
 
@@ -80,12 +100,29 @@
 }
 
 .today-recommendation-actions .beui-button {
-  font-size: 34px;
+  padding-inline: 24px;
+  font-size: 36px;
 }
 
 .today-recommendation-actions .beui-button--ghost {
   flex-shrink: 1;
+  margin-inline-start: auto;
   color: var(--beui-accent);
+}
+
+.today-save-suggestion .beui-button {
+  min-width: 192px;
+}
+
+.today-save-suggestion .beui-button--outline {
+  border-color: #a8b49d;
+  color: var(--beui-accent);
+}
+
+.today-save-suggestion .beui-button[aria-disabled='true'],
+.today-save-suggestion .beui-button[disabled] {
+  opacity: 1;
+  color: var(--beui-muted);
 }
 
 .today-plan {
@@ -98,18 +135,42 @@
   padding: 20px 24px;
   border: 1PX solid var(--beui-border);
   border-radius: 26px;
+  background: #f2f1e5;
 }
 
 .today-plan-copy {
   flex: 1;
 }
 
-.today-plan-photo {
-  display: block;
+.today-plan-date {
+  display: grid;
   flex: none;
-  width: 128px;
-  height: 128px;
-  border-radius: 16px;
+  gap: 4px;
+  padding-inline-end: 24px;
+  border-inline-end: 1PX solid var(--beui-border);
+  color: var(--beui-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.today-plan-day {
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+.today-plan-time {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.today-plan .today-plan-title {
+  display: -webkit-box;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .today-plan-title,
@@ -124,8 +185,72 @@
   border-bottom: 1PX solid var(--beui-border);
 }
 
-.today-list .beui-button--row {
-  padding: 28px 0;
+.today-list-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 12px 0;
+}
+
+.today-list-header .beui-button--row {
+  flex: 1 1 264px;
+  width: auto;
+  padding: 8px 0;
+}
+
+.today-list-preview {
+  border-top: 1PX solid var(--beui-border);
+}
+
+.today-list-preview .beui-button--row {
+  gap: 20px;
+  padding: 12px 0;
+  font-size: 36px;
+}
+
+.today-list-preview-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.today-list-status {
+  flex: none;
+  color: var(--beui-muted);
+  font-size: 32px;
+}
+
+.today-list-header .beui-button--outline {
+  gap: 12px;
+  padding-inline: 20px;
+  color: var(--beui-accent);
+  font-size: 36px;
+}
+
+.today-create-icon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+.today-create-icon::before,
+.today-create-icon::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 1.5PX;
+  background: currentColor;
+  content: '';
+  transform: translate(-50%, -50%);
+}
+
+.today-create-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
 }
 
 .today-list-meta {
@@ -150,6 +275,67 @@
 
 .today-surface .beui-sheet__scroll {
   padding-bottom: 32px;
+}
+
+.today-surface.together-surface--edit .beui-sheet__panel {
+  height: min(680px, 80vh);
+}
+
+.today-surface.today-surface--schedule .beui-sheet__panel {
+  height: min(980px, 80vh);
+}
+
+.today-editor-field,
+.today-editor-schedule {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.today-editor-schedule {
+  gap: 16px;
+}
+
+.today-editor-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.today-editor-field .together-field {
+  width: 100%;
+  min-width: 0;
+  caret-color: var(--beui-accent);
+}
+
+.today-editor-label,
+.today-field-error {
+  font-size: 32px;
+  line-height: 1.5;
+}
+
+.today-field-error {
+  color: #923823;
+}
+
+.today-editor-field input[aria-invalid='true'] {
+  border-color: #923823;
+}
+
+.today-editor-toggle .beui-button {
+  font-size: 36px;
+  color: var(--beui-accent);
+}
+
+.today-editor-toggle .beui-button--ghost {
+  padding-inline: 0;
+}
+
+.today-editor-save .beui-button {
+  width: 100%;
+  min-height: 44PX;
+  font-size: 36px;
 }
 
 .today-surface.together-surface--plan .beui-sheet__panel {

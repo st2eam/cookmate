@@ -75,8 +75,7 @@
   gap: 20px;
 }
 
-.together-actions,
-.together-pickers {
+.together-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -112,13 +111,6 @@
 .together-surface .beui-sheet__scroll {
   box-sizing: border-box;
   padding: 24px 34px max(32px, env(safe-area-inset-bottom));
-}
-
-.together-picker-label {
-  display: grid;
-  gap: 6px;
-  color: var(--beui-muted);
-  font-size: 28px;
 }
 
 .together-field[type='date'],
