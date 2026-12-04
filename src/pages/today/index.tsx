@@ -3,11 +3,11 @@ import Taro, { useDidShow, useRouter, useShareAppMessage } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 import BottomSheet from '../../components/beui/BottomSheet';
 import ButtonBase from '../../components/beui/ButtonBase';
-import Tabs from '../../components/beui/Tabs';
-import { activities, dailyActivityIndex, findActivity, invitePath, recommendationFilters, recommendationMatches, todayRoute } from '../../features/together/activities';
-import { formatDateTime, localDate, newPlan, readPlans, savePlan, type Plan } from '../../features/together/plans';
+import { activities, dailyActivityIndex, findActivity, invitePath, todayRoute } from '../../features/together/activities';
+import { formatDateTime, formatDay, localDate, newPlan, readPlans, savePlan, type Plan } from '../../features/together/plans';
 import walkPhoto from '../../assets/walk.jpg';
 import '../together.css';
+import './index.css';
 
 type Panel = 'ideas' | 'edit' | 'plan' | 'invite';
 const isWeapp = process.env.TARO_ENV === 'weapp';
@@ -20,7 +20,6 @@ export default function TodayPage() {
     index: incomingActivity ? activities.indexOf(incomingActivity) : dailyActivityIndex(),
     incoming: Boolean(incomingActivity),
   }));
-  const [filter, setFilter] = useState('all');
   const [plans, setPlans] = useState(readPlans);
   const [panel, setPanel] = useState<Panel | null>(null);
   const [active, setActive] = useState<Plan | null>(null);
@@ -30,11 +29,7 @@ export default function TodayPage() {
   const [invitation, setInvitation] = useState('');
   const [shareFeedback, setShareFeedback] = useState<{ kind: 'copied' } | { kind: 'manual'; text: string } | null>(null);
 
-  const eligible = activities.filter((item) => recommendationMatches(item, filter));
-  const currentActivity = activities[recommendation.index];
-  const activity = recommendation.incoming || recommendationMatches(currentActivity, filter)
-    ? currentActivity
-    : eligible[recommendation.index % eligible.length];
+  const activity = activities[recommendation.index];
   const now = Date.now();
   const pastTime = Boolean(date && time && new Date(`${date}T${time}`).getTime() <= now);
   const next = plans
@@ -68,8 +63,7 @@ export default function TodayPage() {
   }));
 
   function nextRecommendation() {
-    const next = eligible[(eligible.indexOf(activity) + 1) % eligible.length];
-    setRecommendation((current) => ({ ...current, incoming: false, index: activities.indexOf(next) }));
+    setRecommendation((current) => ({ ...current, incoming: false, index: (current.index + 1) % activities.length }));
   }
 
   function openEditor(plan: Plan | null) {
@@ -144,64 +138,72 @@ export default function TodayPage() {
 
   const panelTitle = panel === 'ideas' ? '想一起做的事'
     : panel === 'edit' ? (active ? '编辑计划' : '加一件想做的事')
-    : panel === 'plan' ? active?.title ?? '查看计划'
+    : panel === 'plan' ? '查看计划'
     : '发给对方';
+
+  const nextPlanTime = next?.scheduledAt ? formatDateTime(next.scheduledAt) : null;
+  const nextPlan = next && nextPlanTime ? (
+    <View className="today-section">
+      <Text className="today-section-title" ariaRole="heading">我们约好的</Text>
+      <View className="today-plan">
+        <ButtonBase variant="row" label={`查看计划：${next.title}，${nextPlanTime}`} onClick={() => openPlan(next)}>
+          {next.activityId === 'walk' || /散步/.test(next.title)
+            ? <Image className="today-plan-photo" src={walkPhoto} mode="aspectFill" ariaHidden />
+            : null}
+          <View className="today-plan-copy">
+            <Text className="today-plan-title">{next.title}</Text>
+            <Text className="together-muted">{nextPlanTime}</Text>
+          </View>
+          <View className="together-chevron" ariaHidden />
+        </ButtonBase>
+      </View>
+    </View>
+  ) : null;
 
   return (
     <>
       {isWeapp ? <PageMeta pageStyle={panel ? 'overflow: hidden;' : ''} /> : null}
-      <View className={`cookmate-surface together-surface${panel ? ` together-surface--${panel}` : ''}`}>
-        <View className="together-content" ariaHidden={isWeapp && Boolean(panel)}>
-          <Text className="together-brand">Cookmate</Text>
-          {next ? (
-            <View className="together-section">
-              <Text className="together-heading" ariaRole="heading">我们约好的</Text>
-              <View className="together-plan-card">
-                <View className="together-plan-copy">
-                  <Text className="together-plan-title">{next.title}</Text>
-                  <Text className="together-muted">{formatDateTime(next.scheduledAt!)}</Text>
-                  <ButtonBase onClick={() => openPlan(next)}>查看计划</ButtonBase>
-                </View>
-                {next.activityId === 'walk' || /散步/.test(next.title)
-                  ? <Image className="together-plan-photo" src={walkPhoto} mode="aspectFill" ariaHidden />
-                  : null}
-              </View>
-            </View>
-          ) : null}
+      <View className={`cookmate-surface together-surface today-surface${panel ? ` together-surface--${panel}` : ''}`}>
+        <View className="today-content" ariaHidden={isWeapp && Boolean(panel)}>
+          <View className="today-header">
+            <Text className="today-title" ariaRole="heading">今天</Text>
+            <Text className="today-date">{formatDay(new Date(now))}</Text>
+          </View>
+          {!recommendation.incoming ? nextPlan : null}
 
-          <View className="together-section">
-            <View className="together-section-header">
-              <Text className={next ? 'together-subheading' : 'together-heading'} ariaRole="heading">
-                {recommendation.incoming ? '发给你的邀请' : '今日推荐'}
-              </Text>
-              <ButtonBase variant="ghost" onClick={nextRecommendation}>
-                {recommendation.incoming ? '看看其他推荐' : '换一个'}
-              </ButtonBase>
-            </View>
-            {!recommendation.incoming ? (
-              <View className="together-filters">
-                <Tabs label="推荐场景" value={filter} items={recommendationFilters} onChange={setFilter} />
-              </View>
-            ) : null}
-            <View className="together-idea">
-              <View className="together-idea-copy" ariaRole="status">
-                <Text className="together-item-title">{activity.title}</Text>
+          <View className="today-section">
+            <Text className="today-section-title" ariaRole="heading">
+              {recommendation.incoming ? '发给你的邀请' : '今日推荐'}
+            </Text>
+            <View className="today-recommendation">
+              <View className="today-recommendation-copy" ariaRole="status">
+                <Text className="today-recommendation-title">{activity.title}</Text>
                 <Text className="together-muted">{activity.detail}</Text>
               </View>
-              {recommendation.incoming
-                ? <ButtonBase variant="solid" onClick={saveSuggestion}>先存下来</ButtonBase>
-                : <ButtonBase variant="solid" onClick={() => {
-                  setInvitation(activity.invitation);
-                  setShareFeedback(null);
-                  setPanel('invite');
-                }}>发给对方</ButtonBase>}
+              <View className="today-recommendation-actions">
+                {recommendation.incoming
+                  ? <ButtonBase variant="solid" onClick={saveSuggestion}>先存下来</ButtonBase>
+                  : <ButtonBase variant="solid" onClick={() => {
+                    setInvitation(activity.invitation);
+                    setShareFeedback(null);
+                    setPanel('invite');
+                  }}>发给对方</ButtonBase>}
+                <ButtonBase variant="ghost" onClick={nextRecommendation}>
+                  {recommendation.incoming ? '看看其他推荐' : '换一个'}
+                </ButtonBase>
+              </View>
             </View>
-            <View className="together-list-row">
-              <ButtonBase variant="row" onClick={() => setPanel('ideas')}>
-                <Text>想一起做的事</Text>
+          </View>
+
+          {recommendation.incoming ? nextPlan : null}
+          <View className="today-list">
+            <ButtonBase variant="row" onClick={() => setPanel('ideas')}>
+              <Text className="today-list-title">想一起做的事</Text>
+              <View className="today-list-meta">
+                {openPlans.length > 0 ? <Text className="together-muted">{openPlans.length} 件</Text> : null}
                 <View className="together-chevron" ariaHidden />
-              </ButtonBase>
-            </View>
+              </View>
+            </ButtonBase>
           </View>
         </View>
 
@@ -211,8 +213,11 @@ export default function TodayPage() {
               {openPlans.length ? openPlans.map((plan) => (
                 <View key={plan.id} className="together-list-row">
                   <ButtonBase variant="row" onClick={() => openPlan(plan)}>
-                    <Text>{plan.title}</Text>
-                    <Text className="together-muted">{plan.scheduledAt ? formatDateTime(plan.scheduledAt) : '时间待定'}</Text>
+                    <View className="today-plan-copy">
+                      <Text>{plan.title}</Text>
+                      <Text className="together-muted">{plan.scheduledAt ? formatDateTime(plan.scheduledAt) : '时间待定'}</Text>
+                    </View>
+                    <View className="together-chevron" ariaHidden />
                   </ButtonBase>
                 </View>
               )) : <Text className="together-muted">先记一件想一起做的事，哪天有空再约。</Text>}
@@ -263,7 +268,10 @@ export default function TodayPage() {
 
           {panel === 'plan' && active ? (
             <View className="together-sheet-body">
-              <Text className="together-muted">{active.scheduledAt ? formatDateTime(active.scheduledAt) : '时间待定'}</Text>
+              <View className="today-plan-copy">
+                <Text className="today-plan-title">{active.title}</Text>
+                <Text className="together-muted">{active.scheduledAt ? formatDateTime(active.scheduledAt) : '时间待定'}</Text>
+              </View>
               <View className="together-actions">
                 <ButtonBase onClick={() => openEditor(active)}>{active.scheduledAt ? '编辑或改期' : '定个时间'}</ButtonBase>
                 <ButtonBase variant="solid" onClick={() => completePlan(active)}>记为做过</ButtonBase>
@@ -274,6 +282,9 @@ export default function TodayPage() {
           {panel === 'invite' ? (
             <View className="together-sheet-body">
               <Textarea className="together-field together-note" ariaLabel="邀请文案" value={invitation}
+                nativeProps={process.env.TARO_ENV === 'h5' ? { 'aria-label': '邀请文案', style: {
+                  background: 'transparent', color: 'inherit', font: 'inherit', height: '100%', padding: 0, resize: 'none',
+                } } : undefined}
                 maxlength={120} onInput={(event) => {
                   setInvitation(event.detail.value);
                   setShareFeedback(null);

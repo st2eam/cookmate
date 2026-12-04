@@ -44,8 +44,11 @@ export function localDate(date = new Date()) {
   return local.toISOString().slice(0, 10);
 }
 
-export function formatDateTime(value: string) {
-  const date = new Date(value);
+export function formatDay(date: Date) {
   const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
-  return `${date.getMonth() + 1}月${date.getDate()}日 周${weekdays[date.getDay()]} · ${value.slice(11, 16)}`;
+  return `${date.getMonth() + 1}月${date.getDate()}日 周${weekdays[date.getDay()]}`;
+}
+
+export function formatDateTime(value: string) {
+  return `${formatDay(new Date(value))} · ${value.slice(11, 16)}`;
 }
