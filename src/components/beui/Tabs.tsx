@@ -8,11 +8,16 @@ interface TabsProps {
   value: string;
   items: { id: string; name: string }[];
   onChange: (value: string) => void;
+  orientation?: 'horizontal' | 'vertical';
 }
 
-export default function Tabs({ label, value, items, onChange }: TabsProps) {
+export default function Tabs({ label, value, items, onChange, orientation = 'horizontal' }: TabsProps) {
+  const vertical = orientation === 'vertical';
+
   function onTabKey(event: KeyboardEvent<HTMLElement>, index: number) {
-    const direction = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    const forward = vertical ? 'ArrowDown' : 'ArrowRight';
+    const backward = vertical ? 'ArrowUp' : 'ArrowLeft';
+    const direction = event.key === forward ? 1 : event.key === backward ? -1 : 0;
     if (!direction && event.key !== 'Home' && event.key !== 'End') return;
 
     event.preventDefault();
@@ -24,9 +29,12 @@ export default function Tabs({ label, value, items, onChange }: TabsProps) {
     onChange(items[next].id);
   }
 
+  const webProps = process.env.TARO_ENV === 'h5' ? { 'aria-orientation': orientation } : {};
+
   return (
-    <ScrollView className="beui-tabs" scrollX enhanced showScrollbar={false} ariaLabel={label}>
-      <View className="beui-tabs__list" ariaRole="tablist" ariaLabel={label}>
+    <ScrollView className={`beui-tabs${vertical ? ' beui-tabs--vertical' : ''}`}
+      scrollX={!vertical} scrollY={vertical} enhanced showScrollbar={false} ariaLabel={label}>
+      <View {...webProps} className="beui-tabs__list" ariaRole="tablist" ariaLabel={label}>
         {items.map((item, index) => (
           <ButtonBase
             key={item.id}

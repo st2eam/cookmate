@@ -19,7 +19,11 @@
   "entries": {
     "staples-cd7adc79db72f99c": [
       {
-        "name": "虾滑馄饨"
+        "name": "虾滑馄饨",
+        "amount": "16个",
+        "quantity": 16,
+        "unit": "个",
+        "basis": "工艺用量"
       },
       {
         "name": "熟猪油",
@@ -34,7 +38,10 @@
       },
       {
         "name": "紫菜（阿一波）",
-        "uncertain": true
+        "amount": "1 g",
+        "quantity": 1,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "盐",
@@ -99,11 +106,18 @@
       },
       {
         "name": "黄瓜（湖北广鹏嘉业、江苏甜甜雨）",
-        "uncertain": true
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "胡萝卜（江苏甜甜雨、湖北广鹏嘉业）",
-        "uncertain": true
+        "sourceName": "焯水后的胡萝卜丝",
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "绿豆芽（安吉祖名、武汉祖名）",
@@ -111,7 +125,11 @@
       },
       {
         "name": "蛋皮",
-        "uncertain": true
+        "sourceName": "焯水后的蛋皮丝",
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "生抽"
@@ -141,21 +159,34 @@
     "staples-89c91cfb19f960d8": [
       {
         "name": "鲜面",
-        "uncertain": true
+        "amount": "130 g",
+        "quantity": 130,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "牛腩",
-        "uncertain": true
+        "amount": "80 g",
+        "quantity": 80,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "青菜",
-        "uncertain": true
+        "amount": "25 g",
+        "quantity": 25,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "茶叶蛋"
       },
       {
-        "name": "底料（酱油、水、花椒油、大蒜等）（来自成都圣恩生物）"
+        "name": "底料（酱油、水、花椒油、大蒜等）（来自成都圣恩生物）",
+        "amount": "20 g",
+        "quantity": 20,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "红油",
@@ -172,10 +203,18 @@
         "basis": "工艺用量"
       },
       {
-        "name": "骨汤调味料（水、猪油、白砂糖、生姜、大葱等）（来自成都圣恩生物）"
+        "name": "骨汤调味料（水、猪油、白砂糖、生姜、大葱等）（来自成都圣恩生物）",
+        "amount": "120 g",
+        "quantity": 120,
+        "unit": "g",
+        "basis": "10 份底汤调制"
       },
       {
-        "name": "蒜子"
+        "name": "蒜子",
+        "amount": "5 g",
+        "quantity": 5,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "香菜",
@@ -185,11 +224,18 @@
         "basis": "出品用量"
       },
       {
-        "name": "清油火锅底料(大豆油、郫县豆瓣、辣椒、花椒、黑胡椒等）（来自成都圣恩生物）"
+        "name": "清油火锅底料(大豆油、郫县豆瓣、辣椒、花椒、黑胡椒等）（来自成都圣恩生物）",
+        "amount": "150 g",
+        "quantity": 150,
+        "unit": "g",
+        "basis": "牛腩烧制"
       },
       {
         "name": "姜片",
-        "uncertain": true
+        "amount": "25 g",
+        "quantity": 25,
+        "unit": "g",
+        "basis": "牛腩烧制"
       },
       {
         "name": "菜籽油",
@@ -231,7 +277,17 @@
     "staples-08cd9ac19b4b5047": [
       {
         "name": "手工挂面",
-        "uncertain": true
+        "amount": "110 g",
+        "quantity": 110,
+        "unit": "g",
+        "basis": "工艺用量"
+      },
+      {
+        "name": "青菜",
+        "amount": "3颗",
+        "quantity": 3,
+        "unit": "颗",
+        "basis": "工艺用量"
       },
       {
         "name": "青菜",
@@ -244,15 +300,26 @@
         "name": "茶叶蛋"
       },
       {
-        "name": "油炸大排（来自江苏淮安苏食）"
+        "name": "油炸大排（来自江苏淮安苏食）",
+        "sourceName": "卤制后的大排",
+        "amount": "1块",
+        "quantity": 1,
+        "unit": "块",
+        "basis": "出品用量"
       },
       {
         "name": "卤料",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "大排卤制"
       },
       {
         "name": "卤油（大豆油、花椒、辣椒、生姜等）",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "大排卤制"
       },
       {
         "name": "熟猪油",
@@ -270,7 +337,10 @@
       },
       {
         "name": "老抽",
-        "uncertain": true
+        "amount": "10 g",
+        "quantity": 10,
+        "unit": "g",
+        "basis": "10 份面条汤底配制"
       },
       {
         "name": "蒜花",
@@ -290,7 +360,10 @@
     "staples-3ab6851c92f29711": [
       {
         "name": "鸡块（鸡边腿）",
-        "uncertain": true
+        "amount": "3200 g",
+        "quantity": 3200,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "肥肠",
@@ -315,23 +388,45 @@
       },
       {
         "name": "香菜",
-        "uncertain": true
+        "amount": "5 g",
+        "quantity": 5,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
-        "name": "生姜"
+        "name": "生姜",
+        "amount": "140 g",
+        "quantity": 140,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "蒜子"
+        "name": "蒜子",
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "京葱"
+        "name": "京葱",
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "熟猪油"
+        "name": "熟猪油",
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油",
-        "uncertain": true
+        "amount": "20 g",
+        "quantity": 20,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "芝麻香油",
@@ -356,11 +451,17 @@
       },
       {
         "name": "干红辣椒",
-        "uncertain": true
+        "amount": "5 g",
+        "quantity": 5,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "白芝麻",
-        "uncertain": true
+        "amount": "5 g",
+        "quantity": 5,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "面胚"
@@ -370,27 +471,6 @@
         "quantity": 350,
         "unit": "g",
         "name": "菜籽油",
-        "basis": "工艺用量"
-      },
-      {
-        "amount": "200 g",
-        "quantity": 200,
-        "unit": "g",
-        "name": "猪油",
-        "basis": "工艺用量"
-      },
-      {
-        "amount": "50 g",
-        "quantity": 50,
-        "unit": "g",
-        "name": "葱",
-        "basis": "工艺用量"
-      },
-      {
-        "amount": "200 g",
-        "quantity": 200,
-        "unit": "g",
-        "name": "蒜",
         "basis": "工艺用量"
       },
       {
@@ -485,7 +565,10 @@
       },
       {
         "name": "大米",
-        "uncertain": true
+        "amount": "2 kg",
+        "quantity": 2000,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油",
@@ -500,18 +583,16 @@
       {
         "name": "杂粮（三黑元气饭）",
         "uncertain": true
-      },
-      {
-        "name": "大米",
-        "uncertain": true
-      },
-      {
-        "name": "大豆油"
       }
     ],
     "staples-cbb528b853c351ed": [
       {
-        "name": "手工挂面/手擀面"
+        "name": "手工挂面/手擀面",
+        "sourceName": "手擀面",
+        "amount": "1包",
+        "quantity": 1,
+        "unit": "包",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡肝、鸡肫（福建圣农（浦城）、正大（宿迁）、青岛九联、福建圣农、漯河万中、朝阳宏发）"
@@ -588,7 +669,10 @@
       },
       {
         "name": "青菜",
-        "uncertain": true
+        "amount": "25 g",
+        "quantity": 25,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "老鸡汤",
@@ -609,7 +693,7 @@
         "quantity": 5,
         "unit": "g",
         "name": "盐",
-        "basis": "鸡块制作"
+        "basis": "每500 g 鸡"
       },
       {
         "amount": "60 g",
@@ -630,21 +714,21 @@
         "quantity": 3,
         "unit": "g",
         "name": "鸡精",
-        "basis": "鸡块制作"
+        "basis": "每500 g 鸡"
       },
       {
         "amount": "4 g",
         "quantity": 4,
         "unit": "g",
         "name": "葱段",
-        "basis": "鸡块制作"
+        "basis": "每500 g 鸡"
       },
       {
         "amount": "2 g",
         "quantity": 2,
         "unit": "g",
         "name": "姜片",
-        "basis": "鸡块制作"
+        "basis": "每500 g 鸡"
       },
       {
         "amount": "5 g",
@@ -656,14 +740,23 @@
     ],
     "staples-7372bdb9406f641f": [
       {
-        "name": "意大利面（上海贺寿、河南厨香传奇）"
+        "name": "意大利面（上海贺寿、河南厨香传奇）",
+        "amount": "110 g",
+        "quantity": 110,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "番茄肉酱（成都圣恩、青岛日辰、合肥昕先）",
         "uncertain": true
       },
       {
-        "name": "手枪鸡腿（福建圣农）"
+        "name": "手枪鸡腿（福建圣农）",
+        "sourceName": "炸制后的鸡腿",
+        "amount": "1个",
+        "quantity": 1,
+        "unit": "个",
+        "basis": "出品用量"
       },
       {
         "name": "西兰花",
@@ -683,11 +776,18 @@
     ],
     "staples-8b5d921b8e66c1a9": [
       {
-        "name": "馄饨(去皮前夹肉、后座肉、清酱汁、淀粉、小麦粉、盐、白砂糖等)"
+        "name": "馄饨(去皮前夹肉、后座肉、清酱汁、淀粉、小麦粉、盐、白砂糖等)",
+        "amount": "18个",
+        "quantity": 18,
+        "unit": "个",
+        "basis": "工艺用量"
       },
       {
         "name": "老鸡汤",
-        "uncertain": true
+        "amount": "350 g",
+        "quantity": 350,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "葱花",
@@ -721,15 +821,20 @@
     "staples-9ac33a541e513378": [
       {
         "name": "手工挂面",
-        "uncertain": true
+        "amount": "110 g",
+        "quantity": 110,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "西红柿",
-        "uncertain": true
+        "amount": "150 g",
+        "quantity": 150,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
-        "name": "鸡蛋",
-        "uncertain": true
+        "name": "鸡蛋"
       },
       {
         "name": "青菜",
@@ -746,37 +851,47 @@
         "basis": "出品用量"
       },
       {
-        "name": "番茄汤膏（番茄酱、白砂糖等）（来自成都圣恩生物）"
+        "name": "番茄汤膏（番茄酱、白砂糖等）（来自成都圣恩生物）",
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "番茄底汤调制(8 份)"
       },
       {
         "name": "大豆油"
       },
       {
         "name": "盐"
-      },
-      {
-        "amount": "500 g",
-        "quantity": 500,
-        "unit": "g",
-        "name": "番茄汤膏",
-        "basis": "番茄底汤调制(8 份)"
       }
     ],
     "staples-c83cd5aac5552350": [
       {
         "name": "西红柿",
-        "uncertain": true
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "木耳",
-        "uncertain": true
+        "amount": "25 g",
+        "quantity": 25,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "青菜",
-        "uncertain": true
+        "amount": "20 g",
+        "quantity": 20,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
-        "name": "荠菜鲜肉馄饨"
+        "name": "荠菜鲜肉馄饨",
+        "amount": "16只",
+        "quantity": 16,
+        "unit": "只",
+        "basis": "出品用量"
       },
       {
         "name": "老鸡汤",
@@ -1004,7 +1119,10 @@
     "staples-030f8343e3618faf": [
       {
         "name": "大米",
-        "uncertain": true
+        "amount": "5 kg",
+        "quantity": 5000,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油",
@@ -1016,11 +1134,18 @@
     ],
     "staples-d6755ed37418866a": [
       {
-        "name": "手工挂面（合肥吴山、金寨先徽陕西金沙河）"
+        "name": "手工挂面（合肥吴山、金寨先徽陕西金沙河）",
+        "amount": "110 g",
+        "quantity": 110,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "蒜花",
-        "uncertain": true
+        "amount": "15 g",
+        "quantity": 15,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "熟猪油",
@@ -1030,7 +1155,11 @@
         "basis": "底汤制作"
       },
       {
-        "name": "草菇老抽"
+        "name": "草菇老抽",
+        "amount": "10 g",
+        "quantity": 10,
+        "unit": "g",
+        "basis": "底汤制作"
       },
       {
         "amount": "3500 g",
@@ -1052,13 +1181,6 @@
         "unit": "g",
         "name": "鸡精",
         "basis": "底汤制作"
-      },
-      {
-        "amount": "10 g",
-        "quantity": 10,
-        "unit": "g",
-        "name": "老抽",
-        "basis": "底汤制作"
       }
     ],
     "staples-a541bfe4bfdc02b2": [
@@ -1071,7 +1193,10 @@
       },
       {
         "name": "大米",
-        "uncertain": true
+        "amount": "3 kg",
+        "quantity": 3000,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油",
@@ -1091,7 +1216,10 @@
       },
       {
         "name": "大米",
-        "uncertain": true
+        "amount": "2 kg",
+        "quantity": 2000,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油",
@@ -1107,7 +1235,10 @@
       },
       {
         "name": "老鸡汤",
-        "uncertain": true
+        "amount": "350 g",
+        "quantity": 350,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "老母鸡鸡腿（湖北裕邦）",
@@ -1185,7 +1316,12 @@
         "basis": "工艺用量"
       },
       {
-        "name": "老母鸡块"
+        "name": "老母鸡块",
+        "sourceName": "炖煮后的老母鸡块",
+        "amount": "65 g",
+        "quantity": 65,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "青菜",
@@ -1196,7 +1332,10 @@
       },
       {
         "name": "蛋皮",
-        "uncertain": true
+        "amount": "20 g",
+        "quantity": 20,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "葱花",
@@ -1230,7 +1369,10 @@
     "staples-839c8dde8e62717e": [
       {
         "name": "鲜面",
-        "uncertain": true
+        "amount": "130 g",
+        "quantity": 130,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡丝",
@@ -1240,12 +1382,21 @@
         "basis": "出品用量"
       },
       {
-        "name": "蛋皮",
-        "uncertain": true
+        "name": "蛋皮"
       },
       {
         "name": "青菜",
-        "uncertain": true
+        "amount": "25 g",
+        "quantity": 25,
+        "unit": "g",
+        "basis": "工艺用量"
+      },
+      {
+        "name": "青菜",
+        "amount": "25 g",
+        "quantity": 25,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "老鸡汤",
@@ -1286,19 +1437,35 @@
       },
       {
         "name": "西红柿",
-        "uncertain": true
+        "amount": "1800 g",
+        "quantity": 1800,
+        "unit": "g",
+        "basis": "西红柿炒鸡蛋炒制"
+      },
+      {
+        "name": "西红柿",
+        "amount": "1份",
+        "quantity": 1,
+        "unit": "份",
+        "basis": "盖饭出品"
       },
       {
         "name": "琵琶腿（北票宏发、朝阳宏发、福建圣农（浦城）、福建圣农、喀左宏发、漯河万中、青岛中新致和）"
       },
       {
         "name": "卤料（四川新雅轩）",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "卤鸡腿卤制"
       },
       {
         "name": "卤油",
         "archiveId": "ingredients-ce38804d761a1874",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "卤鸡腿卤制"
       },
       {
         "name": "大米"
@@ -1358,11 +1525,18 @@
     ],
     "staples-72600b55c93f8528": [
       {
-        "name": "手工挂面（金寨先徽、陕西金沙河）"
+        "name": "手工挂面（金寨先徽、陕西金沙河）",
+        "amount": "110 g",
+        "quantity": 110,
+        "unit": "g",
+        "basis": "组合"
       },
       {
         "name": "白胡椒粉（长沙彩云）",
-        "uncertain": true
+        "amount": "1 g",
+        "quantity": 1,
+        "unit": "g",
+        "basis": "组合"
       },
       {
         "name": "熟猪油",
@@ -1386,7 +1560,11 @@
         "basis": "汤底调配"
       },
       {
-        "name": "草菇老抽"
+        "name": "草菇老抽",
+        "amount": "15 g",
+        "quantity": 15,
+        "unit": "g",
+        "basis": "汤底调配"
       },
       {
         "name": "盐",
@@ -1408,19 +1586,15 @@
         "quantity": 25,
         "unit": "g",
         "basis": "汤底调配"
-      },
-      {
-        "amount": "15 g",
-        "quantity": 15,
-        "unit": "g",
-        "name": "老抽",
-        "basis": "汤底调配"
       }
     ],
     "staples-58dad80a5ba8cf48": [
       {
         "name": "手擀面",
-        "uncertain": true
+        "amount": "275 g",
+        "quantity": 275,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "雪菜肉丝（黄雪菜、后座肉、小米辣、红椒、盐、老抽、蚝油等）",
@@ -1430,10 +1604,18 @@
         "basis": "面条汤底制做(5 份)"
       },
       {
-        "name": "骨汤调味料"
+        "name": "骨汤调味料",
+        "amount": "140 g",
+        "quantity": 140,
+        "unit": "g",
+        "basis": "面条汤底制做(5 份)"
       },
       {
-        "name": "西红柿"
+        "name": "西红柿",
+        "amount": "250 g",
+        "quantity": 250,
+        "unit": "g",
+        "basis": "面条汤底制做(5 份)"
       },
       {
         "name": "千张丝",
@@ -1471,14 +1653,21 @@
     ],
     "staples-d396848558d153ba": [
       {
-        "name": "手工挂面"
+        "name": "手工挂面",
+        "amount": "110 g",
+        "quantity": 110,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡杂包（鸡肝、鸡心、肾肠、闷蛋、鸡肫、盐等）"
       },
       {
         "name": "蛋皮",
-        "uncertain": true
+        "amount": "20 g",
+        "quantity": 20,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "老鸡汤",
@@ -1500,7 +1689,10 @@
       },
       {
         "name": "青菜",
-        "uncertain": true
+        "amount": "3颗",
+        "quantity": 3,
+        "unit": "颗",
+        "basis": "工艺用量"
       },
       {
         "name": "青蒜花"
@@ -1530,10 +1722,18 @@
     "staples-54e90ee345a2f029": [
       {
         "name": "手擀面",
-        "uncertain": true
+        "amount": "220 g",
+        "quantity": 220,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "香辣牛肉（牛胸肉）"
+        "name": "香辣牛肉（牛胸肉）",
+        "sourceName": "焖煮后的牛肉",
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "茶叶蛋"
@@ -1550,14 +1750,28 @@
         "amount": "3颗",
         "quantity": 3,
         "unit": "颗",
+        "basis": "工艺用量"
+      },
+      {
+        "name": "青菜",
+        "amount": "3颗",
+        "quantity": 3,
+        "unit": "颗",
         "basis": "出品用量"
       },
       {
-        "name": "青蒜花"
+        "name": "青蒜花",
+        "amount": "10 g",
+        "quantity": 10,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "香菜",
-        "uncertain": true
+        "amount": "5 g",
+        "quantity": 5,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "amount": "20 g",
@@ -1584,7 +1798,10 @@
     "staples-84f7a9bdb16d1e44": [
       {
         "name": "生鲜面（上海贺寿）",
-        "uncertain": true
+        "amount": "130 g",
+        "quantity": 130,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "红烧牛腩",
@@ -1612,7 +1829,20 @@
     ],
     "staples-f1eb9e459e2d4264": [
       {
-        "name": "手擀面或鲜面"
+        "name": "手擀面或鲜面",
+        "sourceName": "手擀面",
+        "amount": "275 g",
+        "quantity": 275,
+        "unit": "g",
+        "basis": "工艺用量"
+      },
+      {
+        "name": "手擀面或鲜面",
+        "sourceName": "鲜面",
+        "amount": "130 g",
+        "quantity": 130,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡丁（去骨鸡腿肉）",
@@ -1630,14 +1860,31 @@
       },
       {
         "name": "鲜红小米辣",
-        "uncertain": true
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "香辣鸡丁炒制"
       },
       {
         "name": "线椒",
-        "uncertain": true
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "香辣鸡丁炒制"
       },
       {
-        "name": "蒜子"
+        "name": "蒜子",
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "香辣鸡丁炒制"
+      },
+      {
+        "name": "蒜子",
+        "amount": "5 g",
+        "quantity": 5,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "炒菜基料",
@@ -1649,13 +1896,17 @@
       },
       {
         "name": "大豆油",
-        "amount": "1200 g",
-        "quantity": 1200,
+        "amount": "200 g",
+        "quantity": 200,
         "unit": "g",
         "basis": "香辣鸡丁炒制"
       },
       {
-        "name": "底料（酱油、水、花椒油、大蒜等）（来自成都圣恩生物）"
+        "name": "底料（酱油、水、花椒油、大蒜等）（来自成都圣恩生物）",
+        "amount": "15 g",
+        "quantity": 15,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "拌菜红油",
@@ -1670,14 +1921,10 @@
       },
       {
         "name": "青菜",
-        "uncertain": true
-      },
-      {
-        "amount": "60 g",
-        "quantity": 60,
+        "amount": "25 g",
+        "quantity": 25,
         "unit": "g",
-        "name": "拍蒜",
-        "basis": "香辣鸡丁炒制"
+        "basis": "工艺用量"
       },
       {
         "amount": "5 g",
@@ -1703,14 +1950,25 @@
         "basis": "鱼香肉丝炒制(10份)"
       },
       {
-        "name": "清水笋丝（福建领峰、漳州明成）"
+        "name": "清水笋丝（福建领峰、漳州明成）",
+        "amount": "600 g",
+        "quantity": 600,
+        "unit": "g",
+        "basis": "鱼香肉丝炒制(10份)"
       },
       {
-        "name": "胡萝卜（安徽源海、大年初一（上海）、北京惠乐之源、湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）"
+        "name": "胡萝卜（安徽源海、大年初一（上海）、北京惠乐之源、湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "amount": "300 g",
+        "quantity": 300,
+        "unit": "g",
+        "basis": "鱼香肉丝炒制(10份)"
       },
       {
         "name": "木耳（东宁山友、浙江味了得）",
-        "uncertain": true
+        "amount": "300 g",
+        "quantity": 300,
+        "unit": "g",
+        "basis": "鱼香肉丝炒制(10份)"
       },
       {
         "name": "鱼香风味酱",
@@ -1760,13 +2018,6 @@
         "amount": "300 g",
         "quantity": 300,
         "unit": "g",
-        "name": "胡萝卜丝",
-        "basis": "鱼香肉丝炒制(10份)"
-      },
-      {
-        "amount": "300 g",
-        "quantity": 300,
-        "unit": "g",
         "name": "米饭",
         "basis": "组合出品"
       }
@@ -1780,14 +2031,25 @@
         "basis": "鱼香肉丝炒制(10份)"
       },
       {
-        "name": "清水笋丝（福建领峰、漳州明成）"
+        "name": "清水笋丝（福建领峰、漳州明成）",
+        "amount": "600 g",
+        "quantity": 600,
+        "unit": "g",
+        "basis": "鱼香肉丝炒制(10份)"
       },
       {
-        "name": "胡萝卜（安徽源海、大年初一（上海）、北京惠乐之源、湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）"
+        "name": "胡萝卜（安徽源海、大年初一（上海）、北京惠乐之源、湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "amount": "300 g",
+        "quantity": 300,
+        "unit": "g",
+        "basis": "鱼香肉丝炒制(10份)"
       },
       {
         "name": "木耳（东宁山友、浙江味了得）",
-        "uncertain": true
+        "amount": "300 g",
+        "quantity": 300,
+        "unit": "g",
+        "basis": "鱼香肉丝炒制(10份)"
       },
       {
         "name": "鱼香风味酱",
@@ -1837,13 +2099,6 @@
         "amount": "300 g",
         "quantity": 300,
         "unit": "g",
-        "name": "胡萝卜丝",
-        "basis": "鱼香肉丝炒制(10份)"
-      },
-      {
-        "amount": "300 g",
-        "quantity": 300,
-        "unit": "g",
         "name": "米饭",
         "basis": "组合出品"
       }
@@ -1865,7 +2120,10 @@
       },
       {
         "name": "老母鸡",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡油",
@@ -1910,7 +2168,10 @@
     "cold-dishes-4b47576491361228": [
       {
         "name": "莴笋",
-        "uncertain": true
+        "amount": "1100 g",
+        "quantity": 1100,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "红椒",
@@ -2004,7 +2265,10 @@
       },
       {
         "name": "莴笋",
-        "uncertain": true
+        "amount": "400 g",
+        "quantity": 400,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "amount": "4 g",
@@ -2068,10 +2332,17 @@
     "braised-ab1e61f7f0961e20": [
       {
         "name": "卤料",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "卤油（大豆油、花椒、辣椒、生姜等）（与卤油都来自成都圣恩、四川新雅轩、四川家佳百味）"
+        "name": "卤油（大豆油、花椒、辣椒、生姜等）（与卤油都来自成都圣恩、四川新雅轩、四川家佳百味）",
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "油炸大排"
@@ -2087,10 +2358,17 @@
     "braised-41f42a3ab8f9aee8": [
       {
         "name": "卤料",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "卤油（大豆油、花椒、辣椒、生姜等）（与卤油都来自成都圣恩、四川新雅轩、四川家佳百味）"
+        "name": "卤油（大豆油、花椒、辣椒、生姜等）（与卤油都来自成都圣恩、四川新雅轩、四川家佳百味）",
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "方干"
@@ -2106,10 +2384,17 @@
     "braised-d8e15440a0c83b0a": [
       {
         "name": "卤料",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "卤油（大豆油、花椒、辣椒、生姜等）（同卤料来自成都圣恩、四川新雅轩、四川家佳百味）"
+        "name": "卤油（大豆油、花椒、辣椒、生姜等）（同卤料来自成都圣恩、四川新雅轩、四川家佳百味）",
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡翅根"
@@ -2128,12 +2413,18 @@
       },
       {
         "name": "卤料（四川新雅轩）",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "卤油",
         "archiveId": "ingredients-ce38804d761a1874",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "amount": "5000 g",
@@ -2146,10 +2437,17 @@
     "braised-db07cf27fbb207fb": [
       {
         "name": "卤料",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "卤油（大豆油、花椒、辣椒、生姜等）（同卤料来自成都圣恩、四川新雅轩、四川家佳百味）"
+        "name": "卤油（大豆油、花椒、辣椒、生姜等）（同卤料来自成都圣恩、四川新雅轩、四川家佳百味）",
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "卤鸡爪(鸡爪)"
@@ -2165,10 +2463,17 @@
     "braised-5145a14903b7d6d9": [
       {
         "name": "卤料",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "卤油（大豆油、花椒、辣椒、生姜等）（同卤料来自成都圣恩、四川新雅轩、四川家佳百味）"
+        "name": "卤油（大豆油、花椒、辣椒、生姜等）（同卤料来自成都圣恩、四川新雅轩、四川家佳百味）",
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "卤鸡腿(琵琶腿)"
@@ -2205,7 +2510,11 @@
         "basis": "钵钵鸡汤底"
       },
       {
-        "name": "钵钵鸡汤料（与钵钵鸡红油均来自成都圣恩）"
+        "name": "钵钵鸡汤料（与钵钵鸡红油均来自成都圣恩）",
+        "amount": "320 g",
+        "quantity": 320,
+        "unit": "g",
+        "basis": "钵钵鸡汤底"
       },
       {
         "name": "白芝麻",
@@ -2215,7 +2524,11 @@
         "basis": "钵钵鸡汤底"
       },
       {
-        "name": "钵钵鸡串串（鸡翅尖、牛肉、鸡肉、腊肠、豆干、海带、杏鲍菇、千张、木耳、豆皮）（杭州喜牛哥）"
+        "name": "钵钵鸡串串（鸡翅尖、牛肉、鸡肉、腊肠、豆干、海带、杏鲍菇、千张、木耳、豆皮）（杭州喜牛哥）",
+        "amount": "10串",
+        "quantity": 10,
+        "unit": "串",
+        "basis": "工艺用量"
       },
       {
         "amount": "2000 g",
@@ -2231,7 +2544,10 @@
       },
       {
         "name": "卤料（四川新雅轩）",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       }
     ],
     "braised-2eb6e76e6a7be222": [
@@ -2240,7 +2556,10 @@
       },
       {
         "name": "卤料（四川新雅轩）",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "卤油",
@@ -2253,7 +2572,10 @@
       },
       {
         "name": "卤料（四川新雅轩）",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "卤油",
@@ -2273,7 +2595,10 @@
       },
       {
         "name": "南瓜丁",
-        "uncertain": true
+        "amount": "400 g",
+        "quantity": 400,
+        "unit": "g",
+        "basis": "出品用量"
       }
     ],
     "breakfast-11e9f599c2edd65d": [
@@ -2333,11 +2658,18 @@
         "basis": "工艺用量"
       },
       {
-        "name": "麻豆或绿豆"
+        "name": "麻豆或绿豆",
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "碱粉",
-        "uncertain": true
+        "amount": "3 g",
+        "quantity": 3,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "amount": "8500 g",
@@ -2353,18 +2685,21 @@
         "amount": "320 g",
         "quantity": 320,
         "unit": "g",
-        "basis": "工艺用量"
+        "basis": "出品用量"
       },
       {
         "name": "大米",
         "amount": "80 g",
         "quantity": 80,
         "unit": "g",
-        "basis": "工艺用量"
+        "basis": "出品用量"
       },
       {
         "name": "糯米",
-        "uncertain": true
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "出品用量"
       }
     ],
     "breakfast-2109a77495147bea": [
@@ -2387,10 +2722,18 @@
       },
       {
         "name": "皮蛋（福建光阳蛋业、开平旭日蛋品）",
-        "uncertain": true
+        "sourceName": "蒸熟去壳后的皮蛋丁",
+        "amount": "320 g",
+        "quantity": 320,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "瘦肉末"
+        "name": "瘦肉末",
+        "amount": "260 g",
+        "quantity": 260,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "姜片",
@@ -2422,11 +2765,17 @@
       },
       {
         "name": "麻油",
-        "uncertain": true
+        "amount": "1 g",
+        "quantity": 1,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "葱花",
-        "uncertain": true
+        "amount": "1 g",
+        "quantity": 1,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "水"
@@ -2489,15 +2838,26 @@
       },
       {
         "name": "包菜（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
-        "uncertain": true
+        "amount": "150 g",
+        "quantity": 150,
+        "unit": "g",
+        "basis": "炒合菜(3 份)"
       },
       {
         "name": "鸡蛋（利辛老乡鸡养殖、寿县老乡鸡家禽养殖）",
-        "uncertain": true
+        "sourceName": "蛋液",
+        "amount": "125 g",
+        "quantity": 125,
+        "unit": "g",
+        "basis": "炒合菜(3 份)"
       },
       {
         "name": "粉丝（南京一来一往）",
-        "uncertain": true
+        "sourceName": "泡发后的粉丝",
+        "amount": "80 g",
+        "quantity": 80,
+        "unit": "g",
+        "basis": "炒合菜(3 份)"
       },
       {
         "name": "胡萝卜丝（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
@@ -2510,6 +2870,13 @@
         "name": "大豆油（非转基因）",
         "amount": "40 g",
         "quantity": 40,
+        "unit": "g",
+        "basis": "炒合菜(3 份)"
+      },
+      {
+        "name": "大豆油（非转基因）",
+        "amount": "20 g",
+        "quantity": 20,
         "unit": "g",
         "basis": "炒合菜(3 份)"
       },
@@ -2584,7 +2951,28 @@
     ],
     "breakfast-21c09aa7c1b25ddf": [
       {
-        "name": "红豆、豆沙、小元宵、藕粉、冰糖"
+        "name": "红豆",
+        "uncertain": true
+      },
+      {
+        "name": "豆沙",
+        "amount": "255 g",
+        "quantity": 255,
+        "unit": "g",
+        "basis": "工艺用量"
+      },
+      {
+        "name": "小元宵"
+      },
+      {
+        "name": "藕粉"
+      },
+      {
+        "name": "冰糖",
+        "amount": "190 g",
+        "quantity": 190,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "amount": "550 g",
@@ -2598,20 +2986,6 @@
         "quantity": 4000,
         "unit": "g",
         "name": "水",
-        "basis": "工艺用量"
-      },
-      {
-        "amount": "190 g",
-        "quantity": 190,
-        "unit": "g",
-        "name": "冰糖",
-        "basis": "工艺用量"
-      },
-      {
-        "amount": "255 g",
-        "quantity": 255,
-        "unit": "g",
-        "name": "豆沙",
         "basis": "工艺用量"
       }
     ],
@@ -2730,7 +3104,11 @@
         "basis": "出品用量"
       },
       {
-        "name": "鸡蛋（利辛老乡鸡养殖、寿县老乡鸡家禽养殖、北京惠乐之源）"
+        "name": "鸡蛋（利辛老乡鸡养殖、寿县老乡鸡家禽养殖、北京惠乐之源）",
+        "amount": "1个",
+        "quantity": 1,
+        "unit": "个",
+        "basis": "出品用量"
       },
       {
         "name": "黑胡椒粉（长沙彩云）",
@@ -2741,7 +3119,10 @@
       },
       {
         "name": "木耳",
-        "uncertain": true
+        "amount": "375 g",
+        "quantity": 375,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "香菜（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
@@ -2751,7 +3132,11 @@
         "basis": "出品用量"
       },
       {
-        "name": "玉米淀粉（益海嘉里（安徽）粮油）"
+        "name": "玉米淀粉（益海嘉里（安徽）粮油）",
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "amount": "5000 g",
@@ -2776,11 +3161,17 @@
       },
       {
         "name": "海带丝（山东海之宝、荣成爱伦湾）",
-        "uncertain": true
+        "amount": "15 g",
+        "quantity": 15,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "干丝（安吉祖名、扬州龙伟、杭州豆制食品、武汉祖名）",
-        "uncertain": true
+        "amount": "230 g",
+        "quantity": 230,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡蛋（利辛老乡鸡养殖、寿县老乡鸡家禽养殖）"
@@ -2793,7 +3184,11 @@
         "basis": "工艺用量"
       },
       {
-        "name": "玉米淀粉（益海嘉里（安徽）粮油）"
+        "name": "玉米淀粉（益海嘉里（安徽）粮油）",
+        "amount": "260 g",
+        "quantity": 260,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "芝麻香油",
@@ -2825,7 +3220,11 @@
     "soup-cd1b6c05ee3dd67f": [
       {
         "name": "老母鸡鸡块",
-        "uncertain": true
+        "sourceName": "焯水后的老母鸡鸡块",
+        "amount": "40 g",
+        "quantity": 40,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "山药段",
@@ -2843,11 +3242,18 @@
         "uncertain": true
       },
       {
-        "name": "特色鸡汤汤底（水、鸡肉、盐、冰糖等）"
+        "name": "特色鸡汤汤底（水、鸡肉、盐、冰糖等）",
+        "amount": "150 g",
+        "quantity": 150,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "农夫山泉水",
-        "uncertain": true
+        "amount": "3000 g",
+        "quantity": 3000,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "amount": "3 g",
@@ -2866,11 +3272,34 @@
         "basis": "工艺用量"
       },
       {
-        "name": "瘦肉块（后座肉）",
-        "uncertain": true
+        "name": "鸡块（岭南黄）",
+        "sourceName": "汆水后的鸡块",
+        "amount": "55 g",
+        "quantity": 55,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "菌菇包（竹荪菇、鹿茸菇、白玉菇、虫草花）（来自云南鸿贵、广运农业）"
+        "name": "瘦肉块（后座肉）",
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "工艺用量"
+      },
+      {
+        "name": "瘦肉块（后座肉）",
+        "sourceName": "汆水后的瘦肉块",
+        "amount": "15 g",
+        "quantity": 15,
+        "unit": "g",
+        "basis": "工艺用量"
+      },
+      {
+        "name": "菌菇包（竹荪菇、鹿茸菇、白玉菇、虫草花）（来自云南鸿贵、广运农业）",
+        "amount": "17 g",
+        "quantity": 17,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "冰糖",
@@ -2895,13 +3324,9 @@
       },
       {
         "name": "水",
-        "uncertain": true
-      },
-      {
         "amount": "3000 g",
         "quantity": 3000,
         "unit": "g",
-        "name": "农夫山泉水",
         "basis": "汤底制作(10 份)"
       },
       {
@@ -2915,7 +3340,10 @@
     "soup-8075cd4c5c3d5060": [
       {
         "name": "老母鸡",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "盐",
@@ -2941,7 +3369,11 @@
     ],
     "soup-323767e79583e320": [
       {
-        "name": "肥西老母鸡"
+        "name": "肥西老母鸡",
+        "amount": "1只",
+        "quantity": 1,
+        "unit": "只",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡油料",
@@ -2953,23 +3385,41 @@
       },
       {
         "name": "水",
-        "uncertain": true
+        "amount": "5500 g",
+        "quantity": 5500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "盐",
-        "uncertain": true
+        "amount": "35 g",
+        "quantity": 35,
+        "unit": "g",
+        "basis": "工艺用量"
       }
     ],
     "soup-448d7fe3a9fc54d9": [
       {
         "name": "老母鸡",
-        "uncertain": true
+        "sourceName": "焯水后的老母鸡鸡块",
+        "amount": "40 g",
+        "quantity": 40,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
-        "name": "菌菇混合包（鹿茸菇、虫草花、姬松茸）（云南鸿贵）"
+        "name": "菌菇混合包（鹿茸菇、虫草花、姬松茸）（云南鸿贵）",
+        "amount": "20 g",
+        "quantity": 20,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
-        "name": "生姜"
+        "name": "生姜",
+        "amount": "1 g",
+        "quantity": 1,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "冰糖"
@@ -2982,13 +3432,6 @@
       },
       {
         "name": "农夫山泉"
-      },
-      {
-        "amount": "1 g",
-        "quantity": 1,
-        "unit": "g",
-        "name": "姜片",
-        "basis": "出品用量"
       }
     ],
     "soup-04f9d4e25dbfa3a5": [
@@ -3005,11 +3448,17 @@
       },
       {
         "name": "农夫山泉（农夫山泉）",
-        "uncertain": true
+        "amount": "5500 g",
+        "quantity": 5500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "盐",
-        "uncertain": true
+        "amount": "35 g",
+        "quantity": 35,
+        "unit": "g",
+        "basis": "工艺用量"
       }
     ],
     "stir-fried-1bc3e8993d570c4c": [
@@ -3022,7 +3471,10 @@
       },
       {
         "name": "香肠",
-        "uncertain": true
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡蛋"
@@ -3058,7 +3510,11 @@
     ],
     "stir-fried-f727bf7f772f852b": [
       {
-        "name": "五花肉片（河南双汇、牧原肉食、北京二商大红门）"
+        "name": "五花肉片（河南双汇、牧原肉食、北京二商大红门）",
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "瘦肉片（河南双汇、牧原肉食、北京二商大红门）",
@@ -3068,7 +3524,11 @@
         "basis": "工艺用量"
       },
       {
-        "name": "螺丝椒块（东莞市新鲜福、蜀海深圳、蜀海北京）"
+        "name": "螺丝椒块（东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "amount": "940 g",
+        "quantity": 940,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "玉耳（东宁山友科技研发）",
@@ -3094,7 +3554,10 @@
       },
       {
         "name": "蒜子",
-        "uncertain": true
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油",
@@ -3104,24 +3567,34 @@
         "basis": "工艺用量"
       },
       {
-        "amount": "940 g",
-        "quantity": 940,
+        "name": "大豆油",
+        "amount": "60 g",
+        "quantity": 60,
         "unit": "g",
-        "name": "螺丝椒",
         "basis": "工艺用量"
       }
     ],
     "stir-fried-54fd1690f1109491": [
       {
         "name": "肉片（五花肉、前夹肉）",
-        "uncertain": true
+        "amount": "800 g",
+        "quantity": 800,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "螺丝椒"
+        "name": "螺丝椒",
+        "amount": "940 g",
+        "quantity": 940,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "玉耳",
-        "uncertain": true
+        "amount": "250 g",
+        "quantity": 250,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "盐",
@@ -3159,7 +3632,11 @@
     ],
     "stir-fried-10dfc6ef4a4c2f40": [
       {
-        "name": "五花肉片（河南双汇、牧原肉食、北京二商大红门）"
+        "name": "五花肉片（河南双汇、牧原肉食、北京二商大红门）",
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "瘦肉片（河南双汇、牧原肉食、北京二商大红门）",
@@ -3170,11 +3647,17 @@
       },
       {
         "name": "螺丝椒（润苗（福建）贸易、安徽源海、合肥元良、东莞市新鲜福、蜀海深圳、蜀海北京）",
-        "uncertain": true
+        "amount": "940 g",
+        "quantity": 940,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡蛋干（四川众润、沈师傅）",
-        "uncertain": true
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "小炒肉调料",
@@ -3186,11 +3669,24 @@
       },
       {
         "name": "盐",
-        "uncertain": true
+        "amount": "6 g",
+        "quantity": 6,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "蒜子",
-        "uncertain": true
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "工艺用量"
+      },
+      {
+        "name": "大豆油",
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油",
@@ -3203,19 +3699,27 @@
     "stir-fried-c4d893739b2acd36": [
       {
         "name": "肉片（前夹肉、五花肉）",
-        "uncertain": true
+        "amount": "800 g",
+        "quantity": 800,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "螺丝椒",
-        "uncertain": true
+        "amount": "940 g",
+        "quantity": 940,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡蛋干",
-        "uncertain": true
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "盐",
-        "uncertain": true
+        "name": "盐"
       },
       {
         "name": "蒜子",
@@ -3229,14 +3733,18 @@
         "basis": "工艺用量"
       },
       {
-        "name": "小炒肉调料",
-        "archiveId": "ingredients-2ab42769dd4a020f"
+        "name": "大豆油",
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
+        "name": "小炒肉调料",
+        "archiveId": "ingredients-2ab42769dd4a020f",
         "amount": "150 g",
         "quantity": 150,
         "unit": "g",
-        "name": "调味料",
         "basis": "工艺用量"
       }
     ],
@@ -3273,7 +3781,11 @@
         "basis": "工艺用量"
       },
       {
-        "name": "香葱"
+        "name": "香葱",
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "剁椒",
@@ -3309,13 +3821,6 @@
         "unit": "g",
         "name": "鸡蛋液",
         "basis": "10 份混合鸡蛋液调配"
-      },
-      {
-        "amount": "60 g",
-        "quantity": 60,
-        "unit": "g",
-        "name": "葱段",
-        "basis": "出品用量"
       }
     ],
     "stir-fried-f78c6d9f03071030": [
@@ -3330,7 +3835,11 @@
         "name": "鸡蛋（寿县老乡鸡家禽养殖、利辛老乡鸡养殖、北京惠乐之源）"
       },
       {
-        "name": "胡萝卜（安徽源海、大年初一（上海）、湖北广鹏嘉业、东莞市新鲜福、蜀海深圳、蜀海北京）"
+        "name": "胡萝卜（安徽源海、大年初一（上海）、湖北广鹏嘉业、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "熟猪油",
@@ -3380,13 +3889,6 @@
         "unit": "g",
         "name": "鸡蛋液",
         "basis": "工艺用量"
-      },
-      {
-        "amount": "200 g",
-        "quantity": 200,
-        "unit": "g",
-        "name": "胡萝卜丝",
-        "basis": "工艺用量"
       }
     ],
     "stir-fried-69220274256507f7": [
@@ -3404,6 +3906,13 @@
         "name": "青豌豆",
         "amount": "200 g",
         "quantity": 200,
+        "unit": "g",
+        "basis": "工艺用量"
+      },
+      {
+        "name": "大豆油",
+        "amount": "250 g",
+        "quantity": 250,
         "unit": "g",
         "basis": "工艺用量"
       },
@@ -3430,7 +3939,10 @@
       },
       {
         "name": "鸡精",
-        "uncertain": true
+        "amount": "25 g",
+        "quantity": 25,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "amount": "800 g",
@@ -3449,7 +3961,11 @@
         "basis": "工艺用量"
       },
       {
-        "name": "胡萝卜"
+        "name": "胡萝卜",
+        "amount": "250 g",
+        "quantity": 250,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "干红椒",
@@ -3481,19 +3997,15 @@
         "quantity": 180,
         "unit": "g",
         "basis": "工艺用量"
-      },
-      {
-        "amount": "250 g",
-        "quantity": 250,
-        "unit": "g",
-        "name": "胡萝卜丁",
-        "basis": "工艺用量"
       }
     ],
     "stir-fried-0a86ab2a53e1e720": [
       {
         "name": "土豆（黄心）",
-        "uncertain": true
+        "amount": "1800 g",
+        "quantity": 1800,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "炒菜基料",
@@ -3544,14 +4056,25 @@
         "basis": "工艺用量"
       },
       {
-        "name": "大油片丝"
+        "name": "大油片丝",
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "木耳",
-        "uncertain": true
+        "amount": "300 g",
+        "quantity": 300,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "调理肉丝(后座肉、盐、老抽、大豆油等)"
+        "name": "调理肉丝(后座肉、盐、老抽、大豆油等)",
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "胡萝卜丝",
@@ -3562,11 +4085,18 @@
       },
       {
         "name": "家常小炒料",
-        "archiveId": "ingredients-a7d934dd27473007"
+        "archiveId": "ingredients-a7d934dd27473007",
+        "amount": "70 g",
+        "quantity": 70,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "蒜子",
-        "uncertain": true
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油",
@@ -3580,13 +4110,6 @@
         "amount": "10 g",
         "quantity": 10,
         "unit": "g",
-        "basis": "工艺用量"
-      },
-      {
-        "amount": "70 g",
-        "quantity": 70,
-        "unit": "g",
-        "name": "调味料",
         "basis": "工艺用量"
       }
     ],
@@ -3607,7 +4130,11 @@
       },
       {
         "name": "鸡蛋",
-        "uncertain": true
+        "sourceName": "蛋液",
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "蒜子",
@@ -3625,7 +4152,10 @@
       },
       {
         "name": "青椒",
-        "uncertain": true
+        "amount": "800 g",
+        "quantity": 800,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "盐",
@@ -3652,7 +4182,10 @@
     "stir-fried-85ad920bb2c1449e": [
       {
         "name": "五花肉（北京二商大红门、牧原肉食、河南双汇）",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "笋片（成都吉食道、四川纤多多、福建领峰）",
@@ -3663,7 +4196,10 @@
       },
       {
         "name": "青蒜（上海鑫之丰、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
-        "uncertain": true
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "调味料（聚慧（重庆）、烟台欣和）",
@@ -3673,7 +4209,11 @@
         "basis": "工艺用量"
       },
       {
-        "name": "蒜子"
+        "name": "蒜子",
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油",
@@ -3688,22 +4228,22 @@
         "quantity": 50,
         "unit": "g",
         "basis": "工艺用量"
-      },
-      {
-        "amount": "100 g",
-        "quantity": 100,
-        "unit": "g",
-        "name": "拍蒜",
-        "basis": "工艺用量"
       }
     ],
     "stir-fried-ab8062f45df32e59": [
       {
         "name": "花菜",
-        "uncertain": true
+        "amount": "900 g",
+        "quantity": 900,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "肉片（五花肉）"
+        "name": "肉片（五花肉）",
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油",
@@ -3728,20 +4268,20 @@
       },
       {
         "name": "炒菜基料",
-        "archiveId": "ingredients-f906d6b6bc70629f"
-      },
-      {
-        "amount": "200 g",
-        "quantity": 200,
-        "unit": "g",
-        "name": "五花肉",
+        "archiveId": "ingredients-f906d6b6bc70629f",
+        "amount": "1袋",
+        "quantity": 1,
+        "unit": "袋",
         "basis": "工艺用量"
       }
     ],
     "stir-fried-ce4a4b20765b56c8": [
       {
         "name": "面筋",
-        "uncertain": true
+        "amount": "1000 g",
+        "quantity": 1000,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "青椒",
@@ -3810,7 +4350,11 @@
         "basis": "工艺用量"
       },
       {
-        "name": "蒜子"
+        "name": "蒜子",
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鲜红小米辣",
@@ -3833,18 +4377,15 @@
         "quantity": 1,
         "unit": "袋",
         "basis": "出品用量"
-      },
-      {
-        "amount": "60 g",
-        "quantity": 60,
-        "unit": "g",
-        "name": "拍蒜",
-        "basis": "工艺用量"
       }
     ],
     "stir-fried-0b8d02aef5c8f366": [
       {
-        "name": "青线椒"
+        "name": "青线椒",
+        "amount": "270 g",
+        "quantity": 270,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "鸡丁（去骨鸡腿肉）",
@@ -3870,32 +4411,28 @@
       },
       {
         "name": "蒜子",
-        "uncertain": true
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "鲜红小米辣"
+        "name": "鲜红小米辣",
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "大豆油",
-        "uncertain": true
+        "amount": "150 g",
+        "quantity": 150,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "藤椒油",
         "uncertain": true
-      },
-      {
-        "amount": "270 g",
-        "quantity": 270,
-        "unit": "g",
-        "name": "线椒",
-        "basis": "出品用量"
-      },
-      {
-        "amount": "100 g",
-        "quantity": 100,
-        "unit": "g",
-        "name": "小米辣",
-        "basis": "出品用量"
       }
     ],
     "stir-fried-3b0497d8df67e667": [
@@ -3912,11 +4449,17 @@
       },
       {
         "name": "大豆油",
-        "uncertain": true
+        "amount": "180 g",
+        "quantity": 180,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "牛油",
-        "uncertain": true
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "蒜子",
@@ -3934,29 +4477,50 @@
       },
       {
         "name": "玉耳",
-        "uncertain": true
+        "sourceName": "泡发后的玉耳",
+        "amount": "400 g",
+        "quantity": 400,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "鲜红小米辣",
-        "uncertain": true
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "青蒜或香芹",
-        "uncertain": true
+        "amount": "300 g",
+        "quantity": 300,
+        "unit": "g",
+        "basis": "出品用量"
       }
     ],
     "stir-fried-02c79f8daeb6c2c3": [
       {
         "name": "山药",
-        "uncertain": true
+        "sourceName": "焯水后的山药片",
+        "amount": "900 g",
+        "quantity": 900,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "木耳",
-        "uncertain": true
+        "sourceName": "湿木耳",
+        "amount": "600 g",
+        "quantity": 600,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "胡萝卜",
-        "uncertain": true
+        "amount": "300 g",
+        "quantity": 300,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油（非转基因）",
@@ -3982,15 +4546,24 @@
       },
       {
         "name": "豆米",
-        "uncertain": true
+        "amount": "750 g",
+        "quantity": 750,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "菜籽油",
-        "uncertain": true
+        "amount": "130 g",
+        "quantity": 130,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "熟猪油",
-        "uncertain": true
+        "amount": "40 g",
+        "quantity": 40,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "姜片",
@@ -4000,7 +4573,11 @@
         "basis": "工艺用量"
       },
       {
-        "name": "拍蒜"
+        "name": "拍蒜",
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "剁椒",
@@ -4021,13 +4598,6 @@
         "amount": "150 g",
         "quantity": 150,
         "unit": "g",
-        "basis": "工艺用量"
-      },
-      {
-        "amount": "60 g",
-        "quantity": 60,
-        "unit": "g",
-        "name": "蒜子",
         "basis": "工艺用量"
       }
     ],
@@ -4474,7 +5044,11 @@
         "basis": "出品用量"
       },
       {
-        "name": "混合剁椒（湖南津山口福）"
+        "name": "混合剁椒（湖南津山口福）",
+        "amount": "380 g",
+        "quantity": 380,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "香芹（湖北广鹏嘉业、江苏甜甜雨、上海瑞鲜途、上海鑫之丰、安徽旺康、东莞市新鲜福、蜀海深圳、蜀海北京）",
@@ -4485,11 +5059,17 @@
       },
       {
         "name": "大豆油",
-        "uncertain": true
+        "amount": "180 g",
+        "quantity": 180,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "牛油",
-        "uncertain": true
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "蒜子",
@@ -4553,7 +5133,11 @@
         "uncertain": true
       },
       {
-        "name": "葱"
+        "name": "葱",
+        "amount": "1 g",
+        "quantity": 1,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "大豆油"
@@ -4566,13 +5150,6 @@
       },
       {
         "name": "烧肉汁（老抽、麦芽糖、南乳、醪糟、生抽、酱油等）（成都圣恩、湖南鹏城远方）"
-      },
-      {
-        "amount": "1 g",
-        "quantity": 1,
-        "unit": "g",
-        "name": "葱花",
-        "basis": "出品用量"
       }
     ],
     "stir-fried-dad21f89dc36dd0d": [
@@ -4651,8 +5228,8 @@
         "basis": "剁椒鸡丁炒制"
       },
       {
-        "amount": "1180 g",
-        "quantity": 1180,
+        "amount": "180 g",
+        "quantity": 180,
         "unit": "g",
         "name": "大豆油",
         "basis": "剁椒鸡丁炒制"
@@ -4668,11 +5245,17 @@
     "stir-fried-18663a108ce1373b": [
       {
         "name": "排骨(猪肋排、猪小排、水、冰糖、酿造食醋、黄酒、酱油等)",
-        "uncertain": true
+        "amount": "1550 g",
+        "quantity": 1550,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "糖醋汁(水、猪排骨、冰糖、淀粉、胡椒粉等)",
-        "uncertain": true
+        "amount": "1300 g",
+        "quantity": 1300,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "陈醋",
@@ -4691,7 +5274,11 @@
         "basis": "出品用量"
       },
       {
-        "name": "熟猪油"
+        "name": "熟猪油",
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡油",
@@ -4723,13 +5310,6 @@
         "basis": "出品用量"
       },
       {
-        "amount": "30 g",
-        "quantity": 30,
-        "unit": "g",
-        "name": "大豆油",
-        "basis": "工艺用量"
-      },
-      {
         "amount": "600 g",
         "quantity": 600,
         "unit": "g",
@@ -4753,11 +5333,17 @@
       },
       {
         "name": "皮冻",
-        "uncertain": true
+        "amount": "120 g",
+        "quantity": 120,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "熟猪油",
-        "uncertain": true
+        "amount": "40 g",
+        "quantity": 40,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "毛豆烧鸡料",
@@ -4765,13 +5351,24 @@
       },
       {
         "name": "菜籽油",
-        "uncertain": true
+        "amount": "90 g",
+        "quantity": 90,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "生姜"
+        "name": "生姜",
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "蒜子"
+        "name": "蒜子",
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "剁椒",
@@ -4782,39 +5379,47 @@
       },
       {
         "name": "葱段",
-        "uncertain": true
-      },
-      {
-        "amount": "60 g",
-        "quantity": 60,
+        "amount": "30 g",
+        "quantity": 30,
         "unit": "g",
-        "name": "姜片",
-        "basis": "工艺用量"
-      },
-      {
-        "amount": "60 g",
-        "quantity": 60,
-        "unit": "g",
-        "name": "拍蒜",
         "basis": "工艺用量"
       }
     ],
     "stir-fried-c66dfac35832db4e": [
       {
         "name": "鸡块（鸡边腿）",
-        "uncertain": true
+        "amount": "3200 g",
+        "quantity": 3200,
+        "unit": "g",
+        "basis": "鸡块制作"
       },
       {
-        "name": "肥肠（猪大肠、黄酒、青花椒、大豆油、冰糖、小茴香、草果、白胡椒、十三香、二锅头等）（来自牧原肉食品）"
+        "name": "肥肠（猪大肠、黄酒、青花椒、大豆油、冰糖、小茴香、草果、白胡椒、十三香、二锅头等）（来自牧原肉食品）",
+        "amount": "80 g",
+        "quantity": 80,
+        "unit": "g",
+        "basis": "肥肠鸡制作"
       },
       {
-        "name": "生姜"
+        "name": "生姜",
+        "amount": "140 g",
+        "quantity": 140,
+        "unit": "g",
+        "basis": "鸡块制作"
       },
       {
-        "name": "蒜子"
+        "name": "蒜子",
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "鸡块制作"
       },
       {
-        "name": "京葱"
+        "name": "京葱",
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "鸡块制作"
       },
       {
         "name": "肥肠鸡酱料",
@@ -4825,20 +5430,36 @@
         "basis": "鸡块制作"
       },
       {
-        "name": "熟猪油"
+        "name": "熟猪油",
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "鸡块制作"
       },
       {
-        "name": "大豆油"
+        "name": "大豆油",
+        "amount": "20 g",
+        "quantity": 20,
+        "unit": "g",
+        "basis": "肥肠鸡制作"
       },
       {
-        "name": "肥肠鸡泡菜包（白萝卜、豇豆、大叶芥菜、二荆条、野山椒）（来自四川民福记）"
+        "name": "肥肠鸡泡菜包（白萝卜、豇豆、大叶芥菜、二荆条、野山椒）（来自四川民福记）",
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "肥肠鸡制作"
       },
       {
         "name": "配菜（莴笋、土豆、香菜、芋艿、线椒、鲜红小米辣等）"
       },
       {
         "name": "宽粉",
-        "uncertain": true
+        "sourceName": "泡发后的宽粉",
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "肥肠鸡制作"
       },
       {
         "name": "芝麻香油",
@@ -4863,38 +5484,23 @@
       },
       {
         "name": "干红辣椒",
-        "uncertain": true
+        "amount": "5 g",
+        "quantity": 5,
+        "unit": "g",
+        "basis": "肥肠鸡制作"
       },
       {
         "name": "白芝麻",
-        "uncertain": true
+        "amount": "5 g",
+        "quantity": 5,
+        "unit": "g",
+        "basis": "肥肠鸡制作"
       },
       {
         "amount": "350 g",
         "quantity": 350,
         "unit": "g",
         "name": "菜籽油",
-        "basis": "鸡块制作"
-      },
-      {
-        "amount": "200 g",
-        "quantity": 200,
-        "unit": "g",
-        "name": "猪油",
-        "basis": "鸡块制作"
-      },
-      {
-        "amount": "50 g",
-        "quantity": 50,
-        "unit": "g",
-        "name": "葱",
-        "basis": "鸡块制作"
-      },
-      {
-        "amount": "200 g",
-        "quantity": 200,
-        "unit": "g",
-        "name": "蒜",
         "basis": "鸡块制作"
       },
       {
@@ -4910,13 +5516,6 @@
         "unit": "g",
         "name": "盐",
         "basis": "鸡块制作"
-      },
-      {
-        "amount": "80 g",
-        "quantity": 80,
-        "unit": "g",
-        "name": "肥肠",
-        "basis": "肥肠鸡制作"
       },
       {
         "amount": "70 g",
@@ -4942,7 +5541,11 @@
     ],
     "stir-fried-db39bde074cfeda7": [
       {
-        "name": "胡萝卜"
+        "name": "胡萝卜",
+        "amount": "1500 g",
+        "quantity": 1500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "木耳",
@@ -4987,29 +5590,27 @@
         "basis": "工艺用量"
       },
       {
-        "name": "青蒜"
-      },
-      {
-        "amount": "1500 g",
-        "quantity": 1500,
-        "unit": "g",
-        "name": "胡萝卜片",
-        "basis": "工艺用量"
-      },
-      {
+        "name": "青蒜",
         "amount": "100 g",
         "quantity": 100,
         "unit": "g",
-        "name": "蒜花",
         "basis": "出品用量"
       }
     ],
     "stir-fried-cdf6bde4f9d6a4c7": [
       {
-        "name": "胡萝卜（安徽源海、大年初一（上海）、北京惠乐之源、湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）"
+        "name": "胡萝卜（安徽源海、大年初一（上海）、北京惠乐之源、湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "amount": "900 g",
+        "quantity": 900,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "后座肉（河南双汇、牧原肉食、北京二商大红门）"
+        "name": "后座肉（河南双汇、牧原肉食、北京二商大红门）",
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "剁椒（长沙贺福记、湖南津山口福、红河宏斌）",
@@ -5020,7 +5621,10 @@
       },
       {
         "name": "大豆油",
-        "uncertain": true
+        "amount": "150 g",
+        "quantity": 150,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "蒜子",
@@ -5052,31 +5656,40 @@
       },
       {
         "name": "香葱",
-        "uncertain": true
-      },
-      {
-        "amount": "900 g",
-        "quantity": 900,
+        "amount": "30 g",
+        "quantity": 30,
         "unit": "g",
-        "name": "胡萝卜丝",
-        "basis": "工艺用量"
+        "basis": "出品用量"
       }
     ],
     "stir-fried-8c0ce5256bbb8739": [
       {
         "name": "胡萝卜",
-        "uncertain": true
+        "amount": "1300 g",
+        "quantity": 1300,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "调理肉片(后座肉、盐、鸡精、老抽、大豆油等)"
+        "name": "调理肉片(后座肉、盐、鸡精、老抽、大豆油等)",
+        "amount": "400 g",
+        "quantity": 400,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "木耳",
-        "uncertain": true
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油",
-        "uncertain": true
+        "amount": "160 g",
+        "quantity": 160,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "生抽",
@@ -5109,7 +5722,11 @@
     ],
     "stir-fried-fa96c5d0f440662d": [
       {
-        "name": "胡萝卜"
+        "name": "胡萝卜",
+        "amount": "1500 g",
+        "quantity": 1500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡蛋"
@@ -5143,7 +5760,11 @@
         "basis": "工艺用量"
       },
       {
-        "name": "香葱"
+        "name": "香葱",
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "amount": "600 g",
@@ -5151,35 +5772,36 @@
         "unit": "g",
         "name": "鸡蛋液",
         "basis": "工艺用量"
-      },
-      {
-        "amount": "1500 g",
-        "quantity": 1500,
-        "unit": "g",
-        "name": "胡萝卜丝",
-        "basis": "工艺用量"
-      },
-      {
-        "amount": "30 g",
-        "quantity": 30,
-        "unit": "g",
-        "name": "葱段",
-        "basis": "出品用量"
       }
     ],
     "stir-fried-020b0d6372f0c383": [
       {
         "name": "鸡块（鸡边腿）",
-        "uncertain": true
+        "amount": "3200 g",
+        "quantity": 3200,
+        "unit": "g",
+        "basis": "鸡块制作"
       },
       {
-        "name": "生姜"
+        "name": "生姜",
+        "amount": "140 g",
+        "quantity": 140,
+        "unit": "g",
+        "basis": "鸡块制作"
       },
       {
-        "name": "蒜子"
+        "name": "蒜子",
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "鸡块制作"
       },
       {
-        "name": "京葱"
+        "name": "京葱",
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "鸡块制作"
       },
       {
         "name": "肥肠鸡酱料",
@@ -5190,20 +5812,36 @@
         "basis": "鸡块制作"
       },
       {
-        "name": "熟猪油"
+        "name": "熟猪油",
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "鸡块制作"
       },
       {
-        "name": "大豆油"
+        "name": "大豆油",
+        "amount": "20 g",
+        "quantity": 20,
+        "unit": "g",
+        "basis": "芋儿鸡制作"
       },
       {
-        "name": "肥肠鸡泡菜包（白萝卜、豇豆、大叶芥菜、二荆条、野山椒）（来自四川民福记）"
+        "name": "肥肠鸡泡菜包（白萝卜、豇豆、大叶芥菜、二荆条、野山椒）（来自四川民福记）",
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "芋儿鸡制作"
       },
       {
         "name": "配菜（莴笋、土豆、香菜、芋艿、线椒、鲜红小米辣等）"
       },
       {
         "name": "宽粉",
-        "uncertain": true
+        "sourceName": "泡发后的宽粉",
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "芋儿鸡制作"
       },
       {
         "name": "芝麻香油",
@@ -5228,38 +5866,23 @@
       },
       {
         "name": "干红辣椒",
-        "uncertain": true
+        "amount": "5 g",
+        "quantity": 5,
+        "unit": "g",
+        "basis": "芋儿鸡制作"
       },
       {
         "name": "白芝麻",
-        "uncertain": true
+        "amount": "5 g",
+        "quantity": 5,
+        "unit": "g",
+        "basis": "芋儿鸡制作"
       },
       {
         "amount": "350 g",
         "quantity": 350,
         "unit": "g",
         "name": "菜籽油",
-        "basis": "鸡块制作"
-      },
-      {
-        "amount": "200 g",
-        "quantity": 200,
-        "unit": "g",
-        "name": "猪油",
-        "basis": "鸡块制作"
-      },
-      {
-        "amount": "50 g",
-        "quantity": 50,
-        "unit": "g",
-        "name": "葱",
-        "basis": "鸡块制作"
-      },
-      {
-        "amount": "200 g",
-        "quantity": 200,
-        "unit": "g",
-        "name": "蒜",
         "basis": "鸡块制作"
       },
       {
@@ -5410,10 +6033,20 @@
     "stir-fried-25dedc84961c0f59": [
       {
         "name": "莴笋",
-        "uncertain": true
+        "amount": "1300 g",
+        "quantity": 1300,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡蛋"
+      },
+      {
+        "name": "大豆油",
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油",
@@ -5446,7 +6079,11 @@
     ],
     "stir-fried-0723962cfbb3a975": [
       {
-        "name": "咕咾肉（鸡肉）（来自正大卜蜂食品安徽）"
+        "name": "咕咾肉（鸡肉）（来自正大卜蜂食品安徽）",
+        "amount": "1200 g",
+        "quantity": 1200,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油",
@@ -5457,11 +6094,17 @@
       },
       {
         "name": "菠萝",
-        "uncertain": true
+        "amount": "600 g",
+        "quantity": 600,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "果味糖醋酱（来自四川新雅轩、成都圣恩）",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       }
     ],
     "stir-fried-5e6de9bec6b7caf5": [
@@ -5476,7 +6119,11 @@
       },
       {
         "name": "米饭",
-        "uncertain": true
+        "sourceName": "冷藏米饭",
+        "amount": "1000 g",
+        "quantity": 1000,
+        "unit": "g",
+        "basis": "炒饭"
       },
       {
         "name": "鸡蛋液",
@@ -5519,7 +6166,10 @@
     "stir-fried-6d1de238ff48225b": [
       {
         "name": "菠菜",
-        "uncertain": true
+        "amount": "2100 g",
+        "quantity": 2100,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油",
@@ -5567,7 +6217,11 @@
       },
       {
         "name": "木耳",
-        "uncertain": true
+        "sourceName": "湿木耳",
+        "amount": "300 g",
+        "quantity": 300,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油",
@@ -5584,7 +6238,11 @@
         "basis": "工艺用量"
       },
       {
-        "name": "红椒"
+        "name": "红椒",
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "生抽",
@@ -5606,13 +6264,6 @@
         "quantity": 10,
         "unit": "g",
         "basis": "工艺用量"
-      },
-      {
-        "amount": "60 g",
-        "quantity": 60,
-        "unit": "g",
-        "name": "红椒丝",
-        "basis": "出品用量"
       }
     ],
     "stir-fried-2db7a07d1aaeed2e": [
@@ -5705,7 +6356,10 @@
       },
       {
         "name": "熟猪油",
-        "uncertain": true
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "拍蒜",
@@ -5715,20 +6369,17 @@
         "basis": "工艺用量"
       },
       {
-        "name": "鲜红小米辣"
-      },
-      {
-        "name": "姜片",
+        "name": "鲜红小米辣",
         "amount": "100 g",
         "quantity": 100,
         "unit": "g",
         "basis": "工艺用量"
       },
       {
+        "name": "姜片",
         "amount": "100 g",
         "quantity": 100,
         "unit": "g",
-        "name": "小米辣",
         "basis": "工艺用量"
       }
     ],
@@ -5789,7 +6440,10 @@
     "stir-fried-f64189e9198bf3bf": [
       {
         "name": "蚕豆（余姚谷满仓）",
-        "uncertain": true
+        "amount": "1400 g",
+        "quantity": 1400,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "虾仁（湛江港洋水产、湛江国联水产）",
@@ -5800,14 +6454,24 @@
       },
       {
         "name": "大豆油",
-        "uncertain": true
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "红椒",
-        "uncertain": true
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "蒜子"
+        "name": "蒜子",
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "盐",
@@ -5864,7 +6528,11 @@
         "basis": "工艺用量"
       },
       {
-        "name": "鸡精"
+        "name": "鸡精",
+        "amount": "6 g",
+        "quantity": 6,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "amount": "600 g",
@@ -5925,7 +6593,10 @@
       },
       {
         "name": "西红柿",
-        "uncertain": true
+        "amount": "1800 g",
+        "quantity": 1800,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油",
@@ -5976,7 +6647,11 @@
       },
       {
         "name": "虾仁（湛江港洋水产、湛江国联水产）",
-        "uncertain": true
+        "sourceName": "解冻后的虾仁",
+        "amount": "300 g",
+        "quantity": 300,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "胡萝卜片（江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
@@ -5994,7 +6669,10 @@
       },
       {
         "name": "盐",
-        "uncertain": true
+        "amount": "10 g",
+        "quantity": 10,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "白砂糖",
@@ -6034,7 +6712,12 @@
         "basis": "出品用量"
       },
       {
-        "name": "干豆腐皮（安吉祖名、扬州龙伟、武汉祖名）"
+        "name": "干豆腐皮（安吉祖名、扬州龙伟、武汉祖名）",
+        "sourceName": "湿豆腐皮",
+        "amount": "90 g",
+        "quantity": 90,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "熟猪油",
@@ -6082,11 +6765,17 @@
       },
       {
         "name": "辣子鸡酱料（来自四川新雅轩、重庆聚慧）",
-        "uncertain": true
+        "amount": "800 g",
+        "quantity": 800,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "蒜子",
-        "uncertain": true
+        "amount": "150 g",
+        "quantity": 150,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "菜籽油",
@@ -6098,7 +6787,11 @@
     ],
     "stir-fried-9d99d4a1862efec5": [
       {
-        "name": "圆包菜（大年初一（上海）、邯郸阔邦、湖北广鹏嘉业、东莞市新鲜福、蜀海深圳、蜀海北京）"
+        "name": "圆包菜（大年初一（上海）、邯郸阔邦、湖北广鹏嘉业、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "amount": "1800 g",
+        "quantity": 1800,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "剁椒（长沙贺福记、湖南津山口福、红河宏斌）",
@@ -6153,7 +6846,10 @@
     "stir-fried-fb443137d93e5f91": [
       {
         "name": "土豆（黄心）",
-        "uncertain": true
+        "amount": "1800 g",
+        "quantity": 1800,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油",
@@ -6258,7 +6954,12 @@
     ],
     "stir-fried-cc23a14ceaaa89c2": [
       {
-        "name": "干海带丝"
+        "name": "干海带丝",
+        "sourceName": "泡发后的海带丝",
+        "amount": "1400 g",
+        "quantity": 1400,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "大豆油",
@@ -6320,7 +7021,10 @@
     "stir-fried-df7e6db801d04ab0": [
       {
         "name": "青椒（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
-        "uncertain": true
+        "amount": "400 g",
+        "quantity": 400,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "豆米（安徽金华萃、慈溪三星农业、浙江弘扬、余姚谷满仓、浙江银河、绍兴绿容）",
@@ -6513,7 +7217,10 @@
       },
       {
         "name": "香菇",
-        "uncertain": true
+        "amount": "150 g",
+        "quantity": 150,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "熟猪油",
@@ -6567,14 +7274,25 @@
         "basis": "工艺用量"
       },
       {
-        "name": "清水笋丝（麻笋）"
+        "name": "清水笋丝（麻笋）",
+        "amount": "600 g",
+        "quantity": 600,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "胡萝卜"
+        "name": "胡萝卜",
+        "amount": "300 g",
+        "quantity": 300,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "木耳",
-        "uncertain": true
+        "amount": "300 g",
+        "quantity": 300,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鱼香风味酱（来自四川新雅轩）",
@@ -6582,19 +7300,15 @@
         "quantity": 300,
         "unit": "g",
         "basis": "出品用量"
-      },
-      {
-        "amount": "300 g",
-        "quantity": 300,
-        "unit": "g",
-        "name": "胡萝卜丝",
-        "basis": "工艺用量"
       }
     ],
     "stir-fried-07d87715fd23d96a": [
       {
         "name": "大豆油",
-        "uncertain": true
+        "amount": "180 g",
+        "quantity": 180,
+        "unit": "g",
+        "basis": "鱼香肉丝炒制"
       },
       {
         "name": "调理肉丝(后座肉、盐、老抽、大豆油等)",
@@ -6604,14 +7318,25 @@
         "basis": "鱼香肉丝炒制"
       },
       {
-        "name": "清水笋丝（麻笋）"
+        "name": "清水笋丝（麻笋）",
+        "amount": "600 g",
+        "quantity": 600,
+        "unit": "g",
+        "basis": "鱼香肉丝炒制"
       },
       {
-        "name": "胡萝卜"
+        "name": "胡萝卜",
+        "amount": "300 g",
+        "quantity": 300,
+        "unit": "g",
+        "basis": "鱼香肉丝炒制"
       },
       {
         "name": "木耳",
-        "uncertain": true
+        "amount": "300 g",
+        "quantity": 300,
+        "unit": "g",
+        "basis": "鱼香肉丝炒制"
       },
       {
         "name": "鱼香风味酱（来自四川新雅轩）",
@@ -6622,17 +7347,6 @@
       },
       {
         "name": "大米"
-      },
-      {
-        "name": "大豆油",
-        "uncertain": true
-      },
-      {
-        "amount": "300 g",
-        "quantity": 300,
-        "unit": "g",
-        "name": "胡萝卜丝",
-        "basis": "鱼香肉丝炒制"
       },
       {
         "amount": "70 g",
@@ -6665,7 +7379,11 @@
     ],
     "stir-fried-dce0a637283e6f36": [
       {
-        "name": "五花肉块"
+        "name": "五花肉块",
+        "amount": "1000 g",
+        "quantity": 1000,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鹌鹑蛋",
@@ -6683,10 +7401,17 @@
       },
       {
         "name": "西兰花（浙江弘扬、余姚谷满仓、绍兴绿容）",
-        "uncertain": true
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
-        "name": "玉米淀粉（益海嘉里（安徽）粮油）"
+        "name": "玉米淀粉（益海嘉里（安徽）粮油）",
+        "amount": "12 g",
+        "quantity": 12,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油",
@@ -6703,13 +7428,6 @@
         "basis": "工艺用量"
       },
       {
-        "amount": "1000 g",
-        "quantity": 1000,
-        "unit": "g",
-        "name": "五花肉",
-        "basis": "工艺用量"
-      },
-      {
         "amount": "1300 g",
         "quantity": 1300,
         "unit": "g",
@@ -6720,11 +7438,17 @@
     "stir-fried-5611dbacc01a32c9": [
       {
         "name": "黄瓜（湖北广鹏嘉业、江苏甜甜雨）",
-        "uncertain": true
+        "amount": "1200 g",
+        "quantity": 1200,
+        "unit": "g",
+        "basis": "黄瓜片预处理"
       },
       {
         "name": "红肠（上海山林枫、淮安拾分味道）",
-        "uncertain": true
+        "amount": "1000 g",
+        "quantity": 1000,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "大豆油",
@@ -6734,7 +7458,11 @@
         "basis": "工艺用量"
       },
       {
-        "name": "蒜子"
+        "name": "蒜子",
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡精",
@@ -6756,18 +7484,15 @@
         "quantity": 10,
         "unit": "g",
         "basis": "黄瓜片预处理"
-      },
-      {
-        "amount": "60 g",
-        "quantity": 60,
-        "unit": "g",
-        "name": "拍蒜",
-        "basis": "工艺用量"
       }
     ],
     "stewed-f8b9f7bdebca0884": [
       {
-        "name": "牛腩汤料包（牛腩、水、香葱、螺丝椒、菜籽油、剁椒酱、盐等）（浙江浔味堂）"
+        "name": "牛腩汤料包（牛腩、水、香葱、螺丝椒、菜籽油、剁椒酱、盐等）（浙江浔味堂）",
+        "amount": "2130 g",
+        "quantity": 2130,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "土豆",
@@ -6784,13 +7509,10 @@
         "basis": "工艺用量"
       },
       {
-        "name": "葱"
-      },
-      {
+        "name": "葱",
         "amount": "1 g",
         "quantity": 1,
         "unit": "g",
-        "name": "葱花",
         "basis": "出品用量"
       }
     ],
@@ -6868,10 +7590,18 @@
         "basis": "工艺用量"
       },
       {
-        "name": "红椒"
+        "name": "红椒",
+        "amount": "1 g",
+        "quantity": 1,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
-        "name": "香葱"
+        "name": "香葱",
+        "amount": "1 g",
+        "quantity": 1,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "amount": "700 g",
@@ -6879,20 +7609,6 @@
         "unit": "g",
         "name": "水",
         "basis": "工艺用量"
-      },
-      {
-        "amount": "1 g",
-        "quantity": 1,
-        "unit": "g",
-        "name": "葱花",
-        "basis": "出品用量"
-      },
-      {
-        "amount": "1 g",
-        "quantity": 1,
-        "unit": "g",
-        "name": "红椒丁",
-        "basis": "出品用量"
       }
     ],
     "stewed-84f2dfd34cfb5edf": [
@@ -6926,14 +7642,26 @@
     ],
     "stewed-aebffe596da3e4a1": [
       {
-        "name": "豆腐"
+        "name": "豆腐",
+        "amount": "3盒",
+        "quantity": 3,
+        "unit": "盒",
+        "basis": "工艺用量"
       },
       {
-        "name": "大白菜"
+        "name": "大白菜",
+        "amount": "800 g",
+        "quantity": 800,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "炒菜基料",
-        "archiveId": "ingredients-f906d6b6bc70629f"
+        "archiveId": "ingredients-f906d6b6bc70629f",
+        "amount": "1袋",
+        "quantity": 1,
+        "unit": "袋",
+        "basis": "工艺用量"
       },
       {
         "name": "熟猪油",
@@ -7032,7 +7760,10 @@
     "stewed-507a7af59ee0234d": [
       {
         "name": "炸制鱼块",
-        "uncertain": true
+        "amount": "800 g",
+        "quantity": 800,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "红烧鱼块料（菜籽油、猪油、蒜子、生姜、干豆豉等）",
@@ -7056,7 +7787,11 @@
         "basis": "工艺用量"
       },
       {
-        "name": "葱"
+        "name": "葱",
+        "amount": "1 g",
+        "quantity": 1,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "amount": "1300 g",
@@ -7064,26 +7799,30 @@
         "unit": "g",
         "name": "水",
         "basis": "工艺用量"
-      },
-      {
-        "amount": "1 g",
-        "quantity": 1,
-        "unit": "g",
-        "name": "葱花",
-        "basis": "出品用量"
       }
     ],
     "stewed-05c7eefb3e14677f": [
       {
-        "name": "油炸素鸡片（扬州龙伟）"
+        "name": "油炸素鸡片（扬州龙伟）",
+        "amount": "1000 g",
+        "quantity": 1000,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "素鸡煲调味料",
-        "archiveId": "ingredients-9c4af28d05538123"
+        "archiveId": "ingredients-9c4af28d05538123",
+        "amount": "1包",
+        "quantity": 1,
+        "unit": "包",
+        "basis": "工艺用量"
       },
       {
         "name": "拍蒜",
-        "uncertain": true
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "白砂糖",
@@ -7109,7 +7848,11 @@
         "basis": "工艺用量"
       },
       {
-        "name": "豆腐（安吉祖名、扬州龙伟、杭州豆制食品、武汉祖名）"
+        "name": "豆腐（安吉祖名、扬州龙伟、杭州豆制食品、武汉祖名）",
+        "amount": "2盒",
+        "quantity": 2,
+        "unit": "盒",
+        "basis": "工艺用量"
       },
       {
         "name": "小叶酸菜（吉香居、湖南津山口福、四川民福记）",
@@ -7191,11 +7934,27 @@
     ],
     "stewed-6c5ebd8bf2728af5": [
       {
-        "name": "鸡蛋（寿县老乡鸡家禽养殖、利辛老乡鸡养殖、北京惠乐之源）"
+        "name": "鸡蛋（寿县老乡鸡家禽养殖、利辛老乡鸡养殖、北京惠乐之源）",
+        "sourceName": "蛋液",
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
+      },
+      {
+        "name": "鸡蛋（寿县老乡鸡家禽养殖、利辛老乡鸡养殖、北京惠乐之源）",
+        "sourceName": "蛋液",
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "银鱼（兴化大泽水产）",
-        "uncertain": true
+        "amount": "300 g",
+        "quantity": 300,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "熟猪油",
@@ -7205,10 +7964,25 @@
         "basis": "工艺用量"
       },
       {
-        "name": "蒜子"
+        "name": "蒜子",
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "香葱"
+        "name": "香葱",
+        "amount": "15 g",
+        "quantity": 15,
+        "unit": "g",
+        "basis": "工艺用量"
+      },
+      {
+        "name": "香葱",
+        "amount": "15 g",
+        "quantity": 15,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "盐",
@@ -7225,35 +7999,27 @@
         "basis": "工艺用量"
       },
       {
-        "amount": "60 g",
-        "quantity": 60,
-        "unit": "g",
-        "name": "拍蒜",
-        "basis": "工艺用量"
-      },
-      {
         "amount": "1500 g",
         "quantity": 1500,
         "unit": "g",
         "name": "水",
         "basis": "工艺用量"
-      },
-      {
-        "amount": "15 g",
-        "quantity": 15,
-        "unit": "g",
-        "name": "葱段",
-        "basis": "出品用量"
       }
     ],
     "stewed-0867dada226e1051": [
       {
         "name": "鸡肝",
-        "uncertain": true
+        "amount": "1500 g",
+        "quantity": 1500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡肫",
-        "uncertain": true
+        "amount": "1300 g",
+        "quantity": 1300,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡杂料",
@@ -7265,7 +8031,10 @@
       },
       {
         "name": "盐",
-        "uncertain": true
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "芝麻香油",
@@ -7275,7 +8044,11 @@
         "basis": "工艺用量"
       },
       {
-        "name": "香葱"
+        "name": "香葱",
+        "amount": "40 g",
+        "quantity": 40,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "amount": "3200 g",
@@ -7283,19 +8056,15 @@
         "unit": "g",
         "name": "水",
         "basis": "工艺用量"
-      },
-      {
-        "amount": "40 g",
-        "quantity": 40,
-        "unit": "g",
-        "name": "葱段",
-        "basis": "工艺用量"
       }
     ],
     "stewed-8f3aa88e0b48876a": [
       {
         "name": "鸡血",
-        "uncertain": true
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "蛋皮",
@@ -7321,7 +8090,11 @@
     ],
     "stewed-428bdceb75f34f9f": [
       {
-        "name": "豆腐"
+        "name": "豆腐",
+        "amount": "5盒",
+        "quantity": 5,
+        "unit": "盒",
+        "basis": "工艺用量"
       },
       {
         "name": "麻婆豆腐料",
@@ -7359,10 +8132,19 @@
     ],
     "fried-111a5a364db2338b": [
       {
-        "name": "香脆鸡腿（琵琶腿）（福建圣农、滁州太阳谷）"
+        "name": "香脆鸡腿（琵琶腿）（福建圣农、滁州太阳谷）",
+        "sourceName": "炸制后的鸡腿",
+        "amount": "1个",
+        "quantity": 1,
+        "unit": "个",
+        "basis": "出品组合"
       },
       {
-        "name": "薯饼（土豆）（合肥菲诺）"
+        "name": "薯饼（土豆）（合肥菲诺）",
+        "amount": "1个",
+        "quantity": 1,
+        "unit": "个",
+        "basis": "出品组合"
       },
       {
         "name": "鸡米花（安徽正大卜蜂）",
@@ -7372,7 +8154,12 @@
         "basis": "出品组合"
       },
       {
-        "name": "鸡肉洋葱圈（福建圣农）"
+        "name": "鸡肉洋葱圈（福建圣农）",
+        "sourceName": "炸制后的洋葱圈",
+        "amount": "2个",
+        "quantity": 2,
+        "unit": "个",
+        "basis": "出品组合"
       },
       {
         "name": "鸡翅尖（福建圣农）",
@@ -7539,7 +8326,11 @@
     ],
     "blanched-1479e8b6e79e097c": [
       {
-        "name": "热干面条（武汉金香园）"
+        "name": "热干面条（武汉金香园）",
+        "amount": "1份",
+        "quantity": 1,
+        "unit": "份",
+        "basis": "工艺用量"
       },
       {
         "name": "胡萝卜丁",
@@ -7556,7 +8347,11 @@
         "basis": "工艺用量"
       },
       {
-        "name": "热干面调味汁（酿造酱油、酿造陈醋、白砂糖、芝麻油、姜、蒜等）（武汉金香园）"
+        "name": "热干面调味汁（酿造酱油、酿造陈醋、白砂糖、芝麻油、姜、蒜等）（武汉金香园）",
+        "amount": "13 g",
+        "quantity": 13,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "芝麻酱",
@@ -7594,7 +8389,11 @@
         "basis": "菠菜焯水"
       },
       {
-        "name": "蛋皮"
+        "name": "蛋皮",
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "盐",
@@ -7642,13 +8441,24 @@
     "blanched-7474e94525219443": [
       {
         "name": "半干面（上海贺寿）",
-        "uncertain": true
+        "amount": "150 g",
+        "quantity": 150,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "拌面葱油（大豆油、小葱、大葱、洋葱等）（浙江今味）"
+        "name": "拌面葱油（大豆油、小葱、大葱、洋葱等）（浙江今味）",
+        "amount": "20 g",
+        "quantity": 20,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "拌面酱（酿造酱油、黄豆、盐、小麦、白砂糖、甜面酱等）（浙江今味）"
+        "name": "拌面酱（酿造酱油、黄豆、盐、小麦、白砂糖、甜面酱等）（浙江今味）",
+        "amount": "15 g",
+        "quantity": 15,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "葱花",
@@ -7830,6 +8640,13 @@
         "basis": "老母鸡炖制"
       },
       {
+        "name": "水",
+        "amount": "15 g",
+        "quantity": 15,
+        "unit": "g",
+        "basis": "每份调料"
+      },
+      {
         "name": "红椒丁",
         "amount": "10 g",
         "quantity": 10,
@@ -7868,21 +8685,38 @@
     "hot-pot-9f49678e25f7e909": [
       {
         "name": "烤鸭（来自四川新雅轩）",
-        "uncertain": true
+        "amount": "300 g",
+        "quantity": 300,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
-        "name": "冒菜红油（大豆油、辣椒、芝麻、郫县豆瓣等）（来自四川新雅轩）"
+        "name": "冒菜红油（大豆油、辣椒、芝麻、郫县豆瓣等）（来自四川新雅轩）",
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "冒烤鸭底料（辣椒、蚕豆仁、盐、大豆油等）（来自四川新雅轩）"
+        "name": "冒烤鸭底料（辣椒、蚕豆仁、盐、大豆油等）（来自四川新雅轩）",
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "底汤调配"
       },
       {
         "name": "蒜",
-        "uncertain": true
+        "amount": "20 g",
+        "quantity": 20,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "香菜",
-        "uncertain": true
+        "amount": "2 g",
+        "quantity": 2,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "绿豆芽",
@@ -7893,7 +8727,10 @@
       },
       {
         "name": "千张丝",
-        "uncertain": true
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "白芝麻",
@@ -7904,17 +8741,27 @@
       },
       {
         "name": "葱",
-        "uncertain": true
+        "amount": "2 g",
+        "quantity": 2,
+        "unit": "g",
+        "basis": "出品用量"
       }
     ],
     "hot-pot-d08ef90a3fb5962b": [
       {
         "name": "米线",
-        "uncertain": true
+        "sourceName": "湿米线",
+        "amount": "250 g",
+        "quantity": 250,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "西红柿",
-        "uncertain": true
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "娃娃菜",
@@ -7925,27 +8772,38 @@
       },
       {
         "name": "木耳",
-        "uncertain": true
+        "amount": "20 g",
+        "quantity": 20,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "海带丝",
-        "uncertain": true
+        "amount": "20 g",
+        "quantity": 20,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡米花",
-        "uncertain": true
+        "sourceName": "炸制后的鸡米花",
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
-        "name": "骨汤调味料（水、猪油、白砂糖、生姜、大葱等）（来自成都圣恩生物）"
-      },
-      {
-        "name": "泡椒调味料（泡红椒、泡小米辣、泡姜、泡萝卜、白砂糖等）（来自成都圣恩生物）"
-      },
-      {
+        "name": "骨汤调味料（水、猪油、白砂糖、生姜、大葱等）（来自成都圣恩生物）",
         "amount": "140 g",
         "quantity": 140,
         "unit": "g",
-        "name": "骨汤调味料",
+        "basis": "10 份泡椒骨汤汤底调制"
+      },
+      {
+        "name": "泡椒调味料（泡红椒、泡小米辣、泡姜、泡萝卜、白砂糖等）（来自成都圣恩生物）",
+        "amount": "700 g",
+        "quantity": 700,
+        "unit": "g",
         "basis": "10 份泡椒骨汤汤底调制"
       }
     ],
@@ -7959,7 +8817,10 @@
       },
       {
         "name": "肥牛卷",
-        "uncertain": true
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "西红柿"
@@ -7980,7 +8841,10 @@
       },
       {
         "name": "青菜",
-        "uncertain": true
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "番茄汤膏（来自成都圣恩生物）",
@@ -7993,7 +8857,11 @@
     "hot-pot-0c1ff6ff235a569a": [
       {
         "name": "米线",
-        "uncertain": true
+        "sourceName": "湿米线",
+        "amount": "250 g",
+        "quantity": 250,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "小叶酸菜",
@@ -8003,10 +8871,18 @@
         "basis": "工艺用量"
       },
       {
-        "name": "巴沙鱼片"
+        "name": "巴沙鱼片",
+        "amount": "120 g",
+        "quantity": 120,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "豆米骨汤调味料（豆米、猪油、白砂糖、猪骨等）（来自浙江今味）"
+        "name": "豆米骨汤调味料（豆米、猪油、白砂糖、猪骨等）（来自浙江今味）",
+        "amount": "400 g",
+        "quantity": 400,
+        "unit": "g",
+        "basis": "10 份米线汤底调制"
       },
       {
         "name": "泡椒调味料（来自成都圣恩生物）",
@@ -8026,7 +8902,10 @@
       },
       {
         "name": "西红柿",
-        "uncertain": true
+        "amount": "80 g",
+        "quantity": 80,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "金针菇",
@@ -8044,7 +8923,10 @@
       },
       {
         "name": "青菜",
-        "uncertain": true
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "豆米骨汤调味料（来自浙江今味生物）",
@@ -8064,7 +8946,10 @@
       },
       {
         "name": "去皮巴沙鱼片",
-        "uncertain": true
+        "amount": "150 g",
+        "quantity": 150,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "金汤（来自成都圣恩生物、四川民福记、广东美味源）",
@@ -8077,28 +8962,35 @@
         "name": "糊辣油"
       },
       {
-        "name": "葱"
-      },
-      {
+        "name": "葱",
         "amount": "1 g",
         "quantity": 1,
         "unit": "g",
-        "name": "葱花",
         "basis": "出品用量"
       }
     ],
     "hot-pot-affe78d2ab584625": [
       {
         "name": "娃娃菜",
-        "uncertain": true
+        "amount": "80 g",
+        "quantity": 80,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "粉丝",
-        "uncertain": true
+        "sourceName": "泡发后的粉丝",
+        "amount": "85 g",
+        "quantity": 85,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "黑鱼片",
-        "uncertain": true
+        "amount": "150 g",
+        "quantity": 150,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "金汤（来自成都圣恩生物、四川民福记、广东美味源）",
@@ -8134,31 +9026,54 @@
       },
       {
         "name": "蒜",
-        "uncertain": true
+        "amount": "5 g",
+        "quantity": 5,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "芝麻",
-        "uncertain": true
+        "amount": "1 g",
+        "quantity": 1,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "葱",
-        "uncertain": true
+        "amount": "1 g",
+        "quantity": 1,
+        "unit": "g",
+        "basis": "出品用量"
       }
     ],
     "hot-pot-f4366cfc89be4fb6": [
       {
-        "name": "安格斯肥牛（牛胸腹肉）（北京泓睿国际贸易）"
+        "name": "安格斯肥牛（牛胸腹肉）（北京泓睿国际贸易）",
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "安格斯肥牛煮制"
       },
       {
         "name": "洋葱（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
-        "uncertain": true
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "安格斯肥牛煮制"
       },
       {
         "name": "金针菇（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
-        "uncertain": true
+        "amount": "70 g",
+        "quantity": 70,
+        "unit": "g",
+        "basis": "安格斯肥牛煮制"
       },
       {
-        "name": "肥牛汁调味料（聚慧（重庆））"
+        "name": "肥牛汁调味料（聚慧（重庆））",
+        "amount": "330 g",
+        "quantity": 330,
+        "unit": "g",
+        "basis": "汤底调制(10份)"
       },
       {
         "name": "大豆油",
@@ -8171,7 +9086,10 @@
     "hot-pot-4df213d2cd4a4e0d": [
       {
         "name": "调理肉片（河南双汇、牧原肉食、北京二商大红门）",
-        "uncertain": true
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "铜锅川味水煮肉片煮制"
       },
       {
         "name": "娃娃菜",
@@ -8181,27 +9099,44 @@
         "basis": "铜锅川味水煮肉片煮制"
       },
       {
-        "name": "三青莴笋"
+        "name": "三青莴笋",
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "铜锅川味水煮肉片煮制"
       },
       {
         "name": "木耳",
-        "uncertain": true
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "铜锅川味水煮肉片煮制"
       },
       {
         "name": "水煮料调味酱",
         "archiveId": "ingredients-a71861704f001594",
-        "uncertain": true
+        "amount": "300 g",
+        "quantity": 300,
+        "unit": "g",
+        "basis": "汤底调制(10份)"
       },
       {
         "name": "毛血旺酱（聚慧（重庆）、四川新雅轩）",
-        "uncertain": true
+        "amount": "400 g",
+        "quantity": 400,
+        "unit": "g",
+        "basis": "汤底调制(10份)"
       },
       {
         "name": "大豆油",
         "uncertain": true
       },
       {
-        "name": "蒜子"
+        "name": "蒜子",
+        "amount": "5 g",
+        "quantity": 5,
+        "unit": "g",
+        "basis": "铜锅川味水煮肉片煮制"
       },
       {
         "name": "干红椒",
@@ -8216,13 +9151,6 @@
         "quantity": 1,
         "unit": "g",
         "basis": "铜锅川味水煮肉片煮制"
-      },
-      {
-        "amount": "5 g",
-        "quantity": 5,
-        "unit": "g",
-        "name": "蒜末",
-        "basis": "铜锅川味水煮肉片煮制"
       }
     ],
     "hot-pot-13a2d94ee8a544ed": [
@@ -8235,7 +9163,10 @@
       },
       {
         "name": "西红柿",
-        "uncertain": true
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "铜锅番茄虾滑煮制"
       },
       {
         "name": "娃娃菜",
@@ -8253,7 +9184,10 @@
       },
       {
         "name": "青菜（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
-        "uncertain": true
+        "amount": "20 g",
+        "quantity": 20,
+        "unit": "g",
+        "basis": "铜锅番茄虾滑煮制"
       },
       {
         "name": "番茄汤膏",
@@ -8287,7 +9221,11 @@
     ],
     "hot-pot-4f11ae4207a5ac59": [
       {
-        "name": "去骨鸡腿肉（漯河万中、朝阳宏发、北票宏发、喀左宏发）"
+        "name": "去骨鸡腿肉（漯河万中、朝阳宏发、北票宏发、喀左宏发）",
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "豆花鸡煮制"
       },
       {
         "name": "青花椒风味酱（聚慧（重庆））",
@@ -8304,7 +9242,11 @@
         "basis": "豆花鸡煮制"
       },
       {
-        "name": "青线椒（湖北广鹏嘉业、江苏甜甜雨、上海鑫之丰、东莞市新鲜福、蜀海深圳、蜀海北京）"
+        "name": "青线椒（湖北广鹏嘉业、江苏甜甜雨、上海鑫之丰、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "amount": "300 g",
+        "quantity": 300,
+        "unit": "g",
+        "basis": "炒线椒"
       },
       {
         "name": "大豆油",
@@ -8342,7 +9284,12 @@
         "basis": "工艺用量"
       },
       {
-        "name": "开背虾"
+        "name": "开背虾",
+        "sourceName": "焯水后的开背虾",
+        "amount": "3颗",
+        "quantity": 3,
+        "unit": "颗",
+        "basis": "出品用量"
       },
       {
         "amount": "1 g",
@@ -8355,7 +9302,11 @@
     "clay-pot-5fd76de25d81be3f": [
       {
         "name": "米线",
-        "uncertain": true
+        "sourceName": "湿米线",
+        "amount": "250 g",
+        "quantity": 250,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "西红柿",
@@ -8379,7 +9330,12 @@
         "basis": "出品用量"
       },
       {
-        "name": "老母鸡块"
+        "name": "老母鸡块",
+        "sourceName": "炖煮后的鸡块",
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "青菜",
@@ -8420,7 +9376,10 @@
     "clay-pot-f72d3b22ea54a030": [
       {
         "name": "木瓜",
-        "uncertain": true
+        "amount": "160 g",
+        "quantity": 160,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "冰糖",
@@ -8431,7 +9390,10 @@
       },
       {
         "name": "陈皮",
-        "uncertain": true
+        "amount": "8 g",
+        "quantity": 8,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "桂花"
@@ -8447,11 +9409,18 @@
     "clay-pot-2b84d0e1a6aaeb54": [
       {
         "name": "米线",
-        "uncertain": true
+        "sourceName": "湿米线",
+        "amount": "250 g",
+        "quantity": 250,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "西红柿",
-        "uncertain": true
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "娃娃菜",
@@ -8462,7 +9431,10 @@
       },
       {
         "name": "木耳",
-        "uncertain": true
+        "amount": "20 g",
+        "quantity": 20,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "海带丝",
@@ -8473,23 +9445,42 @@
       },
       {
         "name": "鸡米花",
-        "uncertain": true
+        "sourceName": "炸制后的鸡米花",
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
-        "name": "汤料（水、猪油、白砂糖、生姜、大葱等）（来自成都圣恩生物）"
+        "name": "汤料（水、猪油、白砂糖、生姜、大葱等）（来自成都圣恩生物）",
+        "amount": "140 g",
+        "quantity": 140,
+        "unit": "g",
+        "basis": "10 份泡椒汤底调制"
       },
       {
-        "name": "泡椒调味料（泡红椒、泡小米辣、泡姜、泡萝卜、白砂糖等）（来自成都圣恩生物）"
+        "name": "泡椒调味料（泡红椒、泡小米辣、泡姜、泡萝卜、白砂糖等）（来自成都圣恩生物）",
+        "amount": "700 g",
+        "quantity": 700,
+        "unit": "g",
+        "basis": "10 份泡椒汤底调制"
       }
     ],
     "clay-pot-312e7db4998048e6": [
       {
         "name": "牛杂（来自浙江浔味堂）",
-        "uncertain": true
+        "sourceName": "加热后的牛杂",
+        "amount": "210 g",
+        "quantity": 210,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "白萝卜",
-        "uncertain": true
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "蒜花",
@@ -8502,11 +9493,18 @@
     "clay-pot-56ae73db064456a9": [
       {
         "name": "米线",
-        "uncertain": true
+        "sourceName": "湿米线",
+        "amount": "250 g",
+        "quantity": 250,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "西红柿",
-        "uncertain": true
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "木耳",
@@ -8523,13 +9521,10 @@
         "basis": "出品用量"
       },
       {
-        "name": "番茄汤膏（番茄酱、白砂糖等）（来自成都圣恩生物）"
-      },
-      {
+        "name": "番茄汤膏（番茄酱、白砂糖等）（来自成都圣恩生物）",
         "amount": "500 g",
         "quantity": 500,
         "unit": "g",
-        "name": "番茄汤膏",
         "basis": "番茄汤底调制(10 份)"
       },
       {
@@ -8543,11 +9538,17 @@
     "clay-pot-0391b88091f37b06": [
       {
         "name": "盐焗鸡（来自湖州南浔温氏佳味食品）",
-        "uncertain": true
+        "amount": "150 g",
+        "quantity": 150,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "洋葱",
-        "uncertain": true
+        "amount": "20 g",
+        "quantity": 20,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "大豆油",
@@ -8557,13 +9558,21 @@
         "basis": "10 份姜油炒制"
       },
       {
-        "name": "姜丝"
+        "name": "姜丝",
+        "sourceName": "姜末",
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "10 份姜油炒制"
       }
     ],
     "clay-pot-4ede8927bb4bfe2c": [
       {
         "name": "小叶酸菜（四川民福记、吉香居、湖南津山口福）",
-        "uncertain": true
+        "amount": "70 g",
+        "quantity": 70,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "金针菇（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
@@ -8574,7 +9583,11 @@
       },
       {
         "name": "粉丝（南京一来一往）",
-        "uncertain": true
+        "sourceName": "湿粉丝",
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "黑鱼片（欧泰贡（广东））",
@@ -8586,7 +9599,10 @@
       {
         "name": "糊辣油",
         "archiveId": "ingredients-070b959802aeab04",
-        "uncertain": true
+        "amount": "15 g",
+        "quantity": 15,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "原味酸菜鱼底料",
@@ -8613,19 +9629,33 @@
     ],
     "clay-pot-dcd7d357447bb8fb": [
       {
-        "name": "油炸素鸡片（扬州龙伟）"
+        "name": "油炸素鸡片（扬州龙伟）",
+        "amount": "1400 g",
+        "quantity": 1400,
+        "unit": "g",
+        "basis": "素鸡烧制"
       },
       {
         "name": "木耳",
-        "uncertain": true
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "素鸡烧制"
       },
       {
         "name": "素鸡煲调味料",
-        "archiveId": "ingredients-9c4af28d05538123"
+        "archiveId": "ingredients-9c4af28d05538123",
+        "amount": "1包",
+        "quantity": 1,
+        "unit": "包",
+        "basis": "素鸡烧制"
       },
       {
         "name": "螺丝椒",
-        "uncertain": true
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "炒螺丝椒片"
       },
       {
         "name": "菜籽油",
@@ -8676,7 +9706,11 @@
     "clay-pot-41fbf1be21dd15f0": [
       {
         "name": "腐竹",
-        "uncertain": true
+        "sourceName": "泡发后的腐竹",
+        "amount": "1500 g",
+        "quantity": 1500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "蛋皮",
@@ -8721,7 +9755,11 @@
       },
       {
         "name": "水",
-        "uncertain": true
+        "sourceName": "开水",
+        "amount": "3000 g",
+        "quantity": 3000,
+        "unit": "g",
+        "basis": "工艺用量"
       }
     ],
     "clay-pot-2ac54072089b0641": [
@@ -8730,7 +9768,11 @@
       },
       {
         "name": "粉丝",
-        "uncertain": true
+        "sourceName": "湿粉丝",
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "金针菇",
@@ -8755,7 +9797,10 @@
       },
       {
         "name": "红椒",
-        "uncertain": true
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "调味酱配制(10 份)"
       },
       {
         "amount": "1 g",
@@ -8780,7 +9825,11 @@
         "basis": "鸡块炒制"
       },
       {
-        "name": "青花椒风味酱（聚慧（重庆））"
+        "name": "青花椒风味酱（聚慧（重庆））",
+        "amount": "350 g",
+        "quantity": 350,
+        "unit": "g",
+        "basis": "鸡块炒制"
       },
       {
         "name": "豆花豆腐（安吉祖名、武汉祖名、蜀海北京）",
@@ -8792,7 +9841,10 @@
       },
       {
         "name": "线椒（湖北广鹏嘉业、江苏甜甜雨、上海鑫之丰、东莞市新鲜福、蜀海深圳、蜀海北京）",
-        "uncertain": true
+        "amount": "300 g",
+        "quantity": 300,
+        "unit": "g",
+        "basis": "炒线椒"
       },
       {
         "name": "菜籽油",
@@ -8809,7 +9861,11 @@
         "basis": "鸡块炒制"
       },
       {
-        "name": "拍蒜"
+        "name": "拍蒜",
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "鸡块炒制"
       },
       {
         "name": "大豆油",
@@ -8817,13 +9873,6 @@
         "quantity": 50,
         "unit": "g",
         "basis": "炒线椒"
-      },
-      {
-        "amount": "60 g",
-        "quantity": 60,
-        "unit": "g",
-        "name": "蒜子",
-        "basis": "鸡块炒制"
       },
       {
         "amount": "100 g",
@@ -8845,7 +9894,10 @@
     "clay-pot-6f29f9a974df5ba0": [
       {
         "name": "小叶酸菜",
-        "uncertain": true
+        "amount": "70 g",
+        "quantity": 70,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "金针菇",
@@ -8856,7 +9908,11 @@
       },
       {
         "name": "粉丝",
-        "uncertain": true
+        "sourceName": "湿粉丝",
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "巴沙鱼片",
@@ -8874,7 +9930,10 @@
       },
       {
         "name": "糊辣油",
-        "uncertain": true
+        "amount": "15 g",
+        "quantity": 15,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "amount": "1 g",
@@ -8886,14 +9945,27 @@
     ],
     "clay-pot-9d9729d4c2ff661b": [
       {
-        "name": "冷冻鱿鱼条（浙江大洋兴和）"
+        "name": "冷冻鱿鱼条（浙江大洋兴和）",
+        "amount": "1100 g",
+        "quantity": 1100,
+        "unit": "g",
+        "basis": "鱿鱼炒制"
       },
       {
         "name": "土豆（张家口雪川益农、湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
-        "uncertain": true
+        "sourceName": "焯水后的土豆条",
+        "amount": "800 g",
+        "quantity": 800,
+        "unit": "g",
+        "basis": "鱿鱼炒制"
       },
       {
-        "name": "洋葱（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）"
+        "name": "洋葱（湖北广鹏嘉业、江苏甜甜雨、东莞市新鲜福、蜀海深圳、蜀海北京）",
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "每份成品",
+        "perServing": true
       },
       {
         "name": "香辣爆炒酱（烟台欣和）",
@@ -8933,7 +10005,10 @@
       },
       {
         "name": "鲜红小米辣",
-        "uncertain": true
+        "amount": "10 g",
+        "quantity": 10,
+        "unit": "g",
+        "basis": "鱿鱼炒制"
       },
       {
         "name": "葱花",
@@ -8949,14 +10024,6 @@
         "unit": "g",
         "name": "水",
         "basis": "鱿鱼炒制"
-      },
-      {
-        "amount": "60 g",
-        "quantity": 60,
-        "unit": "g",
-        "name": "洋葱丝",
-        "basis": "每份成品",
-        "perServing": true
       },
       {
         "amount": "210 g",
@@ -8990,7 +10057,11 @@
         "basis": "酸菜肥肠半成品烧制(5 份)"
       },
       {
-        "name": "蒜子"
+        "name": "蒜子",
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "酸菜肥肠半成品烧制(5 份)"
       },
       {
         "name": "泡椒调味料（来自成都圣恩）",
@@ -9006,7 +10077,11 @@
         "name": "鸡精"
       },
       {
-        "name": "白砂糖"
+        "name": "白砂糖",
+        "amount": "5 g",
+        "quantity": 5,
+        "unit": "g",
+        "basis": "酸菜肥肠半成品烧制(5 份)"
       },
       {
         "name": "老抽",
@@ -9045,20 +10120,9 @@
       },
       {
         "name": "菜籽油",
-        "uncertain": true
-      },
-      {
-        "amount": "50 g",
-        "quantity": 50,
+        "amount": "150 g",
+        "quantity": 150,
         "unit": "g",
-        "name": "拍蒜",
-        "basis": "酸菜肥肠半成品烧制(5 份)"
-      },
-      {
-        "amount": "5 g",
-        "quantity": 5,
-        "unit": "g",
-        "name": "白糖",
         "basis": "酸菜肥肠半成品烧制(5 份)"
       }
     ],
@@ -9067,7 +10131,11 @@
         "name": "三色杂菜（玉米、豌豆、胡萝卜）"
       },
       {
-        "name": "虾仁"
+        "name": "虾仁",
+        "amount": "6颗",
+        "quantity": 6,
+        "unit": "颗",
+        "basis": "工艺用量"
       },
       {
         "name": "盐",
@@ -9156,10 +10224,19 @@
     ],
     "steamed-8a5925e511f9f7f2": [
       {
-        "name": "鸡爪或鸭爪"
+        "name": "鸡爪或鸭爪",
+        "sourceName": "蒸熟的鸡爪或鸭爪",
+        "amount": "40 g",
+        "quantity": 40,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "毛豆米"
+        "name": "毛豆米",
+        "amount": "120 g",
+        "quantity": 120,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡油",
@@ -9197,16 +10274,16 @@
       {
         "name": "剁椒鱼头料",
         "archiveId": "ingredients-14a016d2dbd411c4",
-        "uncertain": true
+        "amount": "120 g",
+        "quantity": 120,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "葱"
-      },
-      {
+        "name": "葱",
         "amount": "1 g",
         "quantity": 1,
         "unit": "g",
-        "name": "葱花",
         "basis": "出品用量"
       }
     ],
@@ -9217,16 +10294,16 @@
       {
         "name": "剁椒鱼头料",
         "archiveId": "ingredients-14a016d2dbd411c4",
-        "uncertain": true
+        "amount": "120 g",
+        "quantity": 120,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "香葱"
-      },
-      {
+        "name": "香葱",
         "amount": "1 g",
         "quantity": 1,
         "unit": "g",
-        "name": "葱花",
         "basis": "出品用量"
       }
     ],
@@ -9237,16 +10314,16 @@
       {
         "name": "剁椒鱼头料",
         "archiveId": "ingredients-14a016d2dbd411c4",
-        "uncertain": true
+        "amount": "120 g",
+        "quantity": 120,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "葱"
-      },
-      {
+        "name": "葱",
         "amount": "1 g",
         "quantity": 1,
         "unit": "g",
-        "name": "葱花",
         "basis": "出品用量"
       }
     ],
@@ -9283,14 +10360,21 @@
     ],
     "steamed-879c270e7ba0e6e0": [
       {
-        "name": "虎皮扣肉（五花肉）（老乡鸡称经由中央厨房清洗、漂烫、过油、卤制、速冻、分切，但未公布具体步骤"
+        "name": "虎皮扣肉（五花肉）（老乡鸡称经由中央厨房清洗、漂烫、过油、卤制、速冻、分切，但未公布具体步骤",
+        "amount": "900 g",
+        "quantity": 900,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "梅干菜"
       },
       {
         "name": "老抽",
-        "uncertain": true
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "蚝油",
@@ -9317,7 +10401,11 @@
     ],
     "steamed-98a6878dde4d52f4": [
       {
-        "name": "珍珠糯米肉丸（江苏夯乐）"
+        "name": "珍珠糯米肉丸（江苏夯乐）",
+        "amount": "4颗",
+        "quantity": 4,
+        "unit": "颗",
+        "basis": "工艺用量"
       },
       {
         "name": "葱花"
@@ -9325,20 +10413,33 @@
     ],
     "steamed-136c93bdc57ccc5c": [
       {
-        "name": "肉丸（淮安拾分味道、江苏淮安苏食肉品）"
+        "name": "肉丸（淮安拾分味道、江苏淮安苏食肉品）",
+        "amount": "5个",
+        "quantity": 5,
+        "unit": "个",
+        "basis": "工艺用量"
       },
       {
         "name": "菌菇（云南鸿贵、广运农业江苏）",
-        "uncertain": true
+        "amount": "15 g",
+        "quantity": 15,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "番茄汤膏",
         "archiveId": "ingredients-e702481224a13680",
-        "uncertain": true
+        "amount": "125 g",
+        "quantity": 125,
+        "unit": "g",
+        "basis": "汤底调配"
       },
       {
         "name": "西红柿",
-        "uncertain": true
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "amount": "80 g",
@@ -9360,7 +10461,11 @@
         "basis": "白切鸡料配制(15 份)"
       },
       {
-        "name": "味极鲜酱油"
+        "name": "味极鲜酱油",
+        "amount": "200 g",
+        "quantity": 200,
+        "unit": "g",
+        "basis": "白切鸡料配制(15 份)"
       },
       {
         "name": "芝麻香油",
@@ -9401,7 +10506,11 @@
     ],
     "steamed-3079b12221b8f5f4": [
       {
-        "name": "鲜肉百叶包（正大卜蜂（安徽）、淮安拾分味道）"
+        "name": "鲜肉百叶包（正大卜蜂（安徽）、淮安拾分味道）",
+        "amount": "4个",
+        "quantity": 4,
+        "unit": "个",
+        "basis": "出品用量"
       },
       {
         "name": "老母鸡"
@@ -9444,7 +10553,10 @@
     "steamed-34732ed6e83913e0": [
       {
         "name": "鸡翅（鸡中翅、鸡翅根）",
-        "uncertain": true
+        "amount": "75 g",
+        "quantity": 75,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "清水笋丝",
@@ -9453,22 +10565,40 @@
       {
         "name": "鸡翅调料",
         "archiveId": "ingredients-6cf92fcb3335f516",
-        "uncertain": true
+        "amount": "70 g",
+        "quantity": 70,
+        "unit": "g",
+        "basis": "工艺用量"
       }
     ],
     "steamed-68821380c26a63bd": [
       {
         "name": "肉片（五花肉、夹座肉）",
-        "uncertain": true
+        "amount": "80 g",
+        "quantity": 80,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "蒸肉米粉（来自湖南鹏城远方食品）"
+        "name": "蒸肉米粉（来自湖南鹏城远方食品）",
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "蒸肉酱（芝麻酱、花生酱、海鲜酱、蚝油、南乳汁等）（来自湖南鹏城远方食品）"
+        "name": "蒸肉酱（芝麻酱、花生酱、海鲜酱、蚝油、南乳汁等）（来自湖南鹏城远方食品）",
+        "amount": "8 g",
+        "quantity": 8,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "黄心红薯块"
+        "name": "黄心红薯块",
+        "amount": "70 g",
+        "quantity": 70,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "amount": "20 g",
@@ -9476,24 +10606,29 @@
         "unit": "g",
         "name": "纯净水",
         "basis": "工艺用量"
-      },
-      {
-        "amount": "70 g",
-        "quantity": 70,
-        "unit": "g",
-        "name": "红薯块",
-        "basis": "工艺用量"
       }
     ],
     "steamed-8c9f0d0f4a0890d9": [
       {
-        "name": "玉米块"
+        "name": "玉米块",
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "南瓜块"
+        "name": "南瓜块",
+        "amount": "90 g",
+        "quantity": 90,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "红薯块"
+        "name": "红薯块",
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "红枣"
@@ -9526,22 +10661,34 @@
       },
       {
         "name": "水",
-        "uncertain": true
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "肉馅调配(9 份)"
       },
       {
         "name": "鸡蛋"
       },
       {
         "name": "红椒",
-        "uncertain": true
+        "amount": "1 g",
+        "quantity": 1,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "葱",
-        "uncertain": true
+        "amount": "1 g",
+        "quantity": 1,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "鸡精",
-        "uncertain": true
+        "amount": "10 g",
+        "quantity": 10,
+        "unit": "g",
+        "basis": "肉馅调配(9 份)"
       }
     ],
     "steamed-b7b8f7e112f212f8": [
@@ -9553,7 +10700,11 @@
         "basis": "肉馅调配(10份)"
       },
       {
-        "name": "调味料"
+        "name": "调味料",
+        "amount": "10 g",
+        "quantity": 10,
+        "unit": "g",
+        "basis": "调味水调配(10份)"
       },
       {
         "name": "鸡蛋（利辛老乡鸡养殖、寿县老乡鸡家禽养殖）"
@@ -9567,18 +10718,17 @@
       },
       {
         "name": "葱花",
-        "uncertain": true
+        "amount": "1 g",
+        "quantity": 1,
+        "unit": "g",
+        "basis": "肉饼蒸蛋制作(1份)"
       },
       {
         "name": "红椒丁",
-        "uncertain": true
-      },
-      {
-        "amount": "10 g",
-        "quantity": 10,
+        "amount": "1 g",
+        "quantity": 1,
         "unit": "g",
-        "name": "调味料(鸡汤专用)",
-        "basis": "调味水调配(10份)"
+        "basis": "肉饼蒸蛋制作(1份)"
       },
       {
         "amount": "150 g",
@@ -9597,7 +10747,11 @@
         "basis": "肉馅调配(10份)"
       },
       {
-        "name": "调味料"
+        "name": "调味料",
+        "amount": "10 g",
+        "quantity": 10,
+        "unit": "g",
+        "basis": "调味水调配(10份)"
       },
       {
         "name": "鸡蛋（利辛老乡鸡养殖、寿县老乡鸡家禽养殖、北京惠乐之源）"
@@ -9611,18 +10765,17 @@
       },
       {
         "name": "葱花",
-        "uncertain": true
+        "amount": "1 g",
+        "quantity": 1,
+        "unit": "g",
+        "basis": "肉饼蒸蛋制作(1份)"
       },
       {
         "name": "红椒丁",
-        "uncertain": true
-      },
-      {
-        "amount": "10 g",
-        "quantity": 10,
+        "amount": "1 g",
+        "quantity": 1,
         "unit": "g",
-        "name": "调味料(鸡汤专用)",
-        "basis": "调味水调配(10份)"
+        "basis": "肉饼蒸蛋制作(1份)"
       },
       {
         "amount": "150 g",
@@ -9635,27 +10788,24 @@
     "steamed-afbf7a044d7d5d9e": [
       {
         "name": "红烧牛肉(牛霖、水、菜籽油、牛油、豆瓣酱、花椒、干红椒、京葱、盐等)",
-        "uncertain": true
-      },
-      {
-        "name": "胡萝卜",
-        "uncertain": true
-      },
-      {
-        "name": "葱"
-      },
-      {
-        "amount": "110 g",
-        "quantity": 110,
+        "sourceName": "红烧牛肉片（固形物）",
+        "amount": "55 g",
+        "quantity": 55,
         "unit": "g",
-        "name": "胡萝卜片",
         "basis": "工艺用量"
       },
       {
+        "name": "胡萝卜",
+        "amount": "110 g",
+        "quantity": 110,
+        "unit": "g",
+        "basis": "工艺用量"
+      },
+      {
+        "name": "葱",
         "amount": "1 g",
         "quantity": 1,
         "unit": "g",
-        "name": "葱花",
         "basis": "出品用量"
       }
     ],
@@ -9685,7 +10835,11 @@
         "basis": "每份调料"
       },
       {
-        "name": "香葱"
+        "name": "香葱",
+        "amount": "1 g",
+        "quantity": 1,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "amount": "5 g",
@@ -9721,18 +10875,16 @@
         "unit": "g",
         "name": "葱油鸡调料",
         "basis": "出品用量"
-      },
-      {
-        "amount": "1 g",
-        "quantity": 1,
-        "unit": "g",
-        "name": "葱花",
-        "basis": "出品用量"
       }
     ],
     "steamed-ed0a2a1aa0746bde": [
       {
-        "name": "小母鸡（合肥温氏）"
+        "name": "小母鸡（合肥温氏）",
+        "sourceName": "蒸熟后的鸡块",
+        "amount": "190 g",
+        "quantity": 190,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "葱油",
@@ -9764,7 +10916,11 @@
         "basis": "每500 g 鸡"
       },
       {
-        "name": "生姜"
+        "name": "生姜",
+        "amount": "3 g",
+        "quantity": 3,
+        "unit": "g",
+        "basis": "每500 g 鸡"
       },
       {
         "name": "香葱"
@@ -9791,13 +10947,6 @@
         "basis": "每500 g 鸡"
       },
       {
-        "amount": "3 g",
-        "quantity": 3,
-        "unit": "g",
-        "name": "姜片",
-        "basis": "每500 g 鸡"
-      },
-      {
         "amount": "50 g",
         "quantity": 50,
         "unit": "g",
@@ -9807,7 +10956,12 @@
     ],
     "steamed-3321771b1d5dfb32": [
       {
-        "name": "白切鸡（湖州南浔温氏佳味）"
+        "name": "白切鸡（湖州南浔温氏佳味）",
+        "sourceName": "切分后的鸡块",
+        "amount": "190 g",
+        "quantity": 190,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "葱油",
@@ -9851,7 +11005,12 @@
     ],
     "steamed-0f75b3d29da776e1": [
       {
-        "name": "鸡排腿（蚌埠大成）"
+        "name": "鸡排腿（蚌埠大成）",
+        "sourceName": "蒸熟后的鸡块",
+        "amount": "190 g",
+        "quantity": 190,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "葱油",
@@ -9959,15 +11118,25 @@
     "steamed-51fccd9824220c93": [
       {
         "name": "开背虾",
-        "uncertain": true
+        "amount": "7个",
+        "quantity": 7,
+        "unit": "个",
+        "basis": "工艺用量"
       },
       {
         "name": "粉丝",
-        "uncertain": true
+        "sourceName": "泡发后的粉丝",
+        "amount": "85 g",
+        "quantity": 85,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "蒜蓉酱（来自四川新雅轩、聚慧食品）",
-        "uncertain": true
+        "amount": "25 g",
+        "quantity": 25,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "葱油（大豆油、香葱、洋葱、火葱）",
@@ -9978,7 +11147,10 @@
       },
       {
         "name": "红椒",
-        "uncertain": true
+        "amount": "2 g",
+        "quantity": 2,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "味极鲜酱油",
@@ -9995,20 +11167,20 @@
         "basis": "调味汁配比"
       },
       {
-        "name": "香葱"
-      },
-      {
+        "name": "香葱",
         "amount": "1 g",
         "quantity": 1,
         "unit": "g",
-        "name": "葱花",
         "basis": "出品用量"
       }
     ],
     "steamed-f1bf0e9bebaf26c7": [
       {
         "name": "南瓜（上海鑫之丰、邯郸阔邦、湖北广鹏嘉业、东莞市新鲜福、蜀海深圳、蜀海北京）",
-        "uncertain": true
+        "amount": "220 g",
+        "quantity": 220,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "红枣（沧州美枣王）"
@@ -10039,7 +11211,10 @@
       },
       {
         "name": "盐",
-        "uncertain": true
+        "amount": "1 g",
+        "quantity": 1,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡精",
@@ -10082,7 +11257,12 @@
         "basis": "1.调制蛋液"
       },
       {
-        "name": "虾仁"
+        "name": "虾仁",
+        "sourceName": "蒸熟的虾仁",
+        "amount": "1颗",
+        "quantity": 1,
+        "unit": "颗",
+        "basis": "工艺用量"
       },
       {
         "name": "蒸鱼豉油",
@@ -10126,7 +11306,10 @@
       },
       {
         "name": "白砂糖",
-        "uncertain": true
+        "amount": "15 g",
+        "quantity": 15,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "amount": "20 g",
@@ -10181,32 +11364,44 @@
     "steamed-2d2702528a3ec39a": [
       {
         "name": "黑鱼片",
-        "uncertain": true
+        "amount": "120 g",
+        "quantity": 120,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "娃娃菜",
-        "uncertain": true
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "玉耳",
-        "uncertain": true
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "酱椒蒜香调味酱（来自湖南鹏城远方食品、湖南汇湘轩生物）",
-        "uncertain": true
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "豉油汁（大豆油、酱油、白砂糖、洋葱、大葱等）",
-        "uncertain": true
+        "amount": "10 g",
+        "quantity": 10,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "葱"
-      },
-      {
+        "name": "葱",
         "amount": "1 g",
         "quantity": 1,
         "unit": "g",
-        "name": "葱花",
         "basis": "出品用量"
       }
     ],
@@ -10245,26 +11440,32 @@
       {
         "name": "酱蒸白干料",
         "archiveId": "ingredients-710db523368696e9",
-        "uncertain": true
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "工艺用量"
       }
     ],
     "steamed-31230f43f0944adc": [
       {
         "name": "河虾",
-        "uncertain": true
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "香干",
-        "uncertain": true
-      },
-      {
-        "name": "河虾酱料(干辣椒、黄酒、蚕豆辣酱、火葱、鸡油等)"
-      },
-      {
         "amount": "80 g",
         "quantity": 80,
         "unit": "g",
-        "name": "香干丁",
+        "basis": "工艺用量"
+      },
+      {
+        "name": "河虾酱料(干辣椒、黄酒、蚕豆辣酱、火葱、鸡油等)",
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
         "basis": "工艺用量"
       }
     ],
@@ -10278,7 +11479,10 @@
       },
       {
         "name": "螺丝椒",
-        "uncertain": true
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "熟猪油",
@@ -10304,29 +11508,49 @@
     ],
     "steamed-a0eea2978912559a": [
       {
-        "name": "风干牛肉（牛胸肉）（来自北京泓睿、江苏恒古、江苏紫荆华美实业）"
+        "name": "风干牛肉（牛胸肉）（来自北京泓睿、江苏恒古、江苏紫荆华美实业）",
+        "amount": "60 g",
+        "quantity": 60,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "白干",
-        "uncertain": true
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "风干牛肉酱料",
-        "archiveId": "ingredients-63229c791475f5bc"
+        "archiveId": "ingredients-63229c791475f5bc",
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "水",
-        "uncertain": true
+        "amount": "10 g",
+        "quantity": 10,
+        "unit": "g",
+        "basis": "工艺用量"
       }
     ],
     "steamed-e89640d24516deba": [
       {
         "name": "香肠（广州皇上皇）",
-        "uncertain": true
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "香大元（安吉祖名、扬州龙伟、杭州豆制食品、武汉祖名）",
-        "uncertain": true
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "调味料（鸡汤专用）",
@@ -10347,10 +11571,17 @@
     "steamed-a07054247ab389cb": [
       {
         "name": "香肠",
-        "uncertain": true
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "毛豆米"
+        "name": "毛豆米",
+        "amount": "120 g",
+        "quantity": 120,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡油",
@@ -10384,7 +11615,10 @@
     "steamed-7575cf71a999c466": [
       {
         "name": "香芋块（荔浦芋头）",
-        "uncertain": true
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "调理排骨(猪肋排、大豆油、鸡蛋清、玉米淀粉、酱油、料酒、白胡椒等)",
@@ -10392,16 +11626,23 @@
       },
       {
         "name": "调味粉（来自益阳世林食品）",
-        "uncertain": true
+        "amount": "13 g",
+        "quantity": 13,
+        "unit": "g",
+        "basis": "调味水配制(3 份)"
       },
       {
-        "name": "熟猪油",
-        "uncertain": true
+        "name": "熟猪油"
       }
     ],
     "steamed-a2ce5eded3e3f75a": [
       {
-        "name": "小母鸡（合肥温氏）"
+        "name": "小母鸡（合肥温氏）",
+        "sourceName": "蒸熟后的鸡块",
+        "amount": "190 g",
+        "quantity": 190,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "香辣红油蘸料（成都圣恩）",
@@ -10412,7 +11653,10 @@
       },
       {
         "name": "陈醋",
-        "uncertain": true
+        "amount": "20 g",
+        "quantity": 20,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "生抽",
@@ -10422,7 +11666,11 @@
         "basis": "工艺用量"
       },
       {
-        "name": "蒜子"
+        "name": "蒜子",
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "葱花",
@@ -10458,19 +11706,16 @@
         "unit": "g",
         "name": "姜片",
         "basis": "每500 g 鸡"
-      },
-      {
-        "amount": "30 g",
-        "quantity": 30,
-        "unit": "g",
-        "name": "蒜末",
-        "basis": "工艺用量"
       }
     ],
     "steamed-096bf91e232b970c": [
       {
         "name": "白切鸡（湖州南浔温氏佳味）",
-        "uncertain": true
+        "sourceName": "切分后的鸡块",
+        "amount": "190 g",
+        "quantity": 190,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "香辣红油蘸料（成都圣恩）",
@@ -10481,7 +11726,10 @@
       },
       {
         "name": "陈醋",
-        "uncertain": true
+        "amount": "20 g",
+        "quantity": 20,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "生抽",
@@ -10491,7 +11739,11 @@
         "basis": "工艺用量"
       },
       {
-        "name": "蒜子"
+        "name": "蒜子",
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "葱花",
@@ -10499,18 +11751,16 @@
         "quantity": 1,
         "unit": "g",
         "basis": "出品用量"
-      },
-      {
-        "amount": "30 g",
-        "quantity": 30,
-        "unit": "g",
-        "name": "蒜末",
-        "basis": "工艺用量"
       }
     ],
     "steamed-cfcc30e0049dcfeb": [
       {
-        "name": "鸡排腿（蚌埠大成）"
+        "name": "鸡排腿（蚌埠大成）",
+        "sourceName": "蒸熟后的鸡块",
+        "amount": "190 g",
+        "quantity": 190,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "香辣红油蘸料（成都圣恩）",
@@ -10521,7 +11771,10 @@
       },
       {
         "name": "陈醋",
-        "uncertain": true
+        "amount": "20 g",
+        "quantity": 20,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "生抽",
@@ -10531,7 +11784,11 @@
         "basis": "工艺用量"
       },
       {
-        "name": "蒜子"
+        "name": "蒜子",
+        "amount": "30 g",
+        "quantity": 30,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "葱花",
@@ -10539,19 +11796,15 @@
         "quantity": 1,
         "unit": "g",
         "basis": "出品用量"
-      },
-      {
-        "amount": "30 g",
-        "quantity": 30,
-        "unit": "g",
-        "name": "蒜末",
-        "basis": "工艺用量"
       }
     ],
     "steamed-2c57233d57e05f23": [
       {
         "name": "鸡血",
-        "uncertain": true
+        "amount": "180 g",
+        "quantity": 180,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "血旺料",
@@ -10564,19 +11817,33 @@
     ],
     "steamed-c7ad26d380c620a0": [
       {
-        "name": "草鱼块"
+        "name": "草鱼块",
+        "amount": "1500 g",
+        "quantity": 1500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "鸡汁辣鱼料",
         "archiveId": "ingredients-b04e8fb70437f7c2",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "红椒"
+        "name": "红椒",
+        "amount": "3块",
+        "quantity": 3,
+        "unit": "块",
+        "basis": "工艺用量"
       },
       {
         "name": "老鸡汤",
-        "uncertain": true
+        "amount": "100 g",
+        "quantity": 100,
+        "unit": "g",
+        "basis": "工艺用量"
       }
     ],
     "drinks-a94287a5f0c69138": [
@@ -10596,43 +11863,112 @@
     ],
     "drinks-f2dcc81bce8ba70d": [
       {
-        "name": "黄豆、水"
+        "name": "黄豆",
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "现磨版"
       },
       {
-        "name": "豆浆粉（来自北大荒、益海嘉里）",
-        "uncertain": true
+        "name": "黄豆",
+        "sourceName": "泡发后的黄豆",
+        "amount": "1250 g",
+        "quantity": 1250,
+        "unit": "g",
+        "basis": "现磨版"
       },
       {
         "name": "水",
-        "uncertain": true
+        "amount": "2000 g",
+        "quantity": 2000,
+        "unit": "g",
+        "basis": "现磨版"
+      },
+      {
+        "name": "水",
+        "amount": "5000 g",
+        "quantity": 5000,
+        "unit": "g",
+        "basis": "现磨版"
+      },
+      {
+        "name": "水",
+        "sourceName": "温开水",
+        "amount": "270 g",
+        "quantity": 270,
+        "unit": "g",
+        "basis": "冲调版"
+      },
+      {
+        "name": "豆浆粉（来自北大荒、益海嘉里）",
+        "amount": "40 g",
+        "quantity": 40,
+        "unit": "g",
+        "basis": "冲调版"
       }
     ],
     "drinks-ac3816e158d301d3": [
       {
         "name": "豆浆粉（益海嘉里（安徽）粮油）",
-        "uncertain": true
+        "amount": "40 g",
+        "quantity": 40,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "水",
-        "uncertain": true
+        "sourceName": "温开水",
+        "amount": "270 g",
+        "quantity": 270,
+        "unit": "g",
+        "basis": "出品用量"
       }
     ],
     "drinks-8a4fe120c91e48aa": [
       {
         "name": "黄豆（安徽豆宝）",
-        "uncertain": true
+        "amount": "500 g",
+        "quantity": 500,
+        "unit": "g",
+        "basis": "工艺用量"
+      },
+      {
+        "name": "黄豆（安徽豆宝）",
+        "sourceName": "泡发后的黄豆",
+        "amount": "1250 g",
+        "quantity": 1250,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "name": "水",
-        "uncertain": true
+        "amount": "2000 g",
+        "quantity": 2000,
+        "unit": "g",
+        "basis": "工艺用量"
+      },
+      {
+        "name": "水",
+        "amount": "5000 g",
+        "quantity": 5000,
+        "unit": "g",
+        "basis": "工艺用量"
       }
     ],
     "drinks-ee6d48481a7565e6": [
       {
-        "name": "圣牧有机纯牛奶（北京圣牧乳品）"
+        "name": "圣牧有机纯牛奶（北京圣牧乳品）",
+        "amount": "6盒",
+        "quantity": 6,
+        "unit": "盒",
+        "basis": "工艺用量"
       },
       {
-        "name": "圣牧挚浓稀奶油（北京圣牧乳品）"
+        "name": "圣牧挚浓稀奶油（北京圣牧乳品）",
+        "amount": "2 L",
+        "quantity": 2000,
+        "unit": "mL",
+        "basis": "工艺用量"
       },
       {
         "name": "糖",
@@ -10642,7 +11978,11 @@
         "basis": "工艺用量"
       },
       {
-        "name": "炼乳"
+        "name": "炼乳",
+        "amount": "2罐",
+        "quantity": 2,
+        "unit": "罐",
+        "basis": "工艺用量"
       },
       {
         "name": "基料粉",
@@ -10681,7 +12021,11 @@
     ],
     "drinks-63d0b12390a83ec1": [
       {
-        "name": "苹果山楂风味红茶包（来自大闽食品）"
+        "name": "苹果山楂风味红茶包（来自大闽食品）",
+        "amount": "1包",
+        "quantity": 1,
+        "unit": "包",
+        "basis": "工艺用量"
       },
       {
         "name": "生椰乳",
@@ -10693,11 +12037,19 @@
     ],
     "drinks-89624a87e86e6bd2": [
       {
-        "name": "猴头菇山药玉米糊（黑龙江北大荒）"
+        "name": "猴头菇山药玉米糊（黑龙江北大荒）",
+        "amount": "50 g",
+        "quantity": 50,
+        "unit": "g",
+        "basis": "出品用量"
       },
       {
         "name": "水",
-        "uncertain": true
+        "sourceName": "温开水",
+        "amount": "400 g",
+        "quantity": 400,
+        "unit": "g",
+        "basis": "出品用量"
       }
     ],
     "drinks-e8d55c3b391e5ff5": [
@@ -10712,7 +12064,11 @@
     ],
     "drinks-0e45293180c6d272": [
       {
-        "name": "苹果山楂红茶茶包（来自大闽食品）"
+        "name": "苹果山楂红茶茶包（来自大闽食品）",
+        "amount": "1包",
+        "quantity": 1,
+        "unit": "包",
+        "basis": "工艺用量"
       }
     ],
     "drinks-8996b3982a8eace1": [
@@ -10722,18 +12078,24 @@
     ],
     "drinks-1e89294538cbfe54": [
       {
-        "name": "爽露爽酒酿（爽露爽（湖北））"
+        "name": "爽露爽酒酿（爽露爽（湖北））",
+        "amount": "400 g",
+        "quantity": 400,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
-        "name": "白砂糖（南京甘汁园）",
-        "uncertain": true
+        "name": "白砂糖（南京甘汁园）"
       },
       {
         "name": "鸡蛋液（利辛老乡鸡养殖、寿县老乡鸡家禽养殖）"
       },
       {
         "name": "玉米淀粉（益海嘉里（安徽）粮油）",
-        "uncertain": true
+        "amount": "130 g",
+        "quantity": 130,
+        "unit": "g",
+        "basis": "工艺用量"
       },
       {
         "amount": "5250 g",
@@ -10756,14 +12118,25 @@
     "drinks-19988cac3578bb0c": [
       {
         "name": "乌龙茶（鸡笼香）调味茶饮料（来自德馨浓缩饮料、浙江博多食品）",
-        "uncertain": true
+        "amount": "1000 ml",
+        "quantity": 1000,
+        "unit": "mL",
+        "basis": "工艺用量"
       },
       {
         "name": "水",
-        "uncertain": true
+        "sourceName": "直饮冰水",
+        "amount": "3000 ml",
+        "quantity": 3000,
+        "unit": "mL",
+        "basis": "工艺用量"
       },
       {
-        "name": "冰块"
+        "name": "冰块",
+        "amount": "8颗",
+        "quantity": 8,
+        "unit": "颗",
+        "basis": "出品用量"
       }
     ]
   }

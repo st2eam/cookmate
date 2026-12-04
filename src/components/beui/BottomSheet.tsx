@@ -86,7 +86,11 @@ export default function BottomSheet({ title, open, onOpenChange, children }: Bot
           <Text id={titleId} className="beui-sheet__title" ariaRole="heading">{title}</Text>
           <ButtonBase variant="ghost" onClick={() => onOpenChange(false)}>关闭</ButtonBase>
         </View>
-        <ScrollView className="beui-sheet__scroll beui-scrollbar" scrollY>{children}</ScrollView>
+        {web ? (
+          <div className="beui-sheet__scroll beui-scrollbar">{children}</div>
+        ) : (
+          <ScrollView className="beui-sheet__scroll beui-scrollbar" scrollY>{children}</ScrollView>
+        )}
       </View>
     </View>
   );

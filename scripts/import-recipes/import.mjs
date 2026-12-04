@@ -17,6 +17,14 @@ const categories = new Map([
 ]);
 const unheadedIngredients = new Set(['早餐/茶叶蛋.md', '早餐/饭团.md']);
 
+// User-confirmed correction. Match the full source step so a later edit is not overwritten.
+const methodCorrections = new Map([
+  ['炒菜/红烧茄子.md', new Map([
+    ['下入 30g 大豆油、30g 鸡油、100g 蒜子、30g 剁椒，炒出香味；',
+      '下入 30g 熟猪油、30g 鸡油、100g 蒜子、30g 剁椒，炒出香味；'],
+  ])],
+]);
+
 const featuredDescriptions = new Map([
   ['stir-fried-820754635e23e730', '西红柿和鸡蛋一起炒，适合配米饭。'],
   ['steamed-80001dfc1006bb25', '鸡蛋蒸至凝固，再搭配清酱汁。'],
@@ -147,6 +155,20 @@ for (const [path, record] of recordsByPath) {
   const parsed = parseDocument(body, path, recordsByPath, trackedPaths);
   const { name, titleLinks, sections, media } = parsed;
   issues.push(...parsed.issues.map((issue) => ({ path, ...issue })));
+
+  const corrections = methodCorrections.get(path);
+  if (corrections) {
+    for (const { kind, blocks } of sections) {
+      if (kind !== 'method') continue;
+      for (const block of blocks) {
+        const items = block.type === 'list' ? block.items : [block];
+        for (const item of items) {
+          const corrected = corrections.get(item.text);
+          if (corrected) item.text = corrected;
+        }
+      }
+    }
+  }
 
   if (unheadedIngredients.has(path) && sections[0]?.headings.length === 0) {
     sections[0].kind = 'ingredients';

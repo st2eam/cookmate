@@ -238,6 +238,35 @@ taro-input-core.beui-field__input input {
   gap: 6px;
 }
 
+.beui-tabs--vertical {
+  height: 100%;
+  border-bottom: 0;
+  white-space: normal;
+  overscroll-behavior-y: contain;
+}
+
+.beui-tabs--vertical .beui-tabs__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.beui-tabs--vertical .beui-button--tab {
+  justify-content: flex-start;
+  min-width: 0;
+  width: 100%;
+  white-space: normal;
+}
+
+.beui-tabs--vertical .beui-button--tab::before {
+  top: 28%;
+  right: auto;
+  bottom: 28%;
+  left: 0;
+  width: 6px;
+  height: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .beui-button, .beui-button--tab::before, .beui-field {
     transition: none;

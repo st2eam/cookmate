@@ -70,5 +70,6 @@ export function createCatalog({ categories, recipes, featuredRecipeIds = [] }: C
     return ranked.slice(0, 3);
   }
 
-  return { categories, namesById, searchRecipes, recommendRecipes };
+  const ingredientNamesById = new Map(recipes.map(({ id, ingredientNames }) => [id, ingredientNames]));
+  return { categories, namesById, ingredientNamesById, searchRecipes, recommendRecipes };
 }

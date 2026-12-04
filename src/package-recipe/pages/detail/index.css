@@ -72,15 +72,9 @@
 
 .detail-image {
   display: block;
-  width: 100%;
-  max-width: 520PX;
+  max-width: 100%;
   height: auto;
-  border-radius: 24px;
   background: var(--beui-hover);
-}
-
-.detail-image img {
-  display: block;
 }
 
 .detail-image-caption,

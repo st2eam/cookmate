@@ -2,8 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { buildShoppingIndex } from './shopping.mjs';
 
-function uses(ingredients, method) {
-  const id = 'test-recipe';
+function uses(ingredients, method, id = 'test-recipe') {
   return buildShoppingIndex({ [id]: { id, name: '测试菜', sections: [
     { kind: 'ingredients', headings: ['配料'], blocks: [{
       type: 'list', items: ingredients.map((entry) => typeof entry === 'string' ? { text: entry } : entry),
@@ -42,4 +41,32 @@ test('normalizes compatible units and carries through a verified archive referen
   assert.equal(rows[1].unit, 'mL');
   assert.equal(rows[1].quantity, 15);
   assert.deepEqual(rows[2], { name: '盐', uncertain: true });
+});
+
+test('reconciles both names in the reviewed stir-fry and retains every use of oil', () => {
+  const rows = uses(['五花肉片（供应商）', '瘦肉片', '螺丝椒块（供应商）', '大豆油', '盐'], [
+    '将200g肥肉片用60g大豆油煸炒至油脂渗出；',
+    '下入800g瘦肉片炒至肉片变色；',
+    '将60g大豆油烧热，加入940g螺丝椒和6g盐。',
+  ], 'stir-fried-f727bf7f772f852b');
+  assert.deepEqual(rows.map(({ name, amount }) => [name, amount]), [
+    ['五花肉片（供应商）', '200 g'], ['瘦肉片', '800 g'], ['螺丝椒块（供应商）', '940 g'],
+    ['大豆油', '60 g'], ['大豆油', '60 g'], ['盐', '6 g'],
+  ]);
+  assert.ok(rows.every(({ perServing }) => !perServing));
+  assert.equal(uses(['五花肉片'], ['取200g肥肉片过油。'])[0].amount, undefined);
+});
+
+test('retains the soaked weight separately from the ingredient name', () => {
+  const rows = uses(['干海带丝', '盐'], ['加入1400g泡发后的海带丝、10g盐'], 'stir-fried-cc23a14ceaaa89c2');
+  assert.deepEqual(rows[0], {
+    name: '干海带丝', sourceName: '泡发后的海带丝', amount: '1400 g', quantity: 1400, unit: 'g', basis: '工艺用量',
+  });
+});
+
+test('does not attach a shared weight to one of two ingredients or use a step number as weight', () => {
+  const rows = uses(['菜籽油', '小母鸡', '鸡边腿'], ['①200g菜籽油烧热；将1700g鸡块倒入锅中。']);
+  assert.deepEqual(rows.map(({ name, amount }) => [name, amount]), [
+    ['菜籽油', '200 g'], ['小母鸡', undefined], ['鸡边腿', undefined],
+  ]);
 });

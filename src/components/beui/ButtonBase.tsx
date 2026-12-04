@@ -9,13 +9,14 @@ type ButtonBaseProps = PropsWithChildren<{
   disabled?: boolean;
   selected?: boolean;
   pressed?: boolean;
+  expanded?: boolean;
   label?: string;
   openType?: 'share';
   onKeyDown?: KeyboardEventHandler<HTMLElement>;
 }>;
 
 export default function ButtonBase({
-  children, onClick, variant = 'outline', disabled, selected, pressed, label, openType, onKeyDown,
+  children, onClick, variant = 'outline', disabled, selected, pressed, expanded, label, openType, onKeyDown,
 }: ButtonBaseProps) {
   const className = `beui-button beui-button--${variant}${selected ? ' beui-button--selected' : ''}${pressed ? ' beui-button--checked' : ''}`;
   const role = variant === 'tab' ? 'tab' : undefined;
@@ -25,6 +26,7 @@ export default function ButtonBase({
       tabIndex: disabled || (role && !selected) ? -1 : 0,
       'aria-disabled': disabled || undefined,
       'aria-pressed': pressed,
+      'aria-expanded': expanded,
       onKeyDown: ((event) => {
         if (disabled) return;
         onKeyDown?.(event);
@@ -62,7 +64,7 @@ export default function ButtonBase({
       hoverStayTime={100}
       ariaRole={role ?? 'button'}
       ariaSelected={selected}
-      ariaLabel={label}
+      ariaLabel={label && expanded !== undefined ? `${label}，${expanded ? '已展开' : '已收起'}` : label}
       disabled={disabled}
       onClick={onClick}
     >

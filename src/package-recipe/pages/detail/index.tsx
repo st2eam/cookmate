@@ -30,13 +30,22 @@ function LinkedText({ text, links }: { text: string; links?: EntryLink[] }) {
 
 function RecipeFigure({ url, caption }: EntryImage) {
   const [failed, setFailed] = useState(false);
+  const [imageWidth, setImageWidth] = useState<number>();
 
   return (
     <View className="detail-figure">
       {failed ? (
         <Text className="detail-image-fallback">图片暂时未能加载</Text>
+      ) : process.env.TARO_ENV === 'h5' ? (
+        <img className="detail-image" src={url} alt="" loading="lazy" onError={() => setFailed(true)} />
       ) : (
         <Image className="detail-image" src={url} mode="widthFix" lazyLoad ariaHidden
+          style={{ width: `${imageWidth ?? 1}px`, opacity: imageWidth === undefined ? 0 : 1 }}
+          onLoad={({ detail }) => {
+            const width = Number(detail.width);
+            if (Number.isFinite(width) && width > 0) setImageWidth(width);
+            else setFailed(true);
+          }}
           onError={() => setFailed(true)} />
       )}
       <Text className="detail-image-caption">{caption}</Text>
