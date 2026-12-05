@@ -8,11 +8,6 @@
   color: inherit;
 }
 
-.taro-tabbar__panel:has(.taro_page_show .beui-sheet) {
-  z-index: 501;
-  overflow: visible;
-}
-
 .beui-sheet__shade {
   position: absolute;
   inset: 0;

@@ -2,6 +2,10 @@ import { useLaunch } from '@tarojs/taro';
 import type { PropsWithChildren } from 'react';
 import cloudbase from '../.cloudbase/project.json';
 
+if (process.env.TARO_ENV === 'h5') {
+  require('./h5.css');
+}
+
 export default function App({ children }: PropsWithChildren) {
   useLaunch(() => {
     if (process.env.TARO_ENV !== 'weapp') return;

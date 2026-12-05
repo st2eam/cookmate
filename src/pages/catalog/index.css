@@ -4,10 +4,6 @@
   overflow: hidden;
 }
 
-.taro_page:has(.catalog-page) {
-  overflow: hidden;
-}
-
 .taro_tabbar_page .catalog-page {
   --catalog-tabbar-space: calc(var(--taro-tabbar-height, 50PX) + env(safe-area-inset-bottom, 0px));
   height: calc(100vh - var(--catalog-tabbar-space));

@@ -301,10 +301,6 @@
   bottom: calc(var(--taro-tabbar-height, 50PX) + 20px + env(safe-area-inset-bottom, 0px));
 }
 
-.taro-tabbar__panel:has(.taro_page_show .shopping-list) {
-  z-index: 501;
-}
-
 .shopping-bar__preview {
   display: -webkit-box;
   overflow: hidden;
