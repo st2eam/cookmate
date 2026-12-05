@@ -4,34 +4,17 @@ import { useEffect, useState } from 'react';
 import BottomSheet from '../../components/beui/BottomSheet';
 import ButtonBase from '../../components/beui/ButtonBase';
 import { activities, dailyActivityIndex, findActivity, invitePath, todayRoute } from '../../features/together/activities';
+import { activityScenes } from '../../features/together/activityScenes';
 import {
   formatDateTime, formatDay, isFuturePlanTime, localDate, newPlan, readPlans, relativePlanDay, savePlan,
   saveSuggestedPlan, type Plan,
 } from '../../features/together/plans';
-import cookScene from '../../assets/today/cook.jpg';
-import movieScene from '../../assets/today/movie.jpg';
-import photoScene from '../../assets/today/photo.jpg';
-import smallStoryScene from '../../assets/today/small-story.jpg';
-import songScene from '../../assets/today/song.jpg';
-import teaScene from '../../assets/today/tea.jpg';
-import thankYouScene from '../../assets/today/thank-you.jpg';
-import walkPhoto from '../../assets/walk.jpg';
 import '../together.css';
 import './index.css';
 
 type Panel = 'ideas' | 'edit' | 'plan' | 'invite';
 type ScheduleError = { field: 'date' | 'time'; message: string };
 const isWeapp = process.env.TARO_ENV === 'weapp';
-const activityScenes: Record<(typeof activities)[number]['id'], string> = {
-  'small-story': smallStoryScene,
-  song: songScene,
-  walk: walkPhoto,
-  movie: movieScene,
-  cook: cookScene,
-  photo: photoScene,
-  tea: teaScene,
-  'thank-you': thankYouScene,
-};
 
 export default function TodayPage() {
   const { params } = useRouter();

@@ -20,11 +20,13 @@ interface CatalogQuery {
   keyword?: string;
 }
 
+const recommendationSize = 3;
+
 function normalize(value: string) {
   return value.normalize('NFKC').trim().toLowerCase();
 }
 
-export function createCatalog({ categories, recipes, featuredRecipeIds = [] }: CatalogData) {
+export function createCatalog({ categories, recipes }: CatalogData) {
   const recipeNames = new Map<string, number>();
   for (const { name } of recipes) {
     recipeNames.set(name, (recipeNames.get(name) ?? 0) + 1);
@@ -54,20 +56,25 @@ export function createCatalog({ categories, recipes, featuredRecipeIds = [] }: C
     return [...byName, ...byAlias, ...byIngredient];
   }
 
-  function recommendRecipes(day = new Date()) {
-    const byId = new Map(recipes.map((recipe) => [recipe.id, recipe]));
-    const featured = featuredRecipeIds.flatMap((id) => {
-      const recipe = byId.get(id);
-      return recipe ? [recipe] : [];
-    });
-    const calendarDay = Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()) / 86_400_000;
-    const start = featured.length ? ((calendarDay % featured.length) + featured.length) % featured.length : 0;
-    const ranked = [...featured.slice(start), ...featured.slice(0, start)];
-    if (ranked.length < 3) {
-      ranked.push(...recipes.filter(({ id }) => !featuredRecipeIds.includes(id)).slice(0, 3 - ranked.length));
+  function recommendRecipes(previousIds: readonly string[] = []) {
+    const previous = new Set(previousIds);
+    const fresh: CatalogRecipe[] = [];
+    const recent: CatalogRecipe[] = [];
+    for (const recipe of recipes) {
+      (previous.has(recipe.id) ? recent : fresh).push(recipe);
     }
 
-    return ranked.slice(0, 3);
+    const picks: CatalogRecipe[] = [];
+    const count = Math.min(recommendationSize, recipes.length);
+    for (let i = 0; i < count; i++) {
+      // Reuse a previous pick only if there aren't enough alternatives.
+      const pool = fresh.length ? fresh : recent;
+      const index = Math.floor(Math.random() * pool.length);
+      picks.push(pool[index]);
+      pool[index] = pool[pool.length - 1];
+      pool.pop();
+    }
+    return picks;
   }
 
   const ingredientNamesById = new Map(recipes.map(({ id, ingredientNames }) => [id, ingredientNames]));

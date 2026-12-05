@@ -1,11 +1,11 @@
 import { Image, PageMeta, Text, View } from '@tarojs/components';
 import Taro, { useDidHide, useDidShow } from '@tarojs/taro';
-import { memo, useEffect, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import chefHat from '../../assets/tab-chef-hat.png';
 import ButtonBase from '../../components/beui/ButtonBase';
 import Input from '../../components/beui/Input';
 import Tabs from '../../components/beui/Tabs';
-import { createCatalog } from '../../features/recipes/catalog';
+import { createCatalog, type CatalogData } from '../../features/recipes/catalog';
 import { openRecipeEntry } from '../../features/recipes/routes';
 import { getShoppingList, validShoppingSelection } from '../../features/recipes/shopping';
 import { useRecipeResource } from '../../features/recipes/useRecipeResource';
@@ -14,7 +14,18 @@ import VirtualRecipeList from './VirtualRecipeList';
 import './index.css';
 
 const storageKey = 'cookmate.shopping.selection.v1';
+const lastRecommendationsKey = 'cookmate.recipes.last-recommendations.v1';
 const recommendedCategory = 'recommended';
+
+function restoreLastRecommendations() {
+  try {
+    const saved: unknown = Taro.getStorageSync(lastRecommendationsKey);
+    if (Array.isArray(saved)) return saved.filter((id): id is string => typeof id === 'string');
+  } catch {
+    // Recommendations can still be drawn without device storage.
+  }
+  return [];
+}
 
 function restoreSelection() {
   try {
@@ -64,6 +75,8 @@ const RecipeCard = memo(function RecipeCard({ id, name, description, imageUrl, s
 export default function CatalogPage() {
   const [categoryId, setCategoryId] = useState(recommendedCategory);
   const [keyword, setKeyword] = useState('');
+  const [recommendations, setRecommendations] = useState<CatalogData['recipes']>([]);
+  const previousRecommendationIds = useRef<string[]>();
   const [selected, setSelected] = useState(restoreSelection);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
@@ -77,10 +90,12 @@ export default function CatalogPage() {
   ], [catalog]);
   const searching = Boolean(keyword.trim());
   const recommended = categoryId === recommendedCategory;
+  const showingRecommendations = recommended && !searching;
   const results = useMemo(() => {
-    if (recommended && !searching) return catalog?.recommendRecipes() ?? [];
+    if (showingRecommendations) return recommendations;
     return catalog?.searchRecipes({ categoryId: recommended ? undefined : categoryId, keyword }) ?? [];
-  }, [catalog, categoryId, keyword, recommended, searching]);
+  }, [catalog, categoryId, keyword, recommended, recommendations, showingRecommendations]);
+  const canChangeRecommendations = showingRecommendations && (catalogData?.recipes.length ?? 0) > results.length;
   const sectionTitle = searching && (recommended || !categoryId)
     ? '搜索结果'
     : categories.find(({ id }) => id === categoryId)?.name ?? '全部菜谱';
@@ -93,7 +108,25 @@ export default function CatalogPage() {
   const sheetVisible = pageVisible && sheetOpen;
   const selectedIds = useMemo(() => new Set(selected), [selected]);
 
-  useDidShow(() => setPageVisible(true));
+  const drawRecommendations = useCallback(() => {
+    if (!catalog) return;
+    const next = catalog.recommendRecipes(previousRecommendationIds.current ?? restoreLastRecommendations());
+    const ids = next.map(({ id }) => id);
+    previousRecommendationIds.current = ids;
+    setRecommendations(next);
+    try {
+      Taro.setStorageSync(lastRecommendationsKey, ids);
+    } catch {
+      // The last draw is still available in memory for this visit.
+    }
+  }, [catalog]);
+
+  // The first page-show can happen before the catalog finishes loading.
+  useLayoutEffect(drawRecommendations, [drawRecommendations]);
+  useDidShow(() => {
+    setPageVisible(true);
+    drawRecommendations();
+  });
   useDidHide(() => setPageVisible(false));
 
   useEffect(() => {
@@ -145,11 +178,13 @@ export default function CatalogPage() {
                   items={categories} onChange={setCategoryId} />
               </View>
               <View className="catalog-results">
-                <View className="catalog-results-head">
+                <View className={`catalog-results-head${canChangeRecommendations ? ' catalog-results-head--recommendations' : ''}`}>
                   <Text className="catalog-section-title" ariaRole="heading">{sectionTitle}</Text>
-                  <Text className="catalog-count" ariaRole="status">{results.length} 道</Text>
+                  {canChangeRecommendations ? (
+                    <ButtonBase onClick={drawRecommendations}>换一换</ButtonBase>
+                  ) : <Text className="catalog-count" ariaRole="status">{results.length} 道</Text>}
                 </View>
-                <VirtualRecipeList key={`${categoryId}:${keyword}`} label={`${sectionTitle}菜品列表`}
+                <VirtualRecipeList key={`${categoryId}:${keyword}:${showingRecommendations ? recommendations.map(({ id }) => id).join(',') : ''}`} label={`${sectionTitle}菜品列表`}
                   items={results} shopping={hasSelection}
                   renderItem={({ id, name, description, imageUrl, ingredientNames }) => (
                     <RecipeCard

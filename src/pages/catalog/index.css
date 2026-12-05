@@ -100,6 +100,25 @@
   padding: 14PX var(--catalog-gutter) 10PX;
 }
 
+.catalog-results-head--recommendations {
+  align-items: center;
+  padding-block: 6PX;
+}
+
+.catalog-results-head--recommendations .beui-button {
+  flex: none;
+  min-height: 44PX;
+  padding-inline: 10PX;
+  color: var(--beui-accent);
+  font-size: 14PX;
+}
+
+@media (hover: hover) {
+  .catalog-results-head--recommendations .beui-button:hover {
+    background: var(--beui-hover);
+  }
+}
+
 .catalog-section-title {
   font-size: 20PX;
   font-weight: 700;
