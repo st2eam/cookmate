@@ -23,7 +23,7 @@ npm run build:h5
 
 小程序在应用启动时调用 `wx.cloud.init`，环境 ID 来自 `.cloudbase/project.json`。该环境在 CloudBase 控制台显示为 `cookmate`。Cookmate 的 AppID 在 `project.config.json` 中配置。真机云调用要求该 AppID 已开通云开发且关联到此环境。
 
-小程序通过 CloudBase 的 `recipe-data` 云函数读取快照。上游照片和 Cookmate 补充的菜品示意图均由 H5 发布到静态服务端，小程序使用云函数返回的 HTTPS 图片地址。发布新快照时，先发布 H5 图片，再更新云函数。自托管时可在打包云函数前设置 `COOKMATE_RECIPE_MEDIA_BASE_URL` 为站点的 HTTPS 根地址。
+小程序通过 CloudBase 的 `recipe-data` 云函数读取快照。上游照片和 Cookmate 生成的写实配图均由 H5 发布到静态服务端，小程序使用云函数返回的 HTTPS 图片地址。发布新快照时，先发布 H5 图片，再更新云函数。自托管时可在打包云函数前设置 `COOKMATE_RECIPE_MEDIA_BASE_URL` 为站点的 HTTPS 根地址。
 
 重新生成菜谱后，用已登录 CloudBase 的 CLI 构建并更新函数：
 

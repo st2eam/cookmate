@@ -11,7 +11,7 @@ npm --prefix scripts/import-recipes run import
 
 | 文件 | 用途 |
 | --- | --- |
-| `data/recipes/catalog.json` | 首页分类、简介、封面引用、菜名、别名和配料检索词 |
+| `data/recipes/catalog.json` | 首页分类、简介、上游封面引用、菜名、别名和配料检索词 |
 | `data/recipes/shopping.json` | 按菜谱 ID 索引食材和明确关联的原文用量，保留计量基准及配料档案 ID |
 | `data/recipes/recipes.json` | 按 ID 查询菜谱，包含配料、工艺、营养信息和来源 |
 | `data/recipes/ingredients.json` | 按 ID 查询配料档案，包含公开成分和披露状态 |
@@ -25,10 +25,6 @@ H5 构建和微信云函数会从这四个文件生成各自的服务端发布�
 
 H5 发布时将固定上游提交的照片写入服务端静态目录 `recipe-data/v1/media/<commit>/`。构建优先从本地上游 Git 对象读取，缺少检出时从对应提交下载。前端按接口提供的地址加载图片。
 
-没有上游封面的菜谱使用 `data/recipes/illustrations/<菜谱 ID>.webp` 中的 Cookmate 插画。H5 将它们发布到 `recipe-data/v1/illustrations/`，并在详情标注「菜品示意图」。插画不写入原始快照，不算作上游资料，也不进入客户端安装包。两端打包时会检查是否每道菜都有封面。
+每道菜谱使用 `data/recipes/illustrations/<菜谱 ID>.webp` 中的 Cookmate 写实配图作为封面。配图根据菜名、做法版本和主要食材生成。详情页在原封面位置展示生成图并标注「AI 生成示意图」，原文没有封面时将生成图放在详情开头。原始快照继续保留上游封面和出处，其余正文图片沿用上游原图。
 
-菜谱新增或获得上游封面时，更新 [菜品构图](../recipe-illustrations/)；如果不再需要某张插画，同时移除其 WebP。使用本机已安装的 Chromium 系浏览器重新生成插画，无需安装 npm 依赖：
-
-```sh
-node scripts/recipe-illustrations/render.mjs '/path/to/chrome-or-edge'
-```
+新增菜谱时，按菜谱 ID 补充 512 × 512 WebP。两端打包时检查每道菜的封面文件。H5 继续使用 `recipe-data/v1/illustrations/` 发布生成图，供小程序和 H5 按需加载。

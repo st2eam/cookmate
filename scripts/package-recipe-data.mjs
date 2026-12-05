@@ -23,9 +23,11 @@ const details = [...Object.entries(recipes.entries), ...Object.entries(ingredien
 const detailIds = new Set(details.map(([id]) => id));
 const mediaPaths = new Set();
 const mediaRoot = `recipe-data/v1/media/${source.commit}/`;
-const illustrationRoot = 'recipe-data/v1/illustrations/';
-const illustrationSource = 'data/recipes/illustrations';
-const illustrations = new Map();
+// Keep the published path compatible with existing CloudBase snapshots.
+const generatedCoverRoot = 'recipe-data/v1/illustrations/';
+const generatedCoverSource = 'data/recipes/illustrations';
+const generatedCovers = new Map();
+const generatedCoverCaption = 'AI 生成示意图';
 
 function validateImage(image) {
   if (!/^images\/[^/\\]+\.(?:png|jpe?g|webp|gif|avif)$/iu.test(image.path) ||
@@ -39,8 +41,8 @@ function imageUrl(path, prefix) {
   return `${prefix}${encodeURIComponent(path.slice('images/'.length))}`;
 }
 
-function illustrationUrl(id, base, { version }) {
-  return `${base}${illustrationRoot}${id}.webp?v=${version}`;
+function generatedCoverUrl(id, base, { version }) {
+  return `${base}${generatedCoverRoot}${id}.webp?v=${version}`;
 }
 
 function catalogWithImages(base) {
@@ -48,22 +50,33 @@ function catalogWithImages(base) {
     ...catalog,
     recipes: catalog.recipes.map(({ coverPath, ...recipe }) => ({
       ...recipe,
-      imageUrl: coverPath
-        ? imageUrl(coverPath, `${base}${mediaRoot}`)
-        : illustrationUrl(recipe.id, base, illustrations.get(recipe.id)),
+      imageUrl: generatedCoverUrl(recipe.id, base, generatedCovers.get(recipe.id)),
     })),
   };
 }
 
 function withImageUrls(entry, base) {
+  const generatedCover = generatedCovers.get(entry.id);
+
   function withUrl(image) {
     const { path, ...metadata } = image;
     return { ...metadata, url: imageUrl(path, `${base}${mediaRoot}`) };
   }
 
+  function withSectionImageUrl(image) {
+    if (image.path === generatedCover?.sourceCoverPath) {
+      return {
+        url: generatedCoverUrl(entry.id, base, generatedCover),
+        caption: generatedCoverCaption,
+        beforeBlock: image.beforeBlock,
+      };
+    }
+    return withUrl(image);
+  }
+
   const sections = entry.sections.map(({ images, blocks, ...section }) => ({
     ...section,
-    ...(images ? { images: images.map(withUrl) } : {}),
+    ...(images ? { images: images.map(withSectionImageUrl) } : {}),
     blocks: blocks.map((block) => block.type === 'list' ? {
       ...block,
       items: block.items.map(({ images: itemImages, ...item }) => ({
@@ -72,11 +85,10 @@ function withImageUrls(entry, base) {
       })),
     } : block),
   }));
-  const illustration = illustrations.get(entry.id);
-  if (illustration) {
+  if (generatedCover && !generatedCover.sourceCoverPath) {
     sections.unshift({
       kind: 'notes', headings: [], blocks: [],
-      images: [{ url: illustrationUrl(entry.id, base, illustration), caption: '菜品示意图', beforeBlock: 0 }],
+      images: [{ url: generatedCoverUrl(entry.id, base, generatedCover), caption: generatedCoverCaption, beforeBlock: 0 }],
     });
   }
   return { ...entry, sections };
@@ -150,27 +162,29 @@ for (const [, entry] of details) {
     if (targetId && !detailIds.has(targetId)) throw new Error(`Unknown detail target: ${targetId}`);
   }
 }
-const illustrationFiles = new Set(await readdir(illustrationSource).catch((error) => {
+const generatedCoverFiles = new Set(await readdir(generatedCoverSource).catch((error) => {
   if (error.code === 'ENOENT') return [];
   throw error;
 }));
 for (const { id, name, coverPath } of catalog.recipes) {
-  if (coverPath) {
-    if (!recipes.entries[id].sections.some(({ images }) => images?.some(({ path }) => path === coverPath))) {
-      throw new Error(`Catalog cover must belong to its recipe: ${id}`);
-    }
-    continue;
+  if (coverPath && !recipes.entries[id].sections.some(({ images }) => images?.some(({ path }) => path === coverPath))) {
+    throw new Error(`Source cover must belong to its recipe: ${id}`);
   }
   const file = `${id}.webp`;
-  if (!illustrationFiles.delete(file)) throw new Error(`Missing recipe illustration: ${name} (${id})`);
-  const contents = await readFile(join(illustrationSource, file));
+  if (!generatedCoverFiles.delete(file)) throw new Error(`Missing generated recipe cover: ${name} (${id})`);
+  const contents = await readFile(join(generatedCoverSource, file));
   if (contents.length < 16 || contents.toString('ascii', 0, 4) !== 'RIFF' ||
       contents.toString('ascii', 8, 12) !== 'WEBP' || contents.readUInt32LE(4) + 8 !== contents.length) {
-    throw new Error(`Invalid WebP recipe illustration: ${file}`);
+    throw new Error(`Invalid WebP generated recipe cover: ${file}`);
   }
-  illustrations.set(id, { file, contents, version: createHash('sha256').update(contents).digest('hex').slice(0, 16) });
+  generatedCovers.set(id, {
+    file,
+    contents,
+    sourceCoverPath: coverPath,
+    version: createHash('sha256').update(contents).digest('hex').slice(0, 16),
+  });
 }
-if (illustrationFiles.size) throw new Error(`Unused recipe illustrations: ${[...illustrationFiles].join(', ')}`);
+if (generatedCoverFiles.size) throw new Error(`Unused generated recipe covers: ${[...generatedCoverFiles].join(', ')}`);
 for (const uses of Object.values(shopping.entries)) {
   if (uses.some(({ archiveId }) => archiveId && !Object.hasOwn(ingredients.entries, archiveId))) {
     throw new Error('Unknown shopping ingredient archive');
@@ -178,19 +192,19 @@ for (const uses of Object.values(shopping.entries)) {
 }
 
 const serialized = snapshots.map((snapshot) => JSON.stringify(snapshot));
-const assetVersions = JSON.stringify([...illustrations].map(([id, { version }]) => [id, version]));
+const assetVersions = JSON.stringify([...generatedCovers].map(([id, { version }]) => [id, version]));
 const revision = createHash('sha256').update([...serialized, assetVersions].join('\n')).digest('hex').slice(0, 16);
 
 if (target === 'h5') {
   const root = join('dist/h5/recipe-data/v1', revision);
-  const illustrationOutput = join('dist/h5', illustrationRoot);
+  const generatedCoverOutput = join('dist/h5', generatedCoverRoot);
   await Promise.all([
     mkdir(join(root, 'entry'), { recursive: true }),
-    mkdir(illustrationOutput, { recursive: true }),
+    mkdir(generatedCoverOutput, { recursive: true }),
     stageImages(),
   ]);
   await Promise.all([
-    ...[...illustrations.values()].map(({ file, contents }) => writeFile(join(illustrationOutput, file), contents)),
+    ...[...generatedCovers.values()].map(({ file, contents }) => writeFile(join(generatedCoverOutput, file), contents)),
     writeFile(join(root, 'catalog.json'), JSON.stringify(catalogWithImages('./'))),
     writeFile(join(root, 'shopping.json'), serialized[1]),
     ...details.map(([id, entry]) => writeFile(join(root, 'entry', `${id}.json`), JSON.stringify(withImageUrls(entry, './')))),
