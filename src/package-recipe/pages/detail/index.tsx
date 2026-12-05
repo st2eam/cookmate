@@ -39,7 +39,7 @@ function RecipeFigure({ url, caption }: EntryImage) {
       ) : process.env.TARO_ENV === 'h5' ? (
         <img className="detail-image" src={url} alt="" loading="lazy" onError={() => setFailed(true)} />
       ) : (
-        <Image className="detail-image" src={url} mode="widthFix" lazyLoad ariaHidden
+        <Image className="detail-image" src={url} mode="widthFix" lazyLoad webp ariaHidden
           style={{ width: `${imageWidth ?? 1}px`, opacity: imageWidth === undefined ? 0 : 1 }}
           onLoad={({ detail }) => {
             const width = Number(detail.width);

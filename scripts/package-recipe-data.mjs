@@ -1,6 +1,6 @@
 import { execFile, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 
@@ -23,6 +23,9 @@ const details = [...Object.entries(recipes.entries), ...Object.entries(ingredien
 const detailIds = new Set(details.map(([id]) => id));
 const mediaPaths = new Set();
 const mediaRoot = `recipe-data/v1/media/${source.commit}/`;
+const illustrationRoot = 'recipe-data/v1/illustrations/';
+const illustrationSource = 'data/recipes/illustrations';
+const illustrations = new Map();
 
 function validateImage(image) {
   if (!/^images\/[^/\\]+\.(?:png|jpe?g|webp|gif|avif)$/iu.test(image.path) ||
@@ -36,36 +39,47 @@ function imageUrl(path, prefix) {
   return `${prefix}${encodeURIComponent(path.slice('images/'.length))}`;
 }
 
-function catalogWithImages(prefix) {
+function illustrationUrl(id, base, { version }) {
+  return `${base}${illustrationRoot}${id}.webp?v=${version}`;
+}
+
+function catalogWithImages(base) {
   return {
     ...catalog,
     recipes: catalog.recipes.map(({ coverPath, ...recipe }) => ({
       ...recipe,
-      ...(coverPath ? { imageUrl: imageUrl(coverPath, prefix) } : {}),
+      imageUrl: coverPath
+        ? imageUrl(coverPath, `${base}${mediaRoot}`)
+        : illustrationUrl(recipe.id, base, illustrations.get(recipe.id)),
     })),
   };
 }
 
-function withImageUrls(entry, prefix) {
+function withImageUrls(entry, base) {
   function withUrl(image) {
     const { path, ...metadata } = image;
-    return { ...metadata, url: imageUrl(path, prefix) };
+    return { ...metadata, url: imageUrl(path, `${base}${mediaRoot}`) };
   }
 
-  return {
-    ...entry,
-    sections: entry.sections.map(({ images, blocks, ...section }) => ({
-      ...section,
-      ...(images ? { images: images.map(withUrl) } : {}),
-      blocks: blocks.map((block) => block.type === 'list' ? {
-        ...block,
-        items: block.items.map(({ images: itemImages, ...item }) => ({
-          ...item,
-          ...(itemImages ? { images: itemImages.map(withUrl) } : {}),
-        })),
-      } : block),
-    })),
-  };
+  const sections = entry.sections.map(({ images, blocks, ...section }) => ({
+    ...section,
+    ...(images ? { images: images.map(withUrl) } : {}),
+    blocks: blocks.map((block) => block.type === 'list' ? {
+      ...block,
+      items: block.items.map(({ images: itemImages, ...item }) => ({
+        ...item,
+        ...(itemImages ? { images: itemImages.map(withUrl) } : {}),
+      })),
+    } : block),
+  }));
+  const illustration = illustrations.get(entry.id);
+  if (illustration) {
+    sections.unshift({
+      kind: 'notes', headings: [], blocks: [],
+      images: [{ url: illustrationUrl(entry.id, base, illustration), caption: '菜品示意图', beforeBlock: 0 }],
+    });
+  }
+  return { ...entry, sections };
 }
 
 async function stageImages() {
@@ -136,11 +150,27 @@ for (const [, entry] of details) {
     if (targetId && !detailIds.has(targetId)) throw new Error(`Unknown detail target: ${targetId}`);
   }
 }
-for (const { id, coverPath } of catalog.recipes) {
-  if (coverPath && !recipes.entries[id].sections.some(({ images }) => images?.some(({ path }) => path === coverPath))) {
-    throw new Error(`Catalog cover must belong to its recipe: ${id}`);
+const illustrationFiles = new Set(await readdir(illustrationSource).catch((error) => {
+  if (error.code === 'ENOENT') return [];
+  throw error;
+}));
+for (const { id, name, coverPath } of catalog.recipes) {
+  if (coverPath) {
+    if (!recipes.entries[id].sections.some(({ images }) => images?.some(({ path }) => path === coverPath))) {
+      throw new Error(`Catalog cover must belong to its recipe: ${id}`);
+    }
+    continue;
   }
+  const file = `${id}.webp`;
+  if (!illustrationFiles.delete(file)) throw new Error(`Missing recipe illustration: ${name} (${id})`);
+  const contents = await readFile(join(illustrationSource, file));
+  if (contents.length < 16 || contents.toString('ascii', 0, 4) !== 'RIFF' ||
+      contents.toString('ascii', 8, 12) !== 'WEBP' || contents.readUInt32LE(4) + 8 !== contents.length) {
+    throw new Error(`Invalid WebP recipe illustration: ${file}`);
+  }
+  illustrations.set(id, { file, contents, version: createHash('sha256').update(contents).digest('hex').slice(0, 16) });
 }
+if (illustrationFiles.size) throw new Error(`Unused recipe illustrations: ${[...illustrationFiles].join(', ')}`);
 for (const uses of Object.values(shopping.entries)) {
   if (uses.some(({ archiveId }) => archiveId && !Object.hasOwn(ingredients.entries, archiveId))) {
     throw new Error('Unknown shopping ingredient archive');
@@ -148,16 +178,22 @@ for (const uses of Object.values(shopping.entries)) {
 }
 
 const serialized = snapshots.map((snapshot) => JSON.stringify(snapshot));
-const revision = createHash('sha256').update(serialized.join('\n')).digest('hex').slice(0, 16);
+const assetVersions = JSON.stringify([...illustrations].map(([id, { version }]) => [id, version]));
+const revision = createHash('sha256').update([...serialized, assetVersions].join('\n')).digest('hex').slice(0, 16);
 
 if (target === 'h5') {
   const root = join('dist/h5/recipe-data/v1', revision);
-  await mkdir(join(root, 'entry'), { recursive: true });
-  await stageImages();
+  const illustrationOutput = join('dist/h5', illustrationRoot);
   await Promise.all([
-    writeFile(join(root, 'catalog.json'), JSON.stringify(catalogWithImages(`./${mediaRoot}`))),
+    mkdir(join(root, 'entry'), { recursive: true }),
+    mkdir(illustrationOutput, { recursive: true }),
+    stageImages(),
+  ]);
+  await Promise.all([
+    ...[...illustrations.values()].map(({ file, contents }) => writeFile(join(illustrationOutput, file), contents)),
+    writeFile(join(root, 'catalog.json'), JSON.stringify(catalogWithImages('./'))),
     writeFile(join(root, 'shopping.json'), serialized[1]),
-    ...details.map(([id, entry]) => writeFile(join(root, 'entry', `${id}.json`), JSON.stringify(withImageUrls(entry, `./${mediaRoot}`)))),
+    ...details.map(([id, entry]) => writeFile(join(root, 'entry', `${id}.json`), JSON.stringify(withImageUrls(entry, './')))),
   ]);
   await writeFile('dist/h5/recipe-data/v1/current.json', JSON.stringify({ revision }));
 } else {
@@ -167,18 +203,17 @@ if (target === 'h5') {
     throw new Error('COOKMATE_RECIPE_MEDIA_BASE_URL must be a public HTTPS site URL');
   }
   if (!publicSite.pathname.endsWith('/')) publicSite.pathname += '/';
-  const mediaUrl = new URL(mediaRoot, publicSite).href;
 
   await mkdir(root, { recursive: true });
   await Promise.all([
     copyFile('server/recipe-data/index.js', join(root, 'index.js')),
     ...names.map((name, index) => {
       const snapshot = snapshots[index];
-      if (name === 'catalog') return writeFile(join(root, 'catalog.json'), JSON.stringify(catalogWithImages(mediaUrl)));
+      if (name === 'catalog') return writeFile(join(root, 'catalog.json'), JSON.stringify(catalogWithImages(publicSite.href)));
       const content = name === 'shopping' ? serialized[index] : JSON.stringify({
         ...snapshot,
         entries: Object.fromEntries(Object.entries(snapshot.entries).map(([id, entry]) =>
-          [id, withImageUrls(entry, mediaUrl)])),
+          [id, withImageUrls(entry, publicSite.href)])),
       });
       return writeFile(join(root, `${name}.json`), content);
     }),

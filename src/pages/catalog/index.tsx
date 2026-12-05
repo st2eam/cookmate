@@ -42,7 +42,7 @@ const RecipeCard = memo(function RecipeCard({ id, name, description, imageUrl, s
       <ButtonBase variant="row" label={`查看${name}详情`} onClick={() => onDetails(id)}>
         <View className="catalog-card-media" ariaHidden>
           {showImage ? (
-            <Image className="catalog-card-image" src={imageUrl} mode="aspectFill" lazyLoad
+            <Image className="catalog-card-image" src={imageUrl} mode="aspectFill" lazyLoad webp
               onError={() => setFailedImage(imageUrl)} />
           ) : <Image className="catalog-card-placeholder" src={chefHat} mode="aspectFit" />}
         </View>

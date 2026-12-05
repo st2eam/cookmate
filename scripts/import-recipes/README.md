@@ -23,4 +23,12 @@ npm --prefix scripts/import-recipes run import
 
 H5 构建和微信云函数会从这四个文件生成各自的服务端发布产物。更新发布方式见 [项目说明](../../README.md)。
 
-H5 发布时将固定上游提交的图像写入服务端静态目录 `recipe-data/v1/media/<commit>/`。构建优先从本地上游 Git 对象读取，缺少检出时从对应提交下载。前端按详情接口提供的地址加载图片。
+H5 发布时将固定上游提交的照片写入服务端静态目录 `recipe-data/v1/media/<commit>/`。构建优先从本地上游 Git 对象读取，缺少检出时从对应提交下载。前端按接口提供的地址加载图片。
+
+没有上游封面的菜谱使用 `data/recipes/illustrations/<菜谱 ID>.webp` 中的 Cookmate 插画。H5 将它们发布到 `recipe-data/v1/illustrations/`，并在详情标注「菜品示意图」。插画不写入原始快照，不算作上游资料，也不进入客户端安装包。两端打包时会检查是否每道菜都有封面。
+
+菜谱新增或获得上游封面时，更新 [菜品构图](../recipe-illustrations/)；如果不再需要某张插画，同时移除其 WebP。使用本机已安装的 Chromium 系浏览器重新生成插画，无需安装 npm 依赖：
+
+```sh
+node scripts/recipe-illustrations/render.mjs '/path/to/chrome-or-edge'
+```
