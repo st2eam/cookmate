@@ -1,10 +1,11 @@
-import { Image, ScrollView, Text, View } from '@tarojs/components';
+import { Image, ScrollView, Swiper, SwiperItem, Text, View } from '@tarojs/components';
 import Taro, { useRouter } from '@tarojs/taro';
 import { Fragment, useState, type ReactNode } from 'react';
+import BottomSheet from '../../../components/beui/BottomSheet';
 import ButtonBase from '../../../components/beui/ButtonBase';
 import { catalogRoute, openRecipeEntry } from '../../../features/recipes/routes';
 import { useRecipeResource } from '../../../features/recipes/useRecipeResource';
-import type { EntryImage, EntryLink, EntrySection } from '../../entries';
+import type { CookingCardsData, Entry, EntryImage, EntryLink, EntrySection } from '../../entries';
 import './index.css';
 
 function LinkedText({ text, links }: { text: string; links?: EntryLink[] }) {
@@ -98,6 +99,7 @@ function SectionBlocks({ section: { blocks, images } }: { section: EntrySection 
           const depth = item.depth - baseDepth;
           numbers.length = depth + 1;
           numbers[depth] = (numbers[depth] ?? 0) + 1;
+          const amountBasis = item.amountBasis && item.amountBasis !== '工艺用量' ? item.amountBasis : undefined;
           return (
             <View
               className="detail-list-row"
@@ -110,6 +112,9 @@ function SectionBlocks({ section: { blocks, images } }: { section: EntrySection 
                 : <View className="detail-list-dot" ariaHidden />}
               <View className="detail-list-content">
                 <LinkedText {...item} />
+                {item.amount ? <Text className="cooking-ingredient-amount">　{item.amount}</Text> : null}
+                {amountBasis && amountBasis !== items[itemIndex - 1]?.amountBasis
+                  ? <Text className="cooking-ingredient-basis">{amountBasis.replace(/^\d+[.．]\s*/, '')}</Text> : null}
                 <Figures images={item.images} />
               </View>
             </View>
@@ -132,6 +137,145 @@ function SectionBlocks({ section: { blocks, images } }: { section: EntrySection 
   );
 }
 
+function Sections({ sections, hideIngredientHeading = false }: { sections: EntrySection[]; hideIngredientHeading?: boolean }) {
+  return <>{sections.map((section, index) => {
+    const previous = sections[index - 1];
+    const changedAt = section.headings.findIndex((heading, level) => heading !== previous?.headings[level]);
+    const headings = changedAt === -1 ? [] : section.headings.slice(changedAt);
+
+    return (
+      <View className="detail-section" key={index}>
+        {headings.map((heading, level) => hideIngredientHeading && changedAt + level === 0 &&
+          /^(配料|原料)[：:]?$/.test(heading) ? null : (
+          <Text className={`detail-heading${changedAt + level > 0 ? ' detail-heading--nested' : ''}`} ariaRole="heading" key={level}>
+            {heading.replace(/[：:]$/, '')}
+          </Text>
+        ))}
+        <SectionBlocks section={section} />
+      </View>
+    );
+  })}</>;
+}
+
+function RecipeSource({ source }: Pick<Entry, 'source'>) {
+  return (
+    <View className="detail-source">
+      <Text className="detail-heading" ariaRole="heading">来源</Text>
+      <Text className="detail-muted" userSelect>CookLikeHOC · {source.path}</Text>
+    </View>
+  );
+}
+
+function CookingIngredients({ sections, inSheet = false }: { sections: EntrySection[]; inSheet?: boolean }) {
+  if (sections.length) return <Sections sections={sections} hideIngredientHeading={inSheet} />;
+  return (
+    <View className="detail-section">
+      {inSheet ? null : <Text className="detail-heading" ariaRole="heading">配料</Text>}
+      <Text className="detail-muted">来源未公布配料。</Text>
+    </View>
+  );
+}
+
+function CardImage({ url, caption, description, load, cover = false }: EntryImage & { description: string; load: boolean; cover?: boolean }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <View className="cooking-figure">
+      <View className={`cooking-image-frame${cover ? ' cooking-image-frame--cover' : ''}`}>
+        {failed ? (
+          <Text className="detail-muted" ariaRole="status">图片暂时未能加载</Text>
+        ) : load ? (
+          process.env.TARO_ENV === 'h5'
+            ? <img className="cooking-image" src={url} alt={description} draggable={false} onError={() => setFailed(true)} />
+            : <Image className="cooking-image" src={url} mode={cover ? 'aspectFill' : 'aspectFit'} webp
+              ariaLabel={description} onError={() => setFailed(true)} />
+        ) : null}
+      </View>
+      {failed ? null : <Text className="cooking-caption">{caption}</Text>}
+    </View>
+  );
+}
+
+function CardScroll({ active, children }: { active: boolean; children: ReactNode }) {
+  if (process.env.TARO_ENV === 'h5') {
+    return (
+      <div className="cooking-scroll beui-scrollbar" aria-hidden={!active}
+        ref={(node) => { if (node) node.inert = !active; }}>
+        {children}
+      </div>
+    );
+  }
+  return <ScrollView className="cooking-scroll beui-scrollbar" scrollY ariaHidden={!active}>{children}</ScrollView>;
+}
+
+function CookingCards({ entry, data: { cover, steps, ingredientSections } }: { entry: Entry; data: CookingCardsData }) {
+  const [page, setPage] = useState(0);
+  const [panel, setPanel] = useState<'ingredients' | 'details' | null>(null);
+  const ingredients = ingredientSections ?? entry.sections.filter(({ kind }) => kind === 'ingredients');
+  const details = entry.sections.flatMap((section) => {
+    if (section.kind === 'ingredients') return [];
+    const images = section.images?.filter(({ url }) => url !== cover.url);
+    if (section.kind === 'method') {
+      return images?.length ? [{ ...section, blocks: [], images: images.map((image) => ({ ...image, beforeBlock: 0 })) }] : [];
+    }
+    return section.blocks.length || images?.length ? [{ ...section, images }] : [];
+  });
+  const onCover = page === 0;
+  const isLast = page === steps.length;
+
+  return (
+    <>
+      <Swiper className="cooking-swiper" current={page} duration={240}
+        onChange={({ detail }) => setPage(detail.current)}>
+        <SwiperItem>
+          <CardScroll active={onCover}>
+            <CardImage {...cover} description={`${entry.name}成品`} load={page < 2} cover />
+            <View className="detail-title cooking-title" ariaRole="heading">
+              <LinkedText text={entry.name} links={entry.titleLinks} />
+            </View>
+            <CookingIngredients sections={ingredients} />
+          </CardScroll>
+        </SwiperItem>
+        {steps.map(({ image, stage, ...step }, index) => {
+          const number = index + 1;
+          return (
+            <SwiperItem key={image.url}>
+              <CardScroll active={page === number}>
+                <CardImage {...image} load={Math.abs(number - page) <= 1} />
+                <Text className="cooking-step-number" ariaRole="heading">第 {number} 步 / 共 {steps.length} 步</Text>
+                <View className="cooking-step-text">
+                  {stage ? <Text className="cooking-step-stage">{stage}</Text> : null}
+                  <LinkedText {...step} />
+                </View>
+              </CardScroll>
+            </SwiperItem>
+          );
+        })}
+      </Swiper>
+      <View className="cooking-controls">
+        {onCover ? (
+          <ButtonBase variant="ghost" onClick={() => setPanel('details')}>菜谱资料</ButtonBase>
+        ) : (
+          <>
+            <ButtonBase variant="ghost" onClick={() => setPage(page - 1)}>{page === 1 ? '封面' : '上一步'}</ButtonBase>
+            <ButtonBase variant="ghost" onClick={() => setPanel('ingredients')}>配料</ButtonBase>
+          </>
+        )}
+        <ButtonBase variant="solid" onClick={() => setPage(page + 1)} disabled={isLast}>
+          {onCover ? '开始做' : '下一步'}
+        </ButtonBase>
+      </View>
+      <BottomSheet open={panel !== null} title={panel === 'ingredients' ? '配料' : '菜谱资料'}
+        onOpenChange={(open) => { if (!open) setPanel(null); }}>
+        <View className="cooking-sheet-body">
+          {panel === 'ingredients' ? <CookingIngredients sections={ingredients} inSheet /> : (
+            <><Sections sections={details} /><RecipeSource source={entry.source} /></>
+          )}
+        </View>
+      </BottomSheet>
+    </>
+  );
+}
+
 function backToCatalog() {
   void Taro.switchTab({ url: catalogRoute });
 }
@@ -149,42 +293,27 @@ export default function DetailPage() {
   const id = typeof params.id === 'string' ? params.id : '';
   const { result, retry } = useRecipeResource('entry', id);
   const entry = result.status === 'ready' ? result.data : null;
+  const cookingCards = entry?.type === 'recipe' && entry.cookingCards?.steps.length ? entry.cookingCards : undefined;
 
   return (
     <View className="cookmate-surface">
-      <View className="detail">
+      <View className={`detail${cookingCards ? ' detail--cards' : ''}`}>
         {process.env.TARO_ENV === 'h5' && id && (entry || result.status !== 'ready') && (
           <View className="detail-back"><ButtonBase variant="ghost" onClick={returnToPreviousPage}>返回</ButtonBase></View>
         )}
-        {entry ? (
+        {entry && cookingCards ? (
+          <CookingCards key={entry.id} entry={entry} data={cookingCards} />
+        ) : entry ? (
           <>
             <View className="detail-title" ariaRole="heading"><LinkedText text={entry.name} links={entry.titleLinks} /></View>
-            {entry.sections.map((section, index) => {
-              const previous = entry.sections[index - 1];
-              const changedAt = section.headings.findIndex((heading, level) => heading !== previous?.headings[level]);
-              const headings = changedAt === -1 ? [] : section.headings.slice(changedAt);
-
-              return (
-                <View className="detail-section" key={index}>
-                  {headings.map((heading, level) => (
-                    <Text className={`detail-heading${changedAt + level > 0 ? ' detail-heading--nested' : ''}`} ariaRole="heading" key={level}>
-                      {heading.replace(/[：:]$/, '')}
-                    </Text>
-                  ))}
-                  <SectionBlocks section={section} />
-                </View>
-              );
-            })}
+            <Sections sections={entry.sections} />
             {entry.type === 'recipe' && !entry.hasMethod ? (
               <View className="detail-section">
                 <Text className="detail-heading" ariaRole="heading">做法</Text>
                 <Text className="detail-muted">来源未公布制作方法。</Text>
               </View>
             ) : null}
-            <View className="detail-source">
-              <Text className="detail-heading" ariaRole="heading">来源</Text>
-              <Text className="detail-muted" userSelect>CookLikeHOC · {entry.source.path}</Text>
-            </View>
+            <RecipeSource source={entry.source} />
           </>
         ) : id && result.status === 'loading' ? (
           <View className="detail-empty"><Text className="detail-muted" ariaRole="status">正在打开详情…</Text></View>

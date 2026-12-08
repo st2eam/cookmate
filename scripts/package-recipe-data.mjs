@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import { matchesStepManifest, recipeSteps } from './recipe-steps.mjs';
 
 const [target] = process.argv.slice(2);
 if (!['h5', 'cloudbase'].includes(target)) throw new Error('Expected target: h5 or cloudbase');
@@ -28,6 +29,10 @@ const generatedCoverRoot = 'recipe-data/v1/illustrations/';
 const generatedCoverSource = 'data/recipes/illustrations';
 const generatedCovers = new Map();
 const generatedCoverCaption = 'AI 生成示意图';
+const stepImageRoot = 'recipe-data/v1/step-images/';
+const stepImageSource = 'data/recipes/step-images';
+const stepImageManifest = JSON.parse(await readFile(join(stepImageSource, 'manifest.json'), 'utf8'));
+const illustratedRecipes = new Map();
 
 function validateImage(image) {
   if (!/^images\/[^/\\]+\.(?:png|jpe?g|webp|gif|avif)$/iu.test(image.path) ||
@@ -53,6 +58,39 @@ function catalogWithImages(base) {
       imageUrl: generatedCoverUrl(recipe.id, base, generatedCovers.get(recipe.id)),
     })),
   };
+}
+
+function withIngredientAmounts(sections, uses) {
+  const nameKey = (name) => name.normalize('NFKC').split('(', 1)[0].trim();
+  const remainingAmounts = new Set(uses.filter(({ amount, uncertain }) => amount && !uncertain));
+  const ingredientSections = sections.filter(({ kind }) => kind === 'ingredients').map(({ blocks, ...section }) => ({
+    ...section,
+    blocks: blocks.map((block) => block.type !== 'list' ? block : {
+      ...block,
+      items: block.items.map((item) => {
+        const matching = uses.filter((use) => nameKey(use.name) === nameKey(item.text));
+        const use = matching.length === 1 && matching[0];
+        if (!use || !remainingAmounts.delete(use)) return item;
+        return { ...item, amount: use.amount, amountBasis: use.basis };
+      }),
+    }),
+  }));
+  if (remainingAmounts.size) ingredientSections.push({
+    kind: 'ingredients',
+    headings: ['步骤补充用量'],
+    blocks: [{
+      type: 'list',
+      ordered: false,
+      items: [...remainingAmounts].map(({ name, amount, basis, archiveId }) => ({
+        text: name,
+        depth: 0,
+        amount,
+        amountBasis: basis,
+        ...(archiveId ? { links: [{ label: name, targetId: archiveId }] } : {}),
+      })),
+    }],
+  });
+  return ingredientSections;
 }
 
 function withImageUrls(entry, base) {
@@ -91,7 +129,25 @@ function withImageUrls(entry, base) {
       images: [{ url: generatedCoverUrl(entry.id, base, generatedCover), caption: generatedCoverCaption, beforeBlock: 0 }],
     });
   }
-  return { ...entry, sections };
+  const illustrated = illustratedRecipes.get(entry.id);
+  const cookingCards = illustrated && {
+    cover: { url: generatedCoverUrl(entry.id, base, generatedCover), caption: generatedCoverCaption },
+    ingredientSections: withIngredientAmounts(sections, shopping.entries[entry.id]),
+    steps: illustrated.map(({ step, file, version, description }) => ({
+      ...step,
+      image: { url: `${base}${stepImageRoot}${file}?v=${version}`, caption: generatedCoverCaption, description },
+    })),
+  };
+  return { ...entry, sections, ...(cookingCards ? { cookingCards } : {}) };
+}
+
+async function readWebp(directory, file) {
+  const contents = await readFile(join(directory, file));
+  if (contents.length < 16 || contents.toString('ascii', 0, 4) !== 'RIFF' ||
+      contents.toString('ascii', 8, 12) !== 'WEBP' || contents.readUInt32LE(4) + 8 !== contents.length) {
+    throw new Error(`Invalid recipe WebP: ${file}`);
+  }
+  return { file, contents, version: createHash('sha256').update(contents).digest('hex').slice(0, 16) };
 }
 
 async function stageImages() {
@@ -172,19 +228,28 @@ for (const { id, name, coverPath } of catalog.recipes) {
   }
   const file = `${id}.webp`;
   if (!generatedCoverFiles.delete(file)) throw new Error(`Missing generated recipe cover: ${name} (${id})`);
-  const contents = await readFile(join(generatedCoverSource, file));
-  if (contents.length < 16 || contents.toString('ascii', 0, 4) !== 'RIFF' ||
-      contents.toString('ascii', 8, 12) !== 'WEBP' || contents.readUInt32LE(4) + 8 !== contents.length) {
-    throw new Error(`Invalid WebP generated recipe cover: ${file}`);
-  }
   generatedCovers.set(id, {
-    file,
-    contents,
+    ...await readWebp(generatedCoverSource, file),
     sourceCoverPath: coverPath,
-    version: createHash('sha256').update(contents).digest('hex').slice(0, 16),
   });
 }
 if (generatedCoverFiles.size) throw new Error(`Unused generated recipe covers: ${[...generatedCoverFiles].join(', ')}`);
+
+for (const [id, references] of Object.entries(stepImageManifest)) {
+  const recipe = recipes.entries[id];
+  const steps = recipe ? recipeSteps(recipe) : [];
+  if (!recipe?.hasMethod || !matchesStepManifest(steps, references)) {
+    console.warn(`Recipe steps changed, using the original detail layout: ${id}`);
+    continue;
+  }
+  illustratedRecipes.set(id, await Promise.all(steps.map(async (step, index) => {
+    const { description } = references[index];
+    if (typeof description !== 'string' || !description.trim()) throw new Error(`Missing step image description: ${id}`);
+    const asset = await readWebp(stepImageSource, `${id}-${index + 1}.webp`);
+    return { ...asset, step, description };
+  })));
+}
+
 for (const uses of Object.values(shopping.entries)) {
   if (uses.some(({ archiveId }) => archiveId && !Object.hasOwn(ingredients.entries, archiveId))) {
     throw new Error('Unknown shopping ingredient archive');
@@ -193,18 +258,23 @@ for (const uses of Object.values(shopping.entries)) {
 
 const serialized = snapshots.map((snapshot) => JSON.stringify(snapshot));
 const assetVersions = JSON.stringify([...generatedCovers].map(([id, { version }]) => [id, version]));
-const revision = createHash('sha256').update([...serialized, assetVersions].join('\n')).digest('hex').slice(0, 16);
+const stepAssets = [...illustratedRecipes.values()].flat();
+const stepVersions = JSON.stringify(stepAssets.map(({ file, version, description, step }) => [file, version, description, step]));
+const revision = createHash('sha256').update([...serialized, assetVersions, stepVersions].join('\n')).digest('hex').slice(0, 16);
 
 if (target === 'h5') {
   const root = join('dist/h5/recipe-data/v1', revision);
   const generatedCoverOutput = join('dist/h5', generatedCoverRoot);
+  const stepImageOutput = join('dist/h5', stepImageRoot);
   await Promise.all([
     mkdir(join(root, 'entry'), { recursive: true }),
     mkdir(generatedCoverOutput, { recursive: true }),
+    mkdir(stepImageOutput, { recursive: true }),
     stageImages(),
   ]);
   await Promise.all([
     ...[...generatedCovers.values()].map(({ file, contents }) => writeFile(join(generatedCoverOutput, file), contents)),
+    ...stepAssets.map(({ file, contents }) => writeFile(join(stepImageOutput, file), contents)),
     writeFile(join(root, 'catalog.json'), JSON.stringify(catalogWithImages('./'))),
     writeFile(join(root, 'shopping.json'), serialized[1]),
     ...details.map(([id, entry]) => writeFile(join(root, 'entry', `${id}.json`), JSON.stringify(withImageUrls(entry, './')))),

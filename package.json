@@ -9,6 +9,7 @@
     "build:h5": "npm run build:h5:frontend && node scripts/package-recipe-data.mjs h5",
     "build:h5:frontend": "taro build --type h5",
     "build:recipe-function": "node scripts/package-recipe-data.mjs cloudbase",
+    "check:recipe-steps": "node scripts/check-recipe-step-coverage.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
