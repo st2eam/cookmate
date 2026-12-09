@@ -42,8 +42,9 @@ export function Choices({ values, value, onChange }: {
   </View>;
 }
 
-export function Photos({ photos, getUrl, onChange, max = 9 }: {
-  photos: string[]; getUrl: (id: string) => string | undefined; onChange: (ids: string[]) => void; max?: number;
+export function Photos({ photos, getUrl, onChange, onProcessingChange, max = 9 }: {
+  photos: string[]; getUrl: (id: string) => string | undefined; onChange: (ids: string[]) => void;
+  onProcessingChange?: (processing: boolean) => void; max?: number;
 }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -57,12 +58,16 @@ export function Photos({ photos, getUrl, onChange, max = 9 }: {
     </View> : null}
     {photos.length < max ? <ButtonBase disabled={loading} onClick={() => {
       setLoading(true);
+      onProcessingChange?.(true);
       setError('');
       void chooseRecordPhotos(max - photos.length).then((picked) => {
         onChange([...photos, ...picked].slice(0, max));
       }, (reason) => {
         if (!/cancel/i.test(String(reason?.errMsg ?? reason?.message))) setError('没有读取到照片，请换一张重试。');
-      }).finally(() => setLoading(false));
+      }).finally(() => {
+        setLoading(false);
+        onProcessingChange?.(false);
+      });
     }}>{loading ? '正在处理照片…' : max === 1 ? '选择照片' : `添加照片（${photos.length}/${max}）`}</ButtonBase> : null}
     {error ? <Text className="journal-error" ariaRole="status">{error}</Text> : null}
   </View>;

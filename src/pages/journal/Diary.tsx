@@ -1,6 +1,6 @@
 import { Image, Text, Textarea, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import BottomSheet from '../../components/beui/BottomSheet';
 import ButtonBase from '../../components/beui/ButtonBase';
 import SearchInput from '../../components/beui/Input';
@@ -17,10 +17,13 @@ export default function Diary({ journal, externalId, openPlace }: { journal: Jou
   const [album, setAlbum] = useState(false);
   const [albumFilter, setAlbumFilter] = useState('全部');
   const [detail, setDetail] = useState('');
-  const [edit, setEdit] = useState<{ previous?: JournalItem; shared: boolean }>();
+  const [edit, setEdit] = useState<{ previous?: JournalItem; shared: boolean; session: number }>();
   const [draft, setDraft] = useState<JournalValue>(initial);
   const [comment, setComment] = useState('');
   const [busy, setBusy] = useState(false);
+  const nextSession = useRef(0);
+  const photoSession = useRef<{ id: number; pending: boolean } | undefined>(undefined);
+  const [processingPhotos, setProcessingPhotos] = useState(false);
   const [error, setError] = useState('');
   useEffect(() => { if (externalId) { setAlbum(false); setDetail(externalId); } }, [externalId]);
 
@@ -42,10 +45,27 @@ export default function Diary({ journal, externalId, openPlace }: { journal: Jou
 
   function start(previous?: JournalItem) {
     setError('');
-    setEdit({ previous, shared: previous ? isFamily(previous) : false });
+    const session = ++nextSession.current;
+    photoSession.current = { id: session, pending: false };
+    setProcessingPhotos(false);
+    setEdit({ previous, shared: previous ? isFamily(previous) : false, session });
     setDraft(previous ?? initial());
   }
   function patch(change: JournalValue) { setDraft((current) => ({ ...current, ...change })); }
+  function closeEditor() {
+    photoSession.current = undefined;
+    setProcessingPhotos(false);
+    setEdit(undefined);
+  }
+  function setPhotoProcessing(session: number, pending: boolean) {
+    const current = photoSession.current;
+    if (current?.id !== session) return;
+    current.pending = pending;
+    setProcessingPhotos(pending);
+  }
+  function updatePhotos(session: number, photos: string[]) {
+    if (photoSession.current?.id === session) patch({ photos });
+  }
   async function task(work: () => Promise<void>) {
     setBusy(true);
     setError('');
@@ -54,14 +74,14 @@ export default function Diary({ journal, externalId, openPlace }: { journal: Jou
     } finally { setBusy(false); }
   }
   function save() {
-    if (!edit) return;
+    if (!edit || busy || photoSession.current?.id !== edit.session || photoSession.current.pending) return;
     if (!draft.on || !(draft.title?.trim() || draft.body?.trim() || draft.photos?.length)) {
       setError('请选择日期，并写点内容或添加照片。');
       return;
     }
     void task(async () => {
       const saved = await journal.save('diary', draft, { item: edit.previous, shared: edit.shared });
-      setEdit(undefined);
+      closeEditor();
       setDetail(saved.id);
     });
   }
@@ -117,8 +137,8 @@ export default function Diary({ journal, externalId, openPlace }: { journal: Jou
     {(album ? albumItems.length : visible.length) === limit ? <ButtonBase variant="link" onClick={() => setLimit(limit + 20)}>查看更多</ButtonBase> : null}
 
     <BottomSheet title={edit ? edit.previous ? '编辑日记' : '写日记' : active?.title || '日记详情'} open={Boolean(edit || active)}
-      onOpenChange={(open) => { if (!open && !busy) { setEdit(undefined); setDetail(''); setError(''); } }}
-      footer={edit ? <ButtonBase variant="solid" disabled={busy} onClick={save}>保存日记</ButtonBase> : null}>
+      onOpenChange={(open) => { if (!open && !busy) { closeEditor(); setDetail(''); setError(''); } }}
+      footer={edit ? <ButtonBase variant="solid" disabled={busy || processingPhotos} onClick={save}>{processingPhotos ? '照片处理中…' : '保存日记'}</ButtonBase> : null}>
       {edit ? <View className="together-sheet-body">
         {!edit.previous ? <Choices values={['私密', '共享']} value={edit.shared ? '共享' : '私密'} onChange={(value) => {
           if (value === '共享' && !journal.snapshot?.homeId) { setError('请先在「我的 → 家庭」完成配对。'); return; }
@@ -130,7 +150,9 @@ export default function Diary({ journal, externalId, openPlace }: { journal: Jou
           value={draft.body ?? ''} maxlength={3000} onInput={(event) => patch({ body: event.detail.value })} />
         <Text>心情</Text><Choices values={moods} value={draft.mood} onChange={(mood) => patch({ mood: draft.mood === mood ? '' : mood })} />
         <Text>天气</Text><Choices values={weather} value={draft.weather} onChange={(value) => patch({ weather: draft.weather === value ? '' : value })} />
-        <Photos photos={draft.photos ?? []} getUrl={photo} onChange={(photos) => patch({ photos })} />
+        <Photos key={edit.session} photos={draft.photos ?? []} getUrl={photo}
+          onProcessingChange={(pending) => setPhotoProcessing(edit.session, pending)}
+          onChange={(photos) => updatePhotos(edit.session, photos)} />
         {footprints.filter((place) => !edit.shared || isFamily(place)).length ? <View className="journal-field">
           <Text>关联足迹</Text>
           <Choices values={footprints.filter((place) => !edit.shared || isFamily(place)).map((place) =>
