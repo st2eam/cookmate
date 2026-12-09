@@ -290,6 +290,7 @@ if (target === 'h5') {
 
   await mkdir(root, { recursive: true });
   await Promise.all([
+    writeFile(join(root, 'revision.json'), JSON.stringify({ revision })),
     copyFile('server/recipe-data/index.js', join(root, 'index.js')),
     ...names.map((name, index) => {
       const snapshot = snapshots[index];

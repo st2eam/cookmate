@@ -1,5 +1,8 @@
 {
   "envId": "boardgame-doc-d9grqtvf-d296d16de",
   "site": "domestic",
-  "region": "ap-shanghai"
+  "region": "ap-shanghai",
+  "householdEnabled": false,
+  "amapWebKey": "",
+  "amapServiceHost": ""
 }

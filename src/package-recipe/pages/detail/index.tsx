@@ -1,9 +1,12 @@
 import { Image, ScrollView, Swiper, SwiperItem, Text, View } from '@tarojs/components';
-import Taro, { useRouter } from '@tarojs/taro';
+import Taro, { useDidShow, useRouter, useShareAppMessage } from '@tarojs/taro';
 import { Fragment, useState, type ReactNode } from 'react';
 import BottomSheet from '../../../components/beui/BottomSheet';
 import ButtonBase from '../../../components/beui/ButtonBase';
-import { catalogRoute, openRecipeEntry } from '../../../features/recipes/routes';
+import { openRecipeEntry } from '../../../features/recipes/routes';
+import { openCatalog, scheduleRecipe } from '../../../features/recipes/navigation';
+import { webRoot } from '../../../features/together/household';
+import { readLocal } from '../../../features/together/local';
 import { useRecipeResource } from '../../../features/recipes/useRecipeResource';
 import type { CookingCardsData, Entry, EntryImage, EntryLink, EntrySection } from '../../entries';
 import './index.css';
@@ -232,6 +235,10 @@ function CookingCards({ entry, data: { cover, steps, ingredientSections } }: { e
             <View className="detail-title cooking-title" ariaRole="heading">
               <LinkedText text={entry.name} links={entry.titleLinks} />
             </View>
+            <View className="detail-actions">
+              <ButtonBase onClick={() => { void scheduleRecipe(entry); }}>安排这道菜</ButtonBase>
+              <RecipeShare entry={entry} />
+            </View>
             <CookingIngredients sections={ingredients} />
           </CardScroll>
         </SwiperItem>
@@ -276,8 +283,18 @@ function CookingCards({ entry, data: { cover, steps, ingredientSections } }: { e
   );
 }
 
+function RecipeShare({ entry }: { entry: Entry }) {
+  function copyLink() {
+    const data = `${webRoot}#/package-recipe/pages/detail/index?id=${encodeURIComponent(entry.id)}`;
+    void Taro.setClipboardData({ data }).catch(() => {
+      void Taro.showModal({ title: '菜谱链接', content: data, showCancel: false });
+    });
+  }
+  return <ButtonBase variant="link" onClick={copyLink}>复制菜谱链接</ButtonBase>;
+}
+
 function backToCatalog() {
-  void Taro.switchTab({ url: catalogRoute });
+  void openCatalog({});
 }
 
 function returnToPreviousPage() {
@@ -290,22 +307,36 @@ function returnToPreviousPage() {
 
 export default function DetailPage() {
   const { params } = useRouter();
+  const [contrast, setContrast] = useState(() => readLocal().preferences.cookingContrast);
+  useDidShow(() => setContrast(readLocal().preferences.cookingContrast));
   const id = typeof params.id === 'string' ? params.id : '';
   const { result, retry } = useRecipeResource('entry', id);
   const entry = result.status === 'ready' ? result.data : null;
+  const sharePath = `/package-recipe/pages/detail/index?id=${encodeURIComponent(id)}`;
+  useShareAppMessage(() => ({ title: entry?.name ?? 'Cookmate 菜谱', path: sharePath }));
   const cookingCards = entry?.type === 'recipe' && entry.cookingCards?.steps.length ? entry.cookingCards : undefined;
 
   return (
     <View className="cookmate-surface">
-      <View className={`detail${cookingCards ? ' detail--cards' : ''}`}>
+      <View className={`detail${cookingCards ? ' detail--cards' : ''}${contrast ? ' detail--contrast' : ''}`}>
         {process.env.TARO_ENV === 'h5' && id && (entry || result.status !== 'ready') && (
           <View className="detail-back"><ButtonBase variant="ghost" onClick={returnToPreviousPage}>返回</ButtonBase></View>
         )}
+        {result.status === 'ready' && result.offline ? (
+          <View className="detail-offline">
+            <Text ariaRole="status">离线菜谱</Text>
+            <ButtonBase variant="link" onClick={retry}>重新连接</ButtonBase>
+          </View>
+        ) : null}
         {entry && cookingCards ? (
           <CookingCards key={entry.id} entry={entry} data={cookingCards} />
         ) : entry ? (
           <>
             <View className="detail-title" ariaRole="heading"><LinkedText text={entry.name} links={entry.titleLinks} /></View>
+            {entry.type === 'recipe' ? <View className="detail-actions">
+              <ButtonBase onClick={() => { void scheduleRecipe(entry); }}>安排这道菜</ButtonBase>
+              <RecipeShare entry={entry} />
+            </View> : null}
             <Sections sections={entry.sections} />
             {entry.type === 'recipe' && !entry.hasMethod ? (
               <View className="detail-section">

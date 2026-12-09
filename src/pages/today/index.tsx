@@ -4,19 +4,26 @@ import { useEffect, useState } from 'react';
 import BottomSheet from '../../components/beui/BottomSheet';
 import ButtonBase from '../../components/beui/ButtonBase';
 import { activities, dailyActivityIndex, findActivity, invitePath, todayRoute } from '../../features/together/activities';
+import { householdEnabled, sharePlan, useHousehold, type TaskSetup } from '../../features/together/household';
+import { profileRoute } from '../../features/together/sections';
+import { readLocal } from '../../features/together/local';
+import { openCatalog } from '../../features/recipes/navigation';
+import { takeTaskDraft } from '../../features/together/taskDraft';
+import { openRecipeEntry } from '../../features/recipes/routes';
 import { activityScenes } from '../../features/together/activityScenes';
 import {
-  formatDateTime, formatDay, isFuturePlanTime, localDate, newPlan, readPlans, relativePlanDay, savePlan,
+  exportAppointment, formatDateTime, formatDay, isFuturePlanTime, localDate, newPlan, planGroups, planTime, readPlans, relativePlanDay, savePlan, undoCompletion,
   saveSuggestedPlan, type Plan,
 } from '../../features/together/plans';
+import SharedPlans from './SharedPlans';
 import '../together.css';
 import './index.css';
 
-type Panel = 'ideas' | 'edit' | 'plan' | 'invite';
+type Panel = 'ideas' | 'edit' | 'plan' | 'invite' | 'publish';
 type ScheduleError = { field: 'date' | 'time'; message: string };
 const isWeapp = process.env.TARO_ENV === 'weapp';
 
-export default function TodayPage() {
+export default function TodayPage({ embedded = false, focusPlanId }: { embedded?: boolean; focusPlanId?: string } = {}) {
   const { params } = useRouter();
   const incomingActivity = findActivity(params.idea ?? '');
   const [recommendation, setRecommendation] = useState(() => ({
@@ -25,6 +32,9 @@ export default function TodayPage() {
     incoming: Boolean(incomingActivity),
   }));
   const [plans, setPlans] = useState(readPlans);
+  const [preference, setPreference] = useState(() => readLocal().preferences.homeFirst);
+  const [completion, setCompletion] = useState<{ id: string; completedAt: string }>();
+  const [place, setPlace] = useState('');
   const [panel, setPanel] = useState<Panel | null>(null);
   const [active, setActive] = useState<Plan | null>(null);
   const [title, setTitle] = useState('');
@@ -35,20 +45,32 @@ export default function TodayPage() {
   const [invitation, setInvitation] = useState('');
   const [shareFeedback, setShareFeedback] = useState<{ kind: 'copied' } | { kind: 'manual'; text: string } | null>(null);
 
+  const household = useHousehold();
+  const [mode, setMode] = useState<'assigned' | 'together' | 'bounty'>('together');
+  const [review, setReview] = useState(true);
+  const [assignToMe, setAssignToMe] = useState(false);
+  const [bounty, setBounty] = useState('');
+  const [sharing, setSharing] = useState(false);
+  const [planMessage, setPlanMessage] = useState('');
+
   const activity = activities[recommendation.index];
   const today = new Date();
-  const openPlans = plans.filter((plan) => !plan.completedAt);
-  const next = openPlans
-    .filter((plan) => plan.scheduledAt && new Date(plan.scheduledAt).getTime() >= today.getTime())
-    .sort((first, second) => first.scheduledAt!.localeCompare(second.scheduledAt!))[0];
-  const pendingPreview = openPlans.filter((plan) => !plan.scheduledAt).slice(-2).reverse();
+  const groups = planGroups(plans, today.getTime());
+  const openPlans = groups.flatMap((group) => group.plans);
+  const next = groups[1].plans[0];
+  const pendingPreview = [...groups[0].plans, ...groups[2].plans].slice(0, 2);
   const suggestionSaved = openPlans.some((plan) => plan.activityId === activity.id);
 
-  useDidShow(() => {
+  const onShow = () => {
     setPlans(readPlans());
+    setPreference(readLocal().preferences.homeFirst);
+    const draft = takeTaskDraft();
+    if (draft) openEditor({ ...newPlan(draft.title), ...draft });
     const day = localDate();
     setRecommendation((current) => current.day === day ? current : { day, index: dailyActivityIndex(), incoming: false });
-  });
+  };
+  useDidShow(onShow);
+  useEffect(() => { if (embedded) onShow(); }, [embedded]);
 
   useEffect(() => {
     if (process.env.TARO_ENV !== 'h5') return;
@@ -77,6 +99,7 @@ export default function TodayPage() {
   function openEditor(plan: Plan | null) {
     setActive(plan);
     setTitle(plan?.title ?? '');
+    setPlace(plan?.place ?? '');
     setHasSchedule(Boolean(plan?.scheduledAt));
     setDate(plan?.scheduledAt?.slice(0, 10) ?? '');
     setTime(plan?.scheduledAt?.slice(11, 16) ?? '');
@@ -101,7 +124,17 @@ export default function TodayPage() {
     setScheduleError(null);
   }
 
-  function saveEdit() {
+  function openPublisher(plan: Plan) {
+    setActive(plan);
+    setMode('together');
+    setReview(true);
+    setAssignToMe(false);
+    setBounty('');
+    setPlanMessage('');
+    setPanel('publish');
+  }
+
+  function saveEdit(toFamily = false) {
     const name = title.trim();
     if (!name) return;
     let scheduledAt: string | undefined;
@@ -120,9 +153,17 @@ export default function TodayPage() {
         return;
       }
     }
-    const updated = savePlan({ ...(active ?? newPlan(name)), title: name, scheduledAt });
+    const scheduledInstant = scheduledAt && (scheduledAt === active?.scheduledAt
+      ? active.scheduledInstant ?? new Date(scheduledAt).toISOString()
+      : new Date(scheduledAt).toISOString());
+    const plan = { ...(active ?? newPlan(name)), title: name, place: place.trim() || undefined, scheduledAt, scheduledInstant };
+    const updated = savePlan(plan);
     if (!updated) return;
     setPlans(updated);
+    if (toFamily) {
+      openPublisher(plan);
+      return;
+    }
     setPanel(null);
     void Taro.showToast({ title: '计划已保存', icon: 'none' });
   }
@@ -156,21 +197,24 @@ export default function TodayPage() {
   }
 
   function openPlan(plan: Plan) {
+    setPlanMessage('');
     setActive(plan);
     setPanel('plan');
   }
 
   function completePlan(plan: Plan) {
-    const updated = savePlan({ ...plan, completedAt: new Date().toISOString() });
+    const completedAt = new Date().toISOString();
+    const updated = savePlan({ ...plan, completedAt });
     if (!updated) return;
     setPlans(updated);
     setPanel(null);
-    void Taro.showToast({ title: '已存到记录', icon: 'none' });
+    setCompletion({ id: plan.id, completedAt });
   }
 
   const panelTitle = panel === 'ideas' ? '想一起做的事'
     : panel === 'edit' ? (active ? '编辑计划' : '加一件想做的事')
-    : panel === 'plan' ? '查看计划'
+    : panel === 'plan' ? '查看待办'
+    : panel === 'publish' ? '发布家庭待办'
     : '写邀请';
 
   const scheduledAt = next?.scheduledAt;
@@ -227,7 +271,8 @@ export default function TodayPage() {
       </View>
     </View>
   );
-  const planFirst = relativeDay && !recommendation.incoming;
+  const planFirst = !recommendation.incoming &&
+    (preference === 'schedule' || (preference === 'automatic' && Boolean(relativeDay)));
   const scheduleEditor = panel === 'edit' && hasSchedule;
 
   return (
@@ -236,14 +281,24 @@ export default function TodayPage() {
       <View className={`cookmate-surface together-surface today-surface${panel ? ` together-surface--${panel}` : ''}${scheduleEditor ? ' today-surface--schedule' : ''}`}>
         <View className="today-content" ariaHidden={isWeapp && Boolean(panel)}>
           <View className="today-header">
-            <Text className="today-title" ariaRole="heading">今天</Text>
+            <Text className="today-title" ariaRole="heading">{embedded ? '共同待办' : '今天'}</Text>
             <Text className="today-date">{formatDay(today)}</Text>
           </View>
-          {planFirst ? [nextPlan, suggestion] : [suggestion, nextPlan]}
+          {embedded ? nextPlan : planFirst ? [nextPlan, suggestion] : [suggestion, nextPlan]}
+          <SharedPlans {...household} focusId={focusPlanId} />
+          {completion ? (
+            <View className="together-actions">
+              <Text className="together-muted" ariaRole="status">已存到记录</Text>
+              <ButtonBase variant="link" onClick={() => {
+                const updated = undoCompletion(completion.id, completion.completedAt);
+                if (updated) { setPlans(updated); setCompletion(undefined); }
+              }}>撤销</ButtonBase>
+            </View>
+          ) : null}
           <View className="today-list">
             <View className="today-list-header">
               <ButtonBase variant="row" onClick={() => setPanel('ideas')}>
-                <Text className="today-list-title">想一起做的事</Text>
+                <Text className="today-list-title">{embedded ? '本机待办' : '想一起做的事'}</Text>
                 <View className="today-list-meta">
                   {openPlans.length > 0 ? <Text className="together-muted">{openPlans.length} 件</Text> : null}
                   <View className="together-chevron" ariaHidden />
@@ -251,14 +306,14 @@ export default function TodayPage() {
               </ButtonBase>
               <ButtonBase variant="outline" onClick={() => openEditor(null)}>
                 <View className="today-create-icon" ariaHidden />
-                <Text>新建计划</Text>
+                <Text>{embedded ? '新建待办' : '新建计划'}</Text>
               </ButtonBase>
             </View>
             {pendingPreview.map((plan) => (
               <View className="today-list-preview" key={plan.id}>
-                <ButtonBase variant="row" label={`查看计划：${plan.title}，时间待定`} onClick={() => openPlan(plan)}>
+                <ButtonBase variant="row" label={`查看计划：${plan.title}，${plan.scheduledAt ? '待改期' : '时间待定'}`} onClick={() => openPlan(plan)}>
                   <Text className="today-list-preview-title">{plan.title}</Text>
-                  <Text className="today-list-status">待定</Text>
+                  <Text className="today-list-status">{plan.scheduledAt ? '待改期' : '待定'}</Text>
                   <View className="together-chevron" ariaHidden />
                 </ButtonBase>
               </View>
@@ -270,20 +325,32 @@ export default function TodayPage() {
           initialFocus={panel === 'edit' ? '.today-plan-name input' : undefined}
           footer={panel === 'edit' ? (
             <View className="today-editor-save">
-              <ButtonBase variant="solid" disabled={!title.trim()} onClick={saveEdit}>保存计划</ButtonBase>
+              <View className="together-actions">
+                {household.snapshot?.members?.length === 2 ? <ButtonBase disabled={!title.trim()} onClick={() => saveEdit(true)}>
+                  发布给家人
+                </ButtonBase> : null}
+                <ButtonBase variant="solid" disabled={!title.trim()} onClick={() => saveEdit()}>
+                  {embedded ? '保存待办' : '保存计划'}
+                </ButtonBase>
+              </View>
             </View>
           ) : null}>
           {panel === 'ideas' ? (
             <View className="together-sheet-body">
-              {openPlans.length ? openPlans.map((plan) => (
-                <View key={plan.id} className="together-list-row">
-                  <ButtonBase variant="row" onClick={() => openPlan(plan)}>
-                    <View className="today-plan-copy">
-                      <Text>{plan.title}</Text>
-                      <Text className="together-muted">{plan.scheduledAt ? formatDateTime(plan.scheduledAt) : '时间待定'}</Text>
+              {openPlans.length ? groups.filter((group) => group.plans.length).map((group) => (
+                <View key={group.label}>
+                  <Text className="together-muted" ariaRole="heading">{group.label}</Text>
+                  {group.plans.map((plan) => (
+                    <View key={plan.id} className="together-list-row plan-action-row">
+                      <ButtonBase variant="row" onClick={() => openPlan(plan)}>
+                        <View className="today-plan-copy">
+                          <Text>{plan.title}</Text>
+                          {plan.scheduledAt ? <Text className="together-muted">{formatDateTime(plan.scheduledAt)}</Text> : null}
+                        </View>
+                      </ButtonBase>
+                      <ButtonBase variant="ghost" label={`记为做过：${plan.title}`} onClick={() => completePlan(plan)}>完成</ButtonBase>
                     </View>
-                    <View className="together-chevron" ariaHidden />
-                  </ButtonBase>
+                  ))}
                 </View>
               )) : <Text className="together-muted">先记一件想一起做的事，哪天有空再约。</Text>}
               <View className="together-actions">
@@ -348,7 +415,12 @@ export default function TodayPage() {
                       </View>
                     </View>
                   </View>
-                  <View className="today-editor-toggle">
+                  <View className="together-actions">
+                    {[0, 1].map((offset) => {
+                      const quickDate = localDate(new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset));
+                      return <ButtonBase key={offset} variant="outline" pressed={date === quickDate}
+                        onClick={() => updateDate(quickDate)}>{offset ? '明天' : '今天'}</ButtonBase>;
+                    })}
                     <ButtonBase variant="ghost" onClick={removeSchedule}>移除时间</ButtonBase>
                   </View>
                 </View>
@@ -357,7 +429,8 @@ export default function TodayPage() {
                   <ButtonBase variant="outline" onClick={() => setHasSchedule(true)}>添加时间（选填）</ButtonBase>
                 </View>
               )}
-              <Text className="together-muted">计划只保存在当前设备。</Text>
+              <Input className="together-field" ariaLabel="地点（选填）" placeholder="地点（选填）" maxlength={100}
+                value={place} onInput={(event) => setPlace(event.detail.value)} />
             </View>
           ) : null}
 
@@ -367,10 +440,77 @@ export default function TodayPage() {
                 <Text className="today-plan-title">{active.title}</Text>
                 <Text className="together-muted">{active.scheduledAt ? formatDateTime(active.scheduledAt) : '时间待定'}</Text>
               </View>
+              {active.place ? <Text className="together-muted">{active.place}</Text> : null}
+              {active.recipeId ? <View className="together-actions">
+                <ButtonBase onClick={() => { void openRecipeEntry(active.recipeId!); }}>打开菜谱</ButtonBase>
+                <ButtonBase onClick={() => { setPanel(null); void openCatalog({ recipeId: active.recipeId }); }}>加入食材清单</ButtonBase>
+              </View> : null}
+              {active.scheduledAt && Number.isFinite(planTime(active)) ? <ButtonBase variant="link" onClick={() => {
+                void exportAppointment(active).catch(() => Taro.showToast({ title: '未能导出，请重试', icon: 'none' }));
+              }}>{isWeapp ? '复制约定时间和地点' : '导出到日历'}</ButtonBase> : null}
               <View className="together-actions">
                 <ButtonBase onClick={() => openEditor(active)}>{active.scheduledAt ? '编辑或改期' : '定个时间'}</ButtonBase>
                 <ButtonBase variant="solid" onClick={() => completePlan(active)}>记为做过</ButtonBase>
               </View>
+              {household.snapshot?.members?.length === 2 ? <ButtonBase variant="link" disabled={sharing || household.state !== 'ready'}
+                onClick={() => openPublisher(active)}>发布家庭待办</ButtonBase> : householdEnabled ? <ButtonBase variant="link" onClick={() => {
+                setPanel(null); void Taro.switchTab({ url: profileRoute });
+              }}>去「我的」设置家庭</ButtonBase> : null}
+              {planMessage ? <Text className="today-field-error" ariaRole="status">{planMessage}</Text> : null}
+            </View>
+          ) : null}
+
+          {panel === 'publish' && active ? (
+            <View className="together-sheet-body">
+              <Text className="today-plan-title">{active.title}</Text>
+              <View className="together-actions">
+                {(['together', 'assigned', 'bounty'] as const).map((option) => <ButtonBase key={option}
+                  variant={mode === option ? 'solid' : 'outline'} pressed={mode === option} disabled={sharing}
+                  onClick={() => { setMode(option); setPlanMessage(''); }}>
+                  {{ together: '一起完成', assigned: '指定一人', bounty: '积分悬赏' }[option]}
+                </ButtonBase>)}
+              </View>
+              {mode === 'together' ? <Text className="together-muted">两人分别标记做完后，各得 5 积分。</Text> : null}
+              {mode === 'assigned' ? <>
+                <View className="together-actions">
+                  <ButtonBase pressed={!assignToMe} onClick={() => setAssignToMe(false)}>给对方</ButtonBase>
+                  <ButtonBase pressed={assignToMe} onClick={() => setAssignToMe(true)}>我来做</ButtonBase>
+                </View>
+                <View className="together-actions">
+                  <ButtonBase pressed={review} onClick={() => setReview(true)}>另一方确认 · 5 分</ButtonBase>
+                  <ButtonBase pressed={!review} onClick={() => setReview(false)}>自行完成</ButtonBase>
+                </View>
+              </> : null}
+              {mode === 'bounty' ? <>
+                <Input className="together-field" type="number" value={bounty} maxlength={5} ariaLabel="悬赏积分"
+                  placeholder="悬赏积分" onInput={(event) => setBounty(event.detail.value)} />
+                <Text className="together-muted">发布时暂存积分。对方接下并做完后，由你确认，积分随即转给对方。</Text>
+              </> : null}
+              <View className="together-actions">
+                <ButtonBase variant="solid" disabled={sharing || household.state !== 'ready'} onClick={() => {
+                  const actor = household.snapshot?.actor;
+                  const partner = household.snapshot?.members?.find((id) => id !== actor);
+                  if (!actor || !partner) return;
+                  const points = Number(bounty);
+                  if (mode === 'bounty' && (!/^\d+$/.test(bounty) || points < 1 || points > 10000)) {
+                    setPlanMessage('请输入 1 到 10000 的整数积分。');
+                    return;
+                  }
+                  const task: TaskSetup = mode === 'assigned'
+                    ? { mode, assignee: assignToMe ? actor : partner, confirmation: review ? 'review' : 'direct' }
+                    : mode === 'bounty' ? { mode, points } : { mode };
+                  setSharing(true);
+                  setPlanMessage('');
+                  void sharePlan(active, task).then(async (shared) => {
+                    const updated = savePlan({ ...active, sharedPlanId: shared.id });
+                    if (updated) { setPlans(updated); setPanel(null); }
+                    else setPlanMessage('已共享，本机还没更新。可以安全重试。');
+                    await household.refresh();
+                  }).catch((error) => setPlanMessage(error.message)).finally(() => setSharing(false));
+                }}>发布待办</ButtonBase>
+                <ButtonBase variant="ghost" disabled={sharing} onClick={() => { setPlanMessage(''); setPanel('plan'); }}>返回</ButtonBase>
+              </View>
+              {planMessage ? <Text className="today-field-error" ariaRole="status">{planMessage}</Text> : null}
             </View>
           ) : null}
 

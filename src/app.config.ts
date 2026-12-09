@@ -1,5 +1,5 @@
 export default defineAppConfig({
-  pages: ['pages/today/index', 'pages/catalog/index', 'pages/records/index'],
+  pages: ['pages/journal/index', 'pages/home/index', 'pages/profile/index', 'pages/today/index', 'pages/catalog/index', 'pages/records/index'],
   subPackages: [{ root: 'package-recipe', pages: ['pages/detail/index'] }],
   window: {
     navigationBarTitleText: 'Cookmate',
@@ -14,16 +14,16 @@ export default defineAppConfig({
     borderStyle: 'white',
     list: [
       {
-        pagePath: 'pages/today/index', text: '今天',
+        pagePath: 'pages/journal/index', text: '首页',
         iconPath: 'assets/tab-home.png', selectedIconPath: 'assets/tab-home-active.png',
       },
       {
-        pagePath: 'pages/catalog/index', text: '今天吃什么',
-        iconPath: 'assets/tab-chef-hat.png', selectedIconPath: 'assets/tab-chef-hat-active.png',
+        pagePath: 'pages/home/index', text: '家',
+        iconPath: 'assets/tab-household.png', selectedIconPath: 'assets/tab-household-active.png',
       },
       {
-        pagePath: 'pages/records/index', text: '记录',
-        iconPath: 'assets/tab-notes.png', selectedIconPath: 'assets/tab-notes-active.png',
+        pagePath: 'pages/profile/index', text: '我的',
+        iconPath: 'assets/tab-profile.png', selectedIconPath: 'assets/tab-profile-active.png',
       },
     ],
   },

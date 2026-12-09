@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Entry } from '../../package-recipe/entries';
 import type { CatalogData } from './catalog';
+import { readRecipeCache, removeRecipeCache, writeRecipeCache } from './offline';
 import type { ShoppingData } from './shopping';
 
 interface Resources {
@@ -13,7 +14,7 @@ type Resource = keyof Resources;
 type LoadResult<T> =
   | { status: 'loading' }
   | { status: 'error' }
-  | { status: 'ready'; data: T };
+  | { status: 'ready'; data: T; offline?: boolean };
 
 const requests = new Map<string, Promise<unknown>>();
 const dataRoot = './recipe-data/v1';
@@ -59,30 +60,37 @@ async function loadH5(resource: Resource, id: string) {
   const revision = await cached('revision', loadRevision);
   const path = resource === 'entry' ? `entry/${id}` : resource;
   const data = await fetchJson(`${revision}/${path}.json`);
-  if (data !== null) return data;
+  if (data !== null) return { data, revision };
 
   // GitHub Pages can retire an older snapshot while a tab is still open.
   requests.delete('revision');
   const current = await cached('revision', loadRevision);
-  return current === revision ? null : fetchJson(`${current}/${path}.json`);
+  return { data: current === revision ? null : await fetchJson(`${current}/${path}.json`), revision: current };
 }
 
 async function load<K extends Resource>(resource: K, id: string): Promise<Resources[K]> {
   if (resource === 'entry' && !/^[a-z0-9-]+$/.test(id)) return null as Resources[K];
 
   let data: unknown;
+  let revision: string | undefined;
   if (process.env.TARO_ENV === 'weapp') {
     const { result } = await wx.cloud.callFunction({ name: 'recipe-data', data: { resource, id } });
+    revision = result && typeof result === 'object' && 'revision' in result && typeof result.revision === 'string'
+      ? result.revision : undefined;
     data = result && typeof result === 'object' && 'data' in result ? result.data : undefined;
   } else {
-    data = await loadH5(resource, id);
+    ({ data, revision } = await loadH5(resource, id));
   }
 
-  if (resource === 'entry' && data === null) return data as Resources[K];
+  if (resource === 'entry' && data === null) {
+    removeRecipeCache(`${resource}:${id}`);
+    return data as Resources[K];
+  }
   if (!data || typeof data !== 'object') throw new Error('Invalid recipe data response');
   if (resource === 'entry' ? !('id' in data) || data.id !== id : !('schemaVersion' in data) || data.schemaVersion !== 1) {
     throw new Error('Unexpected recipe data response');
   }
+  writeRecipeCache(`${resource}:${id}`, data, revision);
   return data as Resources[K];
 }
 
@@ -96,7 +104,12 @@ export function useRecipeResource<K extends Resource>(resource: K, id = '', enab
     let active = true;
     cached(key, () => load(resource, id)).then(
       (data) => { if (active) setResponse({ key, attempt, result: { status: 'ready', data } }); },
-      () => { if (active) setResponse({ key, attempt, result: { status: 'error' } }); },
+      () => {
+        if (!active) return;
+        const previous = readRecipeCache(key) as Resources[K] | undefined;
+        setResponse({ key, attempt, result: previous === undefined
+          ? { status: 'error' } : { status: 'ready', data: previous, offline: true } });
+      },
     );
     return () => { active = false; };
   }, [resource, id, enabled, key, attempt]);
@@ -104,5 +117,9 @@ export function useRecipeResource<K extends Resource>(resource: K, id = '', enab
   const result: LoadResult<Resources[K]> = enabled && response?.key === key && response.attempt === attempt
     ? response.result
     : { status: 'loading' };
-  return { result, retry: () => setAttempt((previous) => previous + 1) };
+  return { result, retry: () => {
+    requests.delete(key);
+    if (process.env.TARO_ENV === 'h5') requests.delete('revision');
+    setAttempt((previous) => previous + 1);
+  } };
 }

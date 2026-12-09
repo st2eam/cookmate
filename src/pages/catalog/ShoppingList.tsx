@@ -2,6 +2,7 @@ import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 import BottomSheet from '../../components/beui/BottomSheet';
+import { openStockForPurchase } from '../../features/together/household';
 import ButtonBase from '../../components/beui/ButtonBase';
 import { formatIngredientAmount, type getShoppingList } from '../../features/recipes/shopping';
 import { shoppingIngredientLabel } from './shoppingIngredientLabel';
@@ -118,6 +119,9 @@ function ChecklistRow({ ingredient, checked, onToggle, onOpenEntry }: {
           </View>
         ) : null}
       </View>
+      {checked ? <ButtonBase variant="link" label={`将${name}记入库存`} onClick={() => {
+        void openStockForPurchase(name);
+      }}>记入库</ButtonBase> : null}
       <IngredientNotes ingredient={ingredient} />
     </View>
   );

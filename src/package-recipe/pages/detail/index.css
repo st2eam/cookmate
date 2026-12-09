@@ -304,3 +304,40 @@
 .detail-table-cell {
   padding-inline-start: 14px;
 }
+
+.detail--contrast {
+  --beui-foreground: #121812;
+  --beui-muted: #29352b;
+  --beui-border: #657168;
+  --beui-paper: #fffef8;
+  color: var(--beui-foreground);
+  background: var(--beui-paper);
+}
+
+.detail-offline {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  inset-inline-end: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 16px;
+  border-radius: 12px;
+  color: var(--beui-foreground);
+  background: var(--beui-hover);
+  font-size: 28px;
+}
+
+.detail--contrast .cooking-step-text {
+  font-weight: 600;
+  font-size: 44px;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-block: 16px;
+}

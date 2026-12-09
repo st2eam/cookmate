@@ -369,3 +369,11 @@
     gap: 8PX;
   }
 }
+
+.catalog-offline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--beui-muted);
+  font-size: 28px;
+}

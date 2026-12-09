@@ -10,6 +10,7 @@ on:
       - 'config/**'
       - 'data/recipes/**'
       - 'scripts/package-recipe-data.mjs'
+      - 'scripts/package-offline-h5.mjs'
       - 'babel.config.cjs'
       - 'package.json'
       - 'package-lock.json'
@@ -37,7 +38,7 @@ jobs:
         uses: actions/cache/restore@v5
         with:
           path: dist/h5
-          key: h5-frontend-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.github/workflows/deploy-h5.yml', '.cloudbase/project.json', 'src/**', 'config/**', 'babel.config.cjs', 'package.json', 'package-lock.json', 'tsconfig.json') }}
+          key: h5-frontend-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.github/workflows/deploy-h5.yml', '.cloudbase/project.json', 'src/**', 'config/**', 'scripts/package-offline-h5.mjs', 'babel.config.cjs', 'package.json', 'package-lock.json', 'tsconfig.json') }}
       - uses: actions/setup-node@v6
         with:
           node-version: '22'

@@ -154,3 +154,10 @@
   column-gap: 12px;
   row-gap: 10px;
 }
+
+.plan-action-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}

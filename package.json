@@ -2,24 +2,28 @@
   "name": "cookmate",
   "version": "0.1.0",
   "private": true,
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build:weapp": "taro build --type weapp",
     "dev:weapp": "taro build --type weapp --watch",
     "build:h5": "npm run build:h5:frontend && node scripts/package-recipe-data.mjs h5",
-    "build:h5:frontend": "taro build --type h5",
+    "build:h5:frontend": "taro build --type h5 && node scripts/package-offline-h5.mjs",
     "build:recipe-function": "node scripts/package-recipe-data.mjs cloudbase",
     "check:recipe-steps": "node scripts/check-recipe-step-coverage.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@babel/runtime": "^7.28.0",
+    "@cloudbase/js-sdk": "^4.0.0",
     "@tarojs/components": "4.3.3",
     "@tarojs/helper": "4.3.3",
     "@tarojs/react": "4.3.3",
     "@tarojs/runtime": "4.3.3",
     "@tarojs/shared": "4.3.3",
     "@tarojs/taro": "4.3.3",
+    "lunar-typescript": "^1.8.7",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },

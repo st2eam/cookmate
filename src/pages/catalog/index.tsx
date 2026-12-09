@@ -6,6 +6,7 @@ import ButtonBase from '../../components/beui/ButtonBase';
 import Input from '../../components/beui/Input';
 import Tabs from '../../components/beui/Tabs';
 import { createCatalog, type CatalogData } from '../../features/recipes/catalog';
+import { takeCatalogIntent } from '../../features/recipes/navigation';
 import { openRecipeEntry } from '../../features/recipes/routes';
 import { getShoppingList, validShoppingSelection } from '../../features/recipes/shopping';
 import { useRecipeResource } from '../../features/recipes/useRecipeResource';
@@ -72,7 +73,7 @@ const RecipeCard = memo(function RecipeCard({ id, name, description, imageUrl, s
   );
 });
 
-export default function CatalogPage() {
+export default function CatalogPage({ embedded = false } = {}) {
   const [categoryId, setCategoryId] = useState(recommendedCategory);
   const [keyword, setKeyword] = useState('');
   const [recommendations, setRecommendations] = useState<CatalogData['recipes']>([]);
@@ -123,10 +124,22 @@ export default function CatalogPage() {
 
   // The first page-show can happen before the catalog finishes loading.
   useLayoutEffect(drawRecommendations, [drawRecommendations]);
-  useDidShow(() => {
+  const show = () => {
     setPageVisible(true);
+    const intent = takeCatalogIntent();
+    if (intent?.keyword) {
+      setCategoryId('');
+      setKeyword(intent.keyword);
+    }
+    if (intent?.recipeId) {
+      const id = intent.recipeId;
+      setSelected((current) => current.includes(id) ? current : [...current, id]);
+      setSheetOpen(true);
+    }
     drawRecommendations();
-  });
+  };
+  useDidShow(show);
+  useEffect(() => { if (embedded) show(); }, [embedded]);
   useDidHide(() => setPageVisible(false));
 
   useEffect(() => {
@@ -157,10 +170,14 @@ export default function CatalogPage() {
   return (
     <>
       {process.env.TARO_ENV === 'weapp' ? <PageMeta pageStyle="overflow: hidden;" /> : null}
-      <View className="cookmate-surface catalog-page">
+      <View className={`cookmate-surface catalog-page${embedded ? ' catalog-page--embedded' : ''}`}>
         <View className={`catalog${hasSelection ? ' catalog--shopping' : ''}`} ariaHidden={process.env.TARO_ENV === 'weapp' && sheetVisible}>
           <View className="catalog-header">
-            <Text className="catalog-title" ariaRole="heading">今天吃什么</Text>
+            {!embedded ? <Text className="catalog-title" ariaRole="heading">今天吃什么</Text> : null}
+            {catalogResult.status === 'ready' && catalogResult.offline ? <View className="catalog-offline">
+              <Text ariaRole="status">正在使用离线目录</Text>
+              <ButtonBase variant="link" onClick={retryCatalog}>重试</ButtonBase>
+            </View> : null}
             <Input value={keyword} placeholder="搜索菜名或食材" onChange={setKeyword} />
           </View>
 

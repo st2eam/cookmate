@@ -1,0 +1,73 @@
+.studio-shell {
+  min-height: 100%;
+  color: #252b24;
+  background: #f8f7f3;
+}
+
+.studio-frame,
+.studio-body {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1000PX;
+  margin-inline: auto;
+  padding-inline: 30px;
+}
+
+.studio-frame {
+  padding-top: 34px;
+}
+
+.studio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 16px;
+}
+
+.studio-title {
+  font-size: 58px;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+
+.studio-frame .beui-tabs {
+  border-bottom: 1PX solid #d8d8cf;
+}
+
+.studio-body {
+  padding-block: 26px 52px;
+}
+
+.studio-catalog {
+  height: calc(100vh - 244px - 64PX);
+  height: calc(100dvh - 244px - 64PX);
+}
+
+.studio-catalog .catalog-page--embedded {
+  height: 100%;
+}
+
+.studio-shell > .home-content {
+  padding-top: 24px;
+  max-width: 740PX;
+}
+
+.studio-shell > .today-surface .today-content {
+  padding-top: 25px;
+}
+
+.studio-shell > .today-surface .today-title {
+  font-size: 46px;
+}
+
+@media (min-width: 720px) {
+  .studio-frame,
+  .studio-body {
+    padding-inline: 40PX;
+  }
+
+  .studio-catalog {
+    height: calc(100dvh - 190PX);
+  }
+}

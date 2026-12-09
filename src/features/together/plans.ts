@@ -1,4 +1,5 @@
 import Taro from '@tarojs/taro';
+import { newLocalId, readLocal, updateLocal, upsert } from './local';
 
 export interface Plan {
   id: string;
@@ -7,44 +8,34 @@ export interface Plan {
   scheduledAt?: string;
   completedAt?: string;
   note?: string;
+  place?: string;
+  photo?: string;
+  recordPlace?: string;
+  recordOnly?: boolean;
+  recipeId?: string;
+  scheduledInstant?: string;
+  sharedPlanId?: string;
+  taskSource?: 'recipe' | 'chore';
 }
 
-const storageKey = 'cookmate.together.plans.v1';
-
-function storedPlans(): Plan[] {
-  const value: unknown = Taro.getStorageSync(storageKey);
-  if (Array.isArray(value)) return value;
-  // Taro H5 also returns an empty value when accessing or parsing localStorage fails.
-  if (process.env.TARO_ENV === 'h5' && window.localStorage.getItem(storageKey) !== null) {
-    throw new Error('Unreadable plan storage');
-  }
-  return [];
-}
-
-export function readPlans(): Plan[] {
-  try {
-    return storedPlans();
-  } catch {
-    return [];
-  }
+export function readPlans() {
+  return readLocal().plans;
 }
 
 function updatePlans(update: (plans: Plan[]) => Plan[]) {
-  try {
-    const plans = storedPlans();
-    const next = update(plans);
-    if (next !== plans) Taro.setStorageSync(storageKey, next);
-    return next;
-  } catch {
-    void Taro.showToast({ title: '保存失败，请重试', icon: 'none' });
-    return null;
-  }
+  return updateLocal((data) => {
+    const plans = update(data.plans);
+    return plans === data.plans ? data : { ...data, plans };
+  })?.plans ?? null;
 }
 
 export function savePlan(plan: Plan) {
-  return updatePlans((plans) => plans.some(({ id }) => id === plan.id)
-    ? plans.map((item) => item.id === plan.id ? plan : item)
-    : [...plans, plan]);
+  return updatePlans((plans) => upsert(plans, plan));
+}
+
+export function undoCompletion(id: string, completedAt: string) {
+  return updatePlans((plans) => plans.map((plan) =>
+    plan.id === id && plan.completedAt === completedAt ? { ...plan, completedAt: undefined } : plan));
 }
 
 export function saveSuggestedPlan(title: string, activityId: string) {
@@ -54,7 +45,7 @@ export function saveSuggestedPlan(title: string, activityId: string) {
 }
 
 export function newPlan(title: string, activityId?: string): Plan {
-  return { id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, title, activityId };
+  return { id: newLocalId(), title, activityId };
 }
 
 export function localDate(date = new Date()) {
@@ -83,4 +74,59 @@ export function isFuturePlanTime(value: string, now: number) {
   if (!(scheduled.getTime() > now)) return false;
   const clock = [scheduled.getHours(), scheduled.getMinutes()].map((part) => String(part).padStart(2, '0')).join(':');
   return `${localDate(scheduled)}T${clock}` === value;
+}
+
+export function planTime(plan: Pick<Plan, 'scheduledAt' | 'scheduledInstant'>) {
+  return new Date(plan.scheduledInstant ?? plan.scheduledAt ?? '').getTime();
+}
+
+export function planGroups(plans: Plan[], now: number) {
+  const open = plans.filter(({ completedAt, sharedPlanId, recordOnly }) => !completedAt && !sharedPlanId && !recordOnly);
+  const timed = open.filter(({ scheduledAt }) => scheduledAt).sort((a, b) => planTime(a) - planTime(b));
+  return [
+    { label: '待改期', plans: timed.filter((plan) => planTime(plan) < now) },
+    { label: '已排期', plans: timed.filter((plan) => planTime(plan) >= now) },
+    { label: '时间待定', plans: open.filter(({ scheduledAt }) => !scheduledAt).reverse() },
+  ];
+}
+
+export async function exportAppointment(plan: Plan) {
+  if (!plan.scheduledAt) return;
+  if (process.env.TARO_ENV === 'weapp') {
+    await Taro.setClipboardData({ data: [plan.title, formatDateTime(plan.scheduledAt), plan.place].filter(Boolean).join('\n') });
+    return;
+  }
+  const escape = (value: string) => value.replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, '\\n');
+  const instant = (value: number) => new Date(value).toISOString().replace(/[-:]|\.\d{3}/g, '');
+  const start = planTime(plan);
+  const lines = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Cookmate//Plans//ZH', 'BEGIN:VEVENT',
+    `UID:${escape(plan.id)}@cookmate`, `DTSTAMP:${instant(Date.now())}`,
+    `DTSTART:${instant(start)}`, `DTEND:${instant(start + 3600000)}`, `SUMMARY:${escape(plan.title)}`,
+    ...(plan.place ? [`LOCATION:${escape(plan.place)}`] : []),
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT30M', `DESCRIPTION:${escape(plan.title)}`,
+    'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', '',
+  ];
+  const encoder = new TextEncoder();
+  const folded = lines.map((line) => {
+    let output = '';
+    let bytes = 0;
+    for (const character of line) {
+      const size = encoder.encode(character).length;
+      if (bytes + size > 75) {
+        output += '\r\n ';
+        bytes = 1;
+      }
+      output += character;
+      bytes += size;
+    }
+    return output;
+  });
+  const file = new Blob([folded.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(file);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = 'Cookmate.ics';
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
