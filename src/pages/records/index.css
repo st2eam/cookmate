@@ -135,11 +135,6 @@
   border-radius: 50%;
 }
 
-.records-featured-arrow .together-chevron {
-  margin-inline-end: 4px;
-  border-color: currentColor;
-}
-
 .records-month + .records-month {
   margin-block-start: 30px;
 }

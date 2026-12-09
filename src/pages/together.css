@@ -60,16 +60,6 @@
   flex-shrink: 0;
 }
 
-.together-chevron {
-  flex: none;
-  width: 12px;
-  height: 12px;
-  margin-inline-end: 8px;
-  border-top: 2PX solid var(--beui-muted);
-  border-right: 2PX solid var(--beui-muted);
-  transform: rotate(45deg);
-}
-
 .together-sheet-body {
   display: grid;
   gap: 20px;

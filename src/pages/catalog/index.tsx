@@ -2,9 +2,9 @@ import { useReduceMotion } from '../../components/beui/motion';
 import { Image, PageMeta, Text, View } from '@tarojs/components';
 import Taro, { useDidHide, useDidShow } from '@tarojs/taro';
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import chefHat from '../../assets/tab-chef-hat.png';
 import BottomSheet from '../../components/beui/BottomSheet';
 import ButtonBase from '../../components/beui/ButtonBase';
+import Icon from '../../components/beui/Icon';
 import Input from '../../components/beui/Input';
 import Tabs from '../../components/beui/Tabs';
 import { useStudioTheme } from '../../features/journal/model';
@@ -73,7 +73,7 @@ const RecipeCard = memo(function RecipeCard({ id, name, description, imageUrl, s
           {showImage ? (
             <Image className="catalog-card-image" src={imageUrl} mode="aspectFill" lazyLoad webp
               onError={() => setFailedImage(imageUrl)} />
-          ) : <Image className="catalog-card-placeholder" src={chefHat} mode="aspectFit" />}
+          ) : <Icon name="chef-hat" size={26} />}
         </View>
         <View className="catalog-card-copy">
           <Text className="catalog-recipe-name">{name}</Text>
@@ -83,7 +83,9 @@ const RecipeCard = memo(function RecipeCard({ id, name, description, imageUrl, s
       <View className="catalog-card-action">
         <ButtonBase variant="ghost" pressed={selected}
           label={selected ? `从食材清单移除${name}` : `将${name}加入食材清单`} onClick={() => onSelect(id)}>
-          <View className="catalog-card-toggle" ariaHidden />
+          <View className="catalog-card-toggle">
+            <Icon name={selected ? 'check' : 'plus-inverse'} size={16} />
+          </View>
         </ButtonBase>
       </View>
     </View>

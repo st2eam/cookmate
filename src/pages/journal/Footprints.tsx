@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import BottomSheet from '../../components/beui/BottomSheet';
 import ButtonBase from '../../components/beui/ButtonBase';
 import SearchInput from '../../components/beui/Input';
-import markerIcon from '../../assets/tab-household-active.png';
+import markerIcon from '../../assets/icons/map-pin.png';
 import { householdCall } from '../../features/together/household';
 import { isFamily, usePhotoUrls, type Journal, type JournalItem, type JournalValue, type Poi } from '../../features/journal/model';
 import { china, openMapLibrary, type Location, type MapApi, type MapInstance } from '../../features/journal/map';
@@ -46,7 +46,12 @@ function MapCanvas({ pins, center, zoom, open, point }: {
   useEffect(() => {
     if (!map) return;
     const markers = pins.map((pin) => {
-      const marker = new map.api.Marker({ position: [pin.lng, pin.lat], title: pin.title });
+      const icon = document.createElement('img');
+      icon.src = markerIcon;
+      icon.width = 24;
+      icon.height = 24;
+      icon.alt = '';
+      const marker = new map.api.Marker({ position: [pin.lng, pin.lat], title: pin.title, content: icon, anchor: 'bottom-center' });
       marker.on('click', () => handlers.current.open(pin.id));
       return marker;
     });
@@ -56,7 +61,7 @@ function MapCanvas({ pins, center, zoom, open, point }: {
 
   return weapp ? <NativeMap className="journal-map" longitude={center.lng} latitude={center.lat} scale={zoom} onError={() => setProblem('地图加载失败。')}
     markers={pins.map((pin, index) => ({ id: index + 1, longitude: pin.lng, latitude: pin.lat, title: pin.title,
-      iconPath: markerIcon, width: 24, height: 24 }))}
+      iconPath: markerIcon, width: 24, height: 24, anchor: { x: 0.5, y: 1 } }))}
     onMarkerTap={(event) => { const pin = pins[Number(event.detail.markerId) - 1]; if (pin) open(pin.id); }}
     onTap={(event) => {
       if (Number.isFinite(event.detail?.latitude) && Number.isFinite(event.detail?.longitude)) {

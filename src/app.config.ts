@@ -15,15 +15,15 @@ export default defineAppConfig({
     list: [
       {
         pagePath: 'pages/journal/index', text: '首页',
-        iconPath: 'assets/tab-home.png', selectedIconPath: 'assets/tab-home-active.png',
+        iconPath: 'assets/icons/tab-notebook.png', selectedIconPath: 'assets/icons/tab-notebook-active.png',
       },
       {
         pagePath: 'pages/home/index', text: '家',
-        iconPath: 'assets/tab-household.png', selectedIconPath: 'assets/tab-household-active.png',
+        iconPath: 'assets/icons/tab-home-2.png', selectedIconPath: 'assets/icons/tab-home-2-active.png',
       },
       {
         pagePath: 'pages/profile/index', text: '我的',
-        iconPath: 'assets/tab-profile.png', selectedIconPath: 'assets/tab-profile-active.png',
+        iconPath: 'assets/icons/tab-user-circle.png', selectedIconPath: 'assets/icons/tab-user-circle-active.png',
       },
     ],
   },

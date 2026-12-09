@@ -39,6 +39,7 @@ Cookmate 使用 Taro、React 和 TypeScript，从同一套源码构建微信小�
 
 - 新增或调整 UI 时，必须使用 `impeccable` Skill。先阅读其 `SKILL.md`，再按当前任务执行适用的设计、实现与检查流程。
 - UI 组件必须使用 beUI。项目中的 `src/components/beui/` 存放基于 beUI 源码的双端适配，页面按需使用这些组件实现界面与交互。
+- 界面图标统一选用 Tabler Icons 的 Outline 系列。页面通过 `src/components/beui/Icon.tsx` 使用；原生底栏、地图等需要图片路径的组件使用 `src/assets/icons/` 的同源导出。
 - 将 `impeccable` 的设计判断落实到布局、信息层级和交互细节，将 beUI 的组件选型落实到页面代码。交付前核对两项要求的实际应用情况。
 - 避免不必要的辅助标签与说明文字。让布局本身说明内容之间的关系。
 

@@ -108,22 +108,6 @@
   font-weight: 600;
 }
 
-.shopping-chevron {
-  box-sizing: border-box;
-  flex: none;
-  width: 7PX;
-  height: 7PX;
-  margin: -3PX 2PX 0;
-  border: solid var(--beui-accent);
-  border-width: 0 1PX 1PX 0;
-  transform: rotate(45deg);
-}
-
-.shopping-chevron--expanded {
-  margin-top: 3PX;
-  transform: rotate(225deg);
-}
-
 .shopping-dishes {
   margin: 8PX 0 4PX;
   padding: 4PX 10PX;
@@ -226,16 +210,6 @@
 
 .beui-button--checked .shopping-check {
   background: var(--beui-accent);
-}
-
-.beui-button--checked .shopping-check::after {
-  box-sizing: border-box;
-  width: 9PX;
-  height: 5PX;
-  border: solid #fffefa;
-  border-width: 0 0 2PX 2PX;
-  content: '';
-  transform: translateY(-1PX) rotate(-45deg);
 }
 
 .shopping-checklist__item {

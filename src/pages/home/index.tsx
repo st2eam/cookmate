@@ -4,6 +4,7 @@ import Taro, { useDidShow, useRouter, useShareAppMessage } from '@tarojs/taro';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import BottomSheet from '../../components/beui/BottomSheet';
 import ButtonBase from '../../components/beui/ButtonBase';
+import Icon from '../../components/beui/Icon';
 import { openTaskDraft } from '../../features/together/taskDraft';
 import { openCatalog } from '../../features/recipes/navigation';
 import {
@@ -428,7 +429,7 @@ export default function HomePage({ surface = 'home' } = {}) {
         <View className="home-section-nav">
           <View id="home-overview-back">
             <ButtonBase variant="ghost" onClick={() => showHomeView('overview')}>
-              <View className="home-section-nav__back" ariaHidden />
+              <Icon name="chevron-left" size={16} />
               <Text>返回家</Text>
             </ButtonBase>
           </View>

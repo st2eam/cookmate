@@ -2,6 +2,7 @@
 import { Input as TaroInput, Text, View } from '@tarojs/components';
 import { useRef, useState } from 'react';
 import ButtonBase from './ButtonBase';
+import Icon from './Icon';
 
 interface InputProps {
   value: string;
@@ -26,7 +27,7 @@ export default function Input({ value, placeholder, onChange, onCommit }: InputP
 
   return (
     <View className={`beui-field${focused ? ' beui-field--focused' : ''}`}>
-      <View className="beui-field__icon" ariaHidden />
+      <Icon name="search" size={16} />
       {process.env.TARO_ENV === 'h5' ? (
         <input ref={field} className="beui-field__input beui-field__native" type="text" role="searchbox"
           value={composition ?? value} placeholder={placeholder} aria-label={placeholder} autoComplete="off" enterKeyHint="search"

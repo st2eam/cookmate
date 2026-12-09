@@ -4,6 +4,7 @@ import Taro, { useDidShow, useRouter, useShareAppMessage } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
 import BottomSheet from '../../components/beui/BottomSheet';
 import ButtonBase from '../../components/beui/ButtonBase';
+import Icon from '../../components/beui/Icon';
 import { activities, dailyActivityIndex, findActivity, invitePath, todayRoute } from '../../features/together/activities';
 import { householdEnabled, sharePlan, useHousehold, type TaskSetup } from '../../features/together/household';
 import { profileRoute } from '../../features/together/sections';
@@ -242,7 +243,7 @@ export default function TodayPage({ embedded = false, focusPlanId }: { embedded?
             <Text className="today-plan-time">{appointmentTime}</Text>
           </View>
           <Text className="today-plan-title">{next.title}</Text>
-          <View className="together-chevron" ariaHidden />
+          <Icon name="chevron-right" size={16} />
         </ButtonBase>
       </View>
     </View>
@@ -321,11 +322,11 @@ export default function TodayPage({ embedded = false, focusPlanId }: { embedded?
                 <Text className="today-list-title">{embedded ? '本机待办' : '想一起做的事'}</Text>
                 <View className="today-list-meta">
                   {openPlans.length > 0 ? <Text className="together-muted">{openPlans.length} 件</Text> : null}
-                  <View className="together-chevron" ariaHidden />
+                  <Icon name="chevron-right" size={16} />
                 </View>
               </ButtonBase>
               <ButtonBase variant="solid" onClick={() => openEditor(null)}>
-                <View className="today-create-icon" ariaHidden />
+                <Icon name="plus-inverse" size={16} />
                 <Text>{embedded ? '新建待办' : '新建计划'}</Text>
               </ButtonBase>
             </View>
@@ -347,7 +348,7 @@ export default function TodayPage({ embedded = false, focusPlanId }: { embedded?
                 <ButtonBase variant="row" label={`查看计划：${plan.title}，${plan.scheduledAt ? '待改期' : '时间待定'}`} onClick={() => openPlan(plan)}>
                   <Text className="today-list-preview-title">{plan.title}</Text>
                   <Text className="today-list-status">{plan.scheduledAt ? '待改期' : '待定'}</Text>
-                  <View className="together-chevron" ariaHidden />
+                  <Icon name="chevron-right" size={16} />
                 </ButtonBase>
               </View>
             ))}

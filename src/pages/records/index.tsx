@@ -11,6 +11,7 @@ import { chooseRecordPhoto } from '../../features/together/portable';
 import SearchInput from '../../components/beui/Input';
 import BottomSheet from '../../components/beui/BottomSheet';
 import ButtonBase from '../../components/beui/ButtonBase';
+import Icon from '../../components/beui/Icon';
 import { findActivity } from '../../features/together/activities';
 import { activityScenes } from '../../features/together/activityScenes';
 import { localDate, newPlan, readPlans, savePlan, type Plan } from '../../features/together/plans';
@@ -70,7 +71,7 @@ function FeaturedRecord({ plan, onOpen }: { plan: CompletedPlan; onOpen: () => v
             <Text className="records-entry-preview">{plan.note || plan.title}</Text>
             {plan.note ? <Text className="records-meta">{plan.title}</Text> : null}
           </View>
-          <View className="records-featured-arrow" ariaHidden><View className="together-chevron" /></View>
+          <View className="records-featured-arrow" ariaHidden><Icon name="chevron-right-inverse" size={18} /></View>
         </View>
       </ButtonBase>
     </View>
@@ -201,7 +202,7 @@ export default function RecordsPage() {
                                 <Text className="records-entry-preview">{plan.note || plan.title}</Text>
                                 {plan.note ? <Text className="records-meta">{plan.title}</Text> : null}
                               </View>
-                              <View className="together-chevron" ariaHidden />
+                              <Icon name="chevron-right" size={16} />
                             </ButtonBase>
                           </View>
                         );

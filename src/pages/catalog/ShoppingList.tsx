@@ -6,6 +6,7 @@ import SwipeRow from '../../components/beui/SwipeRow';
 import UndoNotice from '../../components/beui/UndoNotice';
 import { openStockForPurchase } from '../../features/together/household';
 import ButtonBase from '../../components/beui/ButtonBase';
+import Icon from '../../components/beui/Icon';
 import { formatIngredientAmount, type getShoppingList } from '../../features/recipes/shopping';
 import { shoppingIngredientLabel } from './shoppingIngredientLabel';
 import './shopping.css';
@@ -113,7 +114,9 @@ function ChecklistRow({ ingredient, checked, onToggle, onOpenEntry }: {
     <View className="shopping-ingredient" ariaRole="listitem">
       <View className="shopping-ingredient__head">
         <ButtonBase variant="row" label={label} pressed={checked} onClick={onToggle}>
-          <View className="shopping-check" ariaHidden />
+          <View className="shopping-check" ariaHidden>
+            {checked ? <Icon name="check-inverse" size={14} /> : null}
+          </View>
           <View className="shopping-checklist__item">
             <Text className="shopping-ingredient__name">{name}</Text>
             {recipeLabel ? <Text className="shopping-ingredient__recipe-label">{recipeLabel}</Text> : null}
@@ -204,7 +207,7 @@ function ShoppingContent({
             ) : null}
             <ButtonBase variant="ghost" expanded={showDishes} label={dishCount} onClick={() => setShowDishes((value) => !value)}>
               <Text>{dishCount}</Text>
-              <View className={`shopping-chevron${showDishes ? ' shopping-chevron--expanded' : ''}`} ariaHidden />
+              <Icon name={showDishes ? 'chevron-up' : 'chevron-down'} size={15} />
             </ButtonBase>
           </View>
           {showDishes ? (
@@ -252,7 +255,7 @@ function ShoppingContent({
                   <View className="shopping-bought-toggle">
                     <ButtonBase variant="row" expanded={showBought} onClick={() => setShowBought((visible) => !visible)}>
                       <Text>已买 · {bought.length} 项</Text>
-                      <View className={`shopping-chevron${showBought ? ' shopping-chevron--expanded' : ''}`} ariaHidden />
+                      <Icon name={showBought ? 'chevron-up' : 'chevron-down'} size={15} />
                     </ButtonBase>
                   </View>
                   {showBought ? <View ariaRole="list" ariaLabel="已买食材">

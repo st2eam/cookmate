@@ -228,27 +228,11 @@ taro-input-core.beui-field__input input {
   color: var(--beui-muted);
 }
 
-.beui-field__icon {
-  position: relative;
-  box-sizing: border-box;
-  flex: 0 0 24px;
-  width: 24px;
-  height: 24px;
-  margin: 0 4px 4px 0;
-  border: 2PX solid var(--beui-muted);
-  border-radius: 50%;
-}
-
-.beui-field__icon::after {
-  position: absolute;
-  right: -8px;
-  bottom: -5px;
-  width: 10px;
-  height: 2PX;
-  border-radius: 2px;
-  background: var(--beui-muted);
-  transform: rotate(45deg);
-  content: '';
+.beui-icon {
+  display: block;
+  flex: none;
+  width: 18PX;
+  height: 18PX;
 }
 
 .beui-tabs {
