@@ -24,7 +24,7 @@ export default function Backup({ snapshot, onRestored }: { snapshot?: Snapshot; 
       if (!/cancel/i.test(reason)) setMessage(reason || '备份操作暂时失败，请重试。');
     } finally { setBusy(false); }
   }
-  return <View className="home-section">
+  return <View className="home-section profile-backup">
     <Text className="home-subtitle" ariaRole="heading">备份与迁移</Text>
     <Choices values={['个人备份', '家庭备份']} value={scope === 'family' ? '家庭备份' : '个人备份'}
       onChange={(mode) => { setScope(mode === '家庭备份' ? 'family' : 'personal'); setVolumes([]); }} />
@@ -34,7 +34,7 @@ export default function Backup({ snapshot, onRestored }: { snapshot?: Snapshot; 
     <Field label="按月备份日记、心情和足迹（可选，例如 2026-12）" value={month} max={7}
       onChange={(value) => { setMonth(value); setVolumes([]); }} />
     <View className="together-actions">
-      <ButtonBase disabled={busy} onClick={() => { void run(async () => {
+      <ButtonBase variant="solid" disabled={busy} onClick={() => { void run(async () => {
         if (month && !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) throw new Error('请输入 YYYY-MM 格式的月份。');
         setVolumes(await prepareVolumes(scope, Boolean(scope === 'family' ? snapshot?.homeId : snapshot?.actor), month));
       }); }}>{busy ? '处理中…' : '生成备份'}</ButtonBase>

@@ -1,9 +1,26 @@
 .today-content {
   box-sizing: border-box;
   width: 100%;
-  max-width: 560PX;
+  max-width: 920PX;
   margin: 0 auto;
-  padding: 68px 48px 64px;
+  padding: 24PX 16PX 44PX;
+}
+
+.today-surface--embedded { min-height: 0; }
+.today-surface--embedded .today-content { max-width: 800PX; }
+.today-overview { display: grid; gap: 20PX; margin-top: 20PX; }
+.today-overview > .today-section,
+.today-priority > .today-section:first-child { margin-top: 0; }
+.today-priority > .today-section + .today-section { margin-top: 18PX; }
+.today-surface--embedded .today-priority { margin-top: 20PX; }
+
+@media (min-width: 760PX) {
+  .today-content { padding-inline: 40PX; }
+  .today-overview--paired {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 32PX;
+  }
 }
 
 .today-header {
@@ -26,13 +43,15 @@
 }
 
 .today-title {
-  font-size: 84px;
+  color: var(--beui-accent);
+  font: 600 38PX/1.15 var(--beui-heading-face);
   letter-spacing: -.03em;
 }
+.today-surface--embedded .today-title { font-size: 28PX; }
 
 .today-date {
   color: var(--beui-muted);
-  font-size: 36px;
+  font-size: 15PX;
   font-variant-numeric: tabular-nums;
 }
 
@@ -41,14 +60,15 @@
 }
 
 .today-section-title {
-  font-size: 44px;
+  color: var(--beui-accent);
+  font: 600 23PX/1.3 var(--beui-heading-face);
 }
 
 .today-recommendation {
   margin-top: 24px;
   padding: 32px 32px 24px;
-  border-radius: 32px;
-  background: #e9ecdf;
+  border-radius: 16PX;
+  background: var(--beui-linen);
 }
 
 .today-recommendation-body {
@@ -63,6 +83,11 @@
   width: 104PX;
   height: 104PX;
   border-radius: 20px;
+}
+
+@media (max-width: 360PX) {
+  .today-recommendation-body { gap: 10PX; }
+  .today-recommendation-image { width: 68PX; height: 68PX; }
 }
 
 @media (min-width: 600px) {
@@ -81,8 +106,13 @@
 }
 
 .today-recommendation-title {
-  font-size: 60px;
+  color: var(--beui-accent);
+  font: 600 26PX/1.25 var(--beui-heading-face);
   text-wrap: balance;
+}
+
+@media (max-width: 360PX) {
+  .today-recommendation-title { font-size: 22PX; }
 }
 
 .today-recommendation-actions {
@@ -101,7 +131,7 @@
 
 .today-recommendation-actions .beui-button {
   padding-inline: 24px;
-  font-size: 36px;
+  font-size: 15PX;
 }
 
 .today-recommendation-actions .beui-button--ghost {
@@ -135,7 +165,7 @@
   padding: 20px 24px;
   border: 1PX solid var(--beui-border);
   border-radius: 26px;
-  background: #f2f1e5;
+  background: var(--beui-paper);
 }
 
 .today-plan-copy {
@@ -223,11 +253,10 @@
   font-size: 32px;
 }
 
-.today-list-header .beui-button--outline {
+.today-list-header .beui-button--solid {
   gap: 12px;
   padding-inline: 20px;
-  color: var(--beui-accent);
-  font-size: 36px;
+  font-size: 15PX;
 }
 
 .today-create-icon {

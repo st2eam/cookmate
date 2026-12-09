@@ -15,8 +15,8 @@
   margin: 0 auto;
   padding: 18px 18px 18px 24px;
   border: 1PX solid var(--beui-border);
-  border-radius: 26px;
-  background: #fffefa;
+  border-radius: 14PX;
+  background: var(--beui-paper);
 }
 
 .shopping-bar__summary {
@@ -30,8 +30,8 @@
 }
 
 .shopping-bar__title {
-  font-size: 32px;
-  font-weight: 680;
+  color: var(--beui-accent);
+  font: 600 17PX/1.25 var(--beui-heading-face);
   line-height: 1.25;
 }
 

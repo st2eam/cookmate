@@ -232,7 +232,7 @@ export default function HomePage({ surface = 'home' } = {}) {
     setMessage('已移入家庭');
   }
 
-  return <View className={`cookmate-surface together-surface studio-shell journal-theme--${theme}${tab === 'catalog' ? ' studio-shell--catalog' : ''}`}>
+  return <View className={`cookmate-surface together-surface studio-shell journal-theme--${theme}${profile ? '' : ' studio-shell--home'}${tab === 'catalog' ? ' studio-shell--catalog' : ''}`}>
     <View className="studio-frame">
       <View className="studio-header">
         <Text className="studio-title" ariaRole="heading">{profile ? '我的' : '家'}</Text>
@@ -243,7 +243,7 @@ export default function HomePage({ surface = 'home' } = {}) {
     </View>
     {tab === 'catalog' ? <View className="studio-catalog"><CatalogPage embedded /></View> : null}
     {tab === 'plans' ? <TodayPage embedded focusPlanId={focus} /> : null}
-    {tab !== 'catalog' && tab !== 'plans' ? <View className="together-content home-content">
+    {tab !== 'catalog' && tab !== 'plans' ? <View className="studio-body home-content">
       {tab === 'profile' ? <ProfileCard snapshot={snapshot} /> : null}
       {(tab === 'rewards' || tab === 'coupons') ? <Rewards view={tab} snapshot={snapshot} focusId={focus} /> : null}
       {hasFamily && ['chores', 'stock'].includes(tab) ? <View className="together-actions">
@@ -253,14 +253,17 @@ export default function HomePage({ surface = 'home' } = {}) {
       {state === 'offline' && (shared || tab === 'family')
         ? <Text className="together-muted" ariaRole="status">目前无法同步家庭，联网后可重试。</Text> : null}
       {tab === 'chores' ? <View className="home-stack">
+        <View className="home-section">
         <View className="home-toolbar">
           <Text className="home-subtitle" ariaRole="heading">从家务建待办</Text>
-          <ButtonBase onClick={() => { setTitle(''); setMessage(''); setPoints('5'); setEditor({ kind: 'template', id: newLocalId() }); }} disabled={busy || (shared && state !== 'ready')}>添加家务</ButtonBase>
+          <ButtonBase variant="solid" onClick={() => { setTitle(''); setMessage(''); setPoints('5'); setEditor({ kind: 'template', id: newLocalId() }); }} disabled={busy || (shared && state !== 'ready')}>添加家务</ButtonBase>
         </View>
         {templates.length ? <View className="home-tiles">{templates.map((template) => <ButtonBase key={template.id}
           disabled={busy || (shared && state !== 'ready')} label={`创建待办：${template.title}`} onClick={() => createChoreTask(template)}>
           {template.title}
-        </ButtonBase>)}</View> : <Text className="together-muted">选一项家务，加入和做饭共用的待办清单。</Text>}
+        </ButtonBase>)}</View> : <Text className="together-muted">添加常做的家务，之后可直接建待办。</Text>}
+        </View>
+        <View className="home-section">
         <Text className="home-subtitle" ariaRole="heading">{showOlderChores ? '最近打卡' : '今天的打卡'}</Text>
         {chores.filter((log) => showOlderChores || localDate(new Date(log.completedAt)) === today).map((log) => (
           <View className={`home-row${focus === log.id ? ' journal-highlight' : ''}`} key={log.id}>
@@ -290,6 +293,7 @@ export default function HomePage({ surface = 'home' } = {}) {
         {chores.some((log) => localDate(new Date(log.completedAt)) !== today) ? (
           <ButtonBase variant="link" onClick={() => setShowOlderChores((value) => !value)}>{showOlderChores ? '只看今天' : '看往期打卡'}</ButtonBase>
         ) : null}
+        </View>
       </View> : null}
       {tab === 'stock' ? <View className="home-stack">
         <View className="home-toolbar">
@@ -327,7 +331,7 @@ export default function HomePage({ surface = 'home' } = {}) {
         <Text className="home-subtitle" ariaRole="heading">家庭共享待启用</Text>
         <Text className="together-muted">可以先在这台设备上使用家务和库存。</Text>
       </View> : null}
-      {tab === 'family' && householdEnabled ? <View className="home-stack">
+      {tab === 'family' && householdEnabled ? <View className="home-stack home-family">
         <View className="home-section">
           <Text className="home-subtitle" ariaRole="heading">网页授权</Text>
           {weapp ? <>
@@ -424,13 +428,16 @@ export default function HomePage({ surface = 'home' } = {}) {
           <Text>{editor.item.title}</Text>
           <Field label="追加奖励分（选填）" value={points} onChange={setPoints} max={3} />
         </> : editor.kind === 'consume' ? <Text className="together-muted">{editor.batch.title} · 剩 {editor.batch.quantity} {editor.batch.unit}</Text> :
-          <Input className="together-field" ariaLabel="名称" maxlength={100} placeholder="名称" value={title}
+          <Input className="together-field" ariaLabel="名称" nativeProps={weapp ? undefined : { 'aria-label': '名称' }}
+            maxlength={100} placeholder="名称" value={title}
             onInput={(event) => setTitle(event.detail.value)} />}
         {editor.kind === 'template' && shared ? <Field label="基础积分" value={points} onChange={setPoints} max={3} /> : null}
-        {editor.kind === 'stock' || editor.kind === 'consume' ? <Input className="together-field" ariaLabel="数量" type="digit" placeholder="数量" value={quantity}
+        {editor.kind === 'stock' || editor.kind === 'consume' ? <Input className="together-field" ariaLabel="数量"
+          nativeProps={weapp ? undefined : { 'aria-label': '数量' }} type="digit" placeholder="数量" value={quantity}
           onInput={(event) => setQuantity(event.detail.value)} /> : null}
         {editor.kind === 'stock' ? <>
-          <Input className="together-field" ariaLabel="单位" placeholder="单位，如盒、瓶、克" maxlength={16} value={unit}
+          <Input className="together-field" ariaLabel="单位" nativeProps={weapp ? undefined : { 'aria-label': '单位' }}
+            placeholder="单位，如盒、瓶、克" maxlength={16} value={unit}
             onInput={(event) => setUnit(event.detail.value)} />
           <DateField label="购买日期" value={purchasedOn} onChange={setPurchasedOn} />
           <DateField label="到期日（选填）" value={expiresOn} onChange={setExpiresOn} optional />

@@ -27,8 +27,8 @@
   max-height: var(--beui-sheet-available, 100vh);
   padding-bottom: env(safe-area-inset-bottom, 0px);
   overflow: hidden;
-  border-radius: 32px 32px 0 0;
-  background: var(--beui-background);
+  border-radius: 16PX 16PX 0 0;
+  background: var(--beui-paper);
   transform: translateX(-50%);
   animation: sheet-enter 260ms cubic-bezier(.32, .72, 0, 1) both;
 }
@@ -47,8 +47,10 @@
 .beui-sheet__title {
   min-width: 0;
   overflow-wrap: anywhere;
-  font-size: 44px;
-  font-weight: 700;
+  color: var(--beui-accent);
+  font-family: var(--beui-heading-face);
+  font-size: 23PX;
+  font-weight: 600;
   line-height: 1.25;
 }
 
@@ -73,6 +75,8 @@
   padding: 20px 34px;
   border-top: 1PX solid var(--beui-border);
 }
+
+.beui-sheet__footer > .beui-button { min-height: 44PX; }
 
 @keyframes sheet-enter {
   from { transform: translate(-50%, 100%); }

@@ -2,6 +2,7 @@ import { Image, Input as Field, PageMeta, Text, Textarea, View } from '@tarojs/c
 import Taro, { useDidShow } from '@tarojs/taro';
 import { useState } from 'react';
 import { openRecipeEntry } from '../../features/recipes/routes';
+import { useStudioTheme } from '../../features/journal/model';
 import { useHousehold } from '../../features/together/household';
 import { openHomeSection } from '../../features/together/sections';
 import { readLocal } from '../../features/together/local';
@@ -76,6 +77,7 @@ function FeaturedRecord({ plan, onOpen }: { plan: CompletedPlan; onOpen: () => v
 }
 
 export default function RecordsPage() {
+  const theme = useStudioTheme();
   const [plans, setPlans] = useState(readPlans);
   const [chores, setChores] = useState(() => readLocal().chores);
   const [query, setQuery] = useState('');
@@ -170,10 +172,12 @@ export default function RecordsPage() {
   return (
     <>
       {isWeapp ? <PageMeta pageStyle={active ? 'overflow: hidden;' : ''} /> : null}
-      <View className={`cookmate-surface together-surface records-surface${editing ? ' records-surface--editing' : ''}`}>
+      <View className={`cookmate-surface together-surface records-surface journal-theme--${theme}${editing ? ' records-surface--editing' : ''}`}>
         <View className="together-content records-content" ariaHidden={isWeapp && Boolean(active)}>
-          <RecordHeading level={1} className="together-heading records-heading">我们的记录</RecordHeading>
-          {completed.length ? <SearchInput value={query} placeholder="搜索活动、备注、地点或日期" onChange={setQuery} /> : null}
+          <View className="records-header">
+            <RecordHeading level={1} className="together-heading records-heading">我们的记录</RecordHeading>
+            {completed.length ? <SearchInput value={query} placeholder="搜索活动、备注、地点或日期" onChange={setQuery} /> : null}
+          </View>
           {latest && (!keyword || months.length) ? (
             <View className={`records-layout${months.length && !keyword ? ' records-layout--with-history' : ''}`}>
               {!keyword ? <FeaturedRecord plan={latest} onOpen={() => setPanel({ id: latest.id, mode: 'view' })} /> : null}

@@ -11,6 +11,7 @@ import { openCatalog } from '../../features/recipes/navigation';
 import { takeTaskDraft } from '../../features/together/taskDraft';
 import { openRecipeEntry } from '../../features/recipes/routes';
 import { activityScenes } from '../../features/together/activityScenes';
+import { useStudioTheme } from '../../features/journal/model';
 import {
   exportAppointment, formatDateTime, formatDay, isFuturePlanTime, localDate, newPlan, planGroups, planTime, readPlans, relativePlanDay, savePlan, undoCompletion,
   saveSuggestedPlan, type Plan,
@@ -24,6 +25,7 @@ type ScheduleError = { field: 'date' | 'time'; message: string };
 const isWeapp = process.env.TARO_ENV === 'weapp';
 
 export default function TodayPage({ embedded = false, focusPlanId }: { embedded?: boolean; focusPlanId?: string } = {}) {
+  const theme = useStudioTheme();
   const { params } = useRouter();
   const incomingActivity = findActivity(params.idea ?? '');
   const [recommendation, setRecommendation] = useState(() => ({
@@ -273,19 +275,28 @@ export default function TodayPage({ embedded = false, focusPlanId }: { embedded?
   );
   const planFirst = !recommendation.incoming &&
     (preference === 'schedule' || (preference === 'automatic' && Boolean(relativeDay)));
+  const hasSharedPlans = Boolean(household.snapshot?.homeId);
+  const hasUnreadNotice = household.snapshot?.items.some((item) => item.kind === 'notice' && !item.read);
+  const priority = nextPlan || hasSharedPlans ? (
+    <View className="today-priority" key="priority">
+      <SharedPlans {...household} focusId={focusPlanId} />
+      {nextPlan}
+    </View>
+  ) : null;
   const scheduleEditor = panel === 'edit' && hasSchedule;
 
   return (
     <>
       {isWeapp ? <PageMeta pageStyle={panel ? 'overflow: hidden;' : ''} /> : null}
-      <View className={`cookmate-surface together-surface today-surface${panel ? ` together-surface--${panel}` : ''}${scheduleEditor ? ' today-surface--schedule' : ''}`}>
+      <View className={`cookmate-surface together-surface today-surface journal-theme--${theme}${embedded ? ' today-surface--embedded' : ''}${panel ? ` together-surface--${panel}` : ''}${scheduleEditor ? ' today-surface--schedule' : ''}`}>
         <View className="today-content" ariaHidden={isWeapp && Boolean(panel)}>
           <View className="today-header">
             <Text className="today-title" ariaRole="heading">{embedded ? '共同待办' : '今天'}</Text>
             <Text className="today-date">{formatDay(today)}</Text>
           </View>
-          {embedded ? nextPlan : planFirst ? [nextPlan, suggestion] : [suggestion, nextPlan]}
-          <SharedPlans {...household} focusId={focusPlanId} />
+          {embedded ? priority : <View className={`today-overview${priority ? ' today-overview--paired' : ''}`}>
+            {planFirst || (hasUnreadNotice && !recommendation.incoming) ? [priority, suggestion] : [suggestion, priority]}
+          </View>}
           {completion ? (
             <View className="together-actions">
               <Text className="together-muted" ariaRole="status">已存到记录</Text>
@@ -304,7 +315,7 @@ export default function TodayPage({ embedded = false, focusPlanId }: { embedded?
                   <View className="together-chevron" ariaHidden />
                 </View>
               </ButtonBase>
-              <ButtonBase variant="outline" onClick={() => openEditor(null)}>
+              <ButtonBase variant="solid" onClick={() => openEditor(null)}>
                 <View className="today-create-icon" ariaHidden />
                 <Text>{embedded ? '新建待办' : '新建计划'}</Text>
               </ButtonBase>

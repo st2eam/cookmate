@@ -11,7 +11,7 @@
 }
 
 .catalog {
-  --catalog-paper: #fffefa;
+  --catalog-paper: var(--beui-paper);
   --catalog-gutter: 12PX;
   --catalog-photo-size: 74PX;
   --catalog-card-gap: 8PX;
@@ -21,20 +21,20 @@
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  max-width: 1000PX;
+  max-width: 1040PX;
   margin: 0 auto;
 }
 
 .catalog-header {
   flex: none;
-  padding: 16PX var(--catalog-gutter) 12PX;
+  padding: 14PX var(--catalog-gutter) 12PX;
 }
 
 .catalog-title {
   display: block;
-  margin-bottom: 10PX;
-  font-size: 26PX;
-  font-weight: 700;
+  margin-bottom: 14PX;
+  color: var(--beui-accent);
+  font: 600 34PX/1.2 var(--beui-heading-face);
   letter-spacing: -.025em;
   line-height: 1.2;
 }
@@ -61,7 +61,7 @@
   flex: 0 0 88PX;
   min-height: 0;
   border-right: 1PX solid var(--beui-border);
-  background: var(--beui-hover);
+  background: var(--beui-linen);
 }
 
 .catalog-categories .beui-tabs__list {
@@ -116,9 +116,8 @@
 }
 
 .catalog-section-title {
-  font-size: 20PX;
-  font-weight: 700;
-  line-height: 1.25;
+  color: var(--beui-accent);
+  font: 600 23PX/1.25 var(--beui-heading-face);
 }
 
 .catalog-count {
@@ -191,6 +190,7 @@
 
 .catalog-card--selected {
   border-color: var(--beui-accent);
+  background: var(--beui-hover);
 }
 
 .catalog-card .beui-button--row {
@@ -320,8 +320,8 @@
 .catalog-state-title {
   max-width: 100%;
   overflow-wrap: anywhere;
-  font-size: 16PX;
-  font-weight: 650;
+  color: var(--beui-accent);
+  font: 600 19PX/1.45 var(--beui-heading-face);
   line-height: 1.45;
 }
 
@@ -345,6 +345,8 @@
   .catalog {
     --catalog-columns: 2;
   }
+
+  .catalog-results--recommendations { --catalog-columns: 3; }
 
   .catalog-categories {
     flex-basis: 144PX;

@@ -100,10 +100,9 @@ export default function Diary({ journal, externalId, openPlace }: { journal: Jou
       }))}
     </View>;
   }
-  return <View className="journal-stack">
+  return <View className="journal-stack journal-editorial">
     <View className="journal-section-head">
-      <View><Text className="journal-heading" ariaRole="heading">{album ? '双人时光' : '日记'}</Text>
-        <Text className="journal-meta">{album ? '按月份保留一起拍过的照片。' : '给自己留一句，也可以写给对方。'}</Text></View>
+      <Text className="journal-heading" ariaRole="heading">{album ? '双人时光' : '日记'}</Text>
       {album ? <ButtonBase onClick={() => { setAlbum(false); setLimit(20); }}>回到日记</ButtonBase> :
         <View className="together-actions">
           <ButtonBase variant="ghost" onClick={() => { setAlbum(true); setLimit(20); }}>相册</ButtonBase>
@@ -117,8 +116,10 @@ export default function Diary({ journal, externalId, openPlace }: { journal: Jou
         {albumGrid(albumItems.filter((item) => item.on?.startsWith(month ?? '')))}
       </View>) : <Text className="journal-meta">发表一篇带照片的共享日记，或记录带合照的足迹，相册就会收录。</Text>}
     </> : <>
-      <SearchInput value={query} onChange={setQuery} placeholder="搜索日记" />
-      <Choices values={['全部', '共享', '私密']} value={filter} onChange={setFilter} />
+      <View className="journal-diary-filters">
+        <SearchInput value={query} onChange={setQuery} placeholder="搜索日记" />
+        <Choices values={['全部', '共享', '私密']} value={filter} onChange={setFilter} />
+      </View>
       {visible.length ? visible.map((item) => <View key={item.id} className="journal-diary-card">
         <ButtonBase variant="row" onClick={() => open(item.id)}>
           <View className="journal-diary-copy">

@@ -87,13 +87,15 @@
   min-height: 88px;
   padding: 16px 22px;
   border: 1PX solid var(--beui-border);
-  border-radius: 22px;
-  background: #fffefa;
+  border-radius: var(--beui-radius);
+  background: var(--beui-paper);
   color: var(--beui-foreground);
+  caret-color: var(--beui-accent);
   font: inherit;
 }
 
-.together-field:focus-within {
+.together-field:focus-within,
+.together-field:focus {
   border-color: var(--beui-ring);
 }
 
@@ -140,7 +142,7 @@
   gap: 12px;
   margin-top: 30px;
   padding: 35px 30px;
-  border-radius: 24px;
+  border-radius: var(--beui-radius);
   background: var(--beui-hover);
 }
 

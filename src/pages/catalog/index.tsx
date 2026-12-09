@@ -5,6 +5,7 @@ import chefHat from '../../assets/tab-chef-hat.png';
 import ButtonBase from '../../components/beui/ButtonBase';
 import Input from '../../components/beui/Input';
 import Tabs from '../../components/beui/Tabs';
+import { useStudioTheme } from '../../features/journal/model';
 import { createCatalog, type CatalogData } from '../../features/recipes/catalog';
 import { takeCatalogIntent } from '../../features/recipes/navigation';
 import { openRecipeEntry } from '../../features/recipes/routes';
@@ -74,6 +75,7 @@ const RecipeCard = memo(function RecipeCard({ id, name, description, imageUrl, s
 });
 
 export default function CatalogPage({ embedded = false } = {}) {
+  const theme = useStudioTheme();
   const [categoryId, setCategoryId] = useState(recommendedCategory);
   const [keyword, setKeyword] = useState('');
   const [recommendations, setRecommendations] = useState<CatalogData['recipes']>([]);
@@ -170,7 +172,7 @@ export default function CatalogPage({ embedded = false } = {}) {
   return (
     <>
       {process.env.TARO_ENV === 'weapp' ? <PageMeta pageStyle="overflow: hidden;" /> : null}
-      <View className={`cookmate-surface catalog-page${embedded ? ' catalog-page--embedded' : ''}`}>
+      <View className={`cookmate-surface catalog-page journal-theme--${theme}${embedded ? ' catalog-page--embedded' : ''}`}>
         <View className={`catalog${hasSelection ? ' catalog--shopping' : ''}`} ariaHidden={process.env.TARO_ENV === 'weapp' && sheetVisible}>
           <View className="catalog-header">
             {!embedded ? <Text className="catalog-title" ariaRole="heading">今天吃什么</Text> : null}
@@ -194,7 +196,7 @@ export default function CatalogPage({ embedded = false } = {}) {
                 <Tabs orientation="vertical" label="菜谱分类" value={categoryId}
                   items={categories} onChange={setCategoryId} />
               </View>
-              <View className="catalog-results">
+              <View className={`catalog-results${showingRecommendations ? ' catalog-results--recommendations' : ''}`}>
                 <View className={`catalog-results-head${canChangeRecommendations ? ' catalog-results-head--recommendations' : ''}`}>
                   <Text className="catalog-section-title" ariaRole="heading">{sectionTitle}</Text>
                   {canChangeRecommendations ? (

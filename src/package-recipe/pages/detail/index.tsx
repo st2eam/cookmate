@@ -4,6 +4,7 @@ import { Fragment, useState, type ReactNode } from 'react';
 import BottomSheet from '../../../components/beui/BottomSheet';
 import ButtonBase from '../../../components/beui/ButtonBase';
 import { openRecipeEntry } from '../../../features/recipes/routes';
+import { useStudioTheme } from '../../../features/journal/model';
 import { openCatalog, scheduleRecipe } from '../../../features/recipes/navigation';
 import { webRoot } from '../../../features/together/household';
 import { readLocal } from '../../../features/together/local';
@@ -231,15 +232,19 @@ function CookingCards({ entry, data: { cover, steps, ingredientSections } }: { e
         onChange={({ detail }) => setPage(detail.current)}>
         <SwiperItem>
           <CardScroll active={onCover}>
-            <CardImage {...cover} description={`${entry.name}成品`} load={page < 2} cover />
-            <View className="detail-title cooking-title" ariaRole="heading">
-              <LinkedText text={entry.name} links={entry.titleLinks} />
+            <View className="cooking-spread">
+              <CardImage {...cover} description={`${entry.name}成品`} load={page < 2} cover />
+              <View className="cooking-intro">
+                <View className="detail-title cooking-title" ariaRole="heading">
+                  <LinkedText text={entry.name} links={entry.titleLinks} />
+                </View>
+                <View className="detail-actions">
+                  <ButtonBase onClick={() => { void scheduleRecipe(entry); }}>安排这道菜</ButtonBase>
+                  <RecipeShare entry={entry} />
+                </View>
+                <CookingIngredients sections={ingredients} />
+              </View>
             </View>
-            <View className="detail-actions">
-              <ButtonBase onClick={() => { void scheduleRecipe(entry); }}>安排这道菜</ButtonBase>
-              <RecipeShare entry={entry} />
-            </View>
-            <CookingIngredients sections={ingredients} />
           </CardScroll>
         </SwiperItem>
         {steps.map(({ image, stage, ...step }, index) => {
@@ -247,11 +252,15 @@ function CookingCards({ entry, data: { cover, steps, ingredientSections } }: { e
           return (
             <SwiperItem key={image.url}>
               <CardScroll active={page === number}>
-                <CardImage {...image} load={Math.abs(number - page) <= 1} />
-                <Text className="cooking-step-number" ariaRole="heading">第 {number} 步 / 共 {steps.length} 步</Text>
-                <View className="cooking-step-text">
-                  {stage ? <Text className="cooking-step-stage">{stage}</Text> : null}
-                  <LinkedText {...step} />
+                <View className="cooking-spread">
+                  <CardImage {...image} load={Math.abs(number - page) <= 1} />
+                  <View className="cooking-intro">
+                    <Text className="cooking-step-number" ariaRole="heading">第 {number} 步 / 共 {steps.length} 步</Text>
+                    <View className="cooking-step-text">
+                      {stage ? <Text className="cooking-step-stage">{stage}</Text> : null}
+                      <LinkedText {...step} />
+                    </View>
+                  </View>
                 </View>
               </CardScroll>
             </SwiperItem>
@@ -306,6 +315,7 @@ function returnToPreviousPage() {
 }
 
 export default function DetailPage() {
+  const theme = useStudioTheme();
   const { params } = useRouter();
   const [contrast, setContrast] = useState(() => readLocal().preferences.cookingContrast);
   useDidShow(() => setContrast(readLocal().preferences.cookingContrast));
@@ -317,7 +327,7 @@ export default function DetailPage() {
   const cookingCards = entry?.type === 'recipe' && entry.cookingCards?.steps.length ? entry.cookingCards : undefined;
 
   return (
-    <View className="cookmate-surface">
+    <View className={`cookmate-surface journal-theme--${theme}`}>
       <View className={`detail${cookingCards ? ' detail--cards' : ''}${contrast ? ' detail--contrast' : ''}`}>
         {process.env.TARO_ENV === 'h5' && id && (entry || result.status !== 'ready') && (
           <View className="detail-back"><ButtonBase variant="ghost" onClick={returnToPreviousPage}>返回</ButtonBase></View>

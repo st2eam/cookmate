@@ -19,7 +19,8 @@ export default function Settings({ snapshot }: { snapshot?: Snapshot }) {
     if (next) setPreferences(next.preferences);
   }
 
-  return <View className="home-stack">
+  return <View className="home-stack home-settings">
+    <Backup snapshot={snapshot} onRestored={() => setPreferences(readLocal().preferences)} />
     <View className="home-section">
       <Text className="home-subtitle" ariaRole="heading">显示偏好</Text>
       <Text className="together-muted">今天先显示</Text>
@@ -31,9 +32,6 @@ export default function Settings({ snapshot }: { snapshot?: Snapshot }) {
         onClick={() => change({ cookingContrast: !preferences.cookingContrast })}>
         高对比阅读 · {preferences.cookingContrast ? '已开启' : '已关闭'}
       </ButtonBase>
-    </View>
-    <View className="home-section">
-      <Backup snapshot={snapshot} onRestored={() => setPreferences(readLocal().preferences)} />
     </View>
     <View className="home-section">
       <Text className="home-subtitle" ariaRole="heading">跨平台访问</Text>

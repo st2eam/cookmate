@@ -1,64 +1,84 @@
 .studio-shell {
   min-height: 100%;
-  color: #252b24;
-  background: #f8f7f3;
+  color: var(--beui-foreground);
+  background: var(--beui-background);
 }
 
 .studio-frame,
 .studio-body {
   box-sizing: border-box;
   width: 100%;
-  max-width: 1000PX;
+  max-width: 1120PX;
   margin-inline: auto;
-  padding-inline: 30px;
+  padding-inline: 16PX;
 }
 
 .studio-frame {
-  padding-top: 34px;
+  padding-top: 18PX;
 }
 
 .studio-header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding-bottom: 16px;
+  padding-bottom: 6PX;
 }
 
 .studio-title {
-  font-size: 58px;
-  font-weight: 750;
-  line-height: 1.15;
+  color: var(--beui-accent);
+  font: 600 34PX/1.15 var(--beui-heading-face);
   letter-spacing: -.03em;
 }
 
 .studio-frame .beui-tabs {
-  border-bottom: 1PX solid #d8d8cf;
+  border-bottom: 1PX solid var(--beui-border);
 }
+
+.studio-frame .beui-button--tab {
+  min-width: 44PX;
+  min-height: 44PX;
+  padding-inline: 12PX;
+  font-size: 15PX;
+}
+
+.studio-frame .beui-button--tab::before { inset-inline: 12PX; height: 2PX; }
 
 .studio-body {
   padding-block: 26px 52px;
 }
 
 .studio-catalog {
-  height: calc(100vh - 244px - 64PX);
-  height: calc(100dvh - 244px - 64PX);
+  flex: 1 1 0;
+  min-height: 0;
 }
+
+.studio-shell--catalog {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: calc(100vh - 54PX);
+  height: calc(100dvh - 54PX - env(safe-area-inset-bottom, 0px));
+}
+
+.studio-shell--catalog .studio-frame { flex: none; }
 
 .studio-catalog .catalog-page--embedded {
   height: 100%;
 }
 
 .studio-shell > .home-content {
-  padding-top: 24px;
-  max-width: 740PX;
+  max-width: 920PX;
 }
 
-.studio-shell > .today-surface .today-content {
-  padding-top: 25px;
-}
-
-.studio-shell > .today-surface .today-title {
-  font-size: 46px;
+@media (max-width: 719PX) {
+  .studio-shell--home .studio-frame { padding-inline: 12PX; }
+  .studio-shell--home .studio-frame .beui-tabs__list { gap: 0; }
+  .studio-shell--home .studio-frame .beui-button--tab {
+    min-width: 36PX;
+    padding-inline: 4PX;
+    font-size: 14PX;
+  }
+  .studio-shell--home .studio-frame .beui-button--tab::before { inset-inline: 4PX; }
 }
 
 @media (min-width: 720px) {
@@ -67,7 +87,14 @@
     padding-inline: 40PX;
   }
 
-  .studio-catalog {
-    height: calc(100dvh - 190PX);
+  .studio-shell:not(.journal-app) .studio-frame {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24PX;
+    padding-top: 28PX;
   }
+
+  .studio-shell:not(.journal-app) .studio-frame .beui-tabs { width: auto; min-width: 0; }
+  .studio-title { font-size: 44PX; }
 }

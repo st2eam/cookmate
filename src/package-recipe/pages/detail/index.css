@@ -1,10 +1,10 @@
 .detail {
   box-sizing: border-box;
   width: 100%;
-  max-width: 640PX;
+  max-width: 720PX;
   margin: 0 auto;
   padding: 40px 40px 80px;
-  font-size: 38px;
+  font-size: max(16PX, 37px);
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
@@ -16,9 +16,8 @@
 .detail-title {
   display: block;
   padding-bottom: 6px;
-  font-size: 64px;
-  font-weight: 700;
-  line-height: 1.22;
+  color: var(--beui-accent);
+  font: 600 clamp(30PX, 5vw, 50PX)/1.2 var(--beui-heading-face);
 }
 
 .detail-section {
@@ -30,9 +29,8 @@
 .detail-heading {
   display: block;
   margin-bottom: 16px;
-  font-size: 44px;
-  font-weight: 650;
-  line-height: 1.3;
+  color: var(--beui-accent);
+  font: 600 22PX/1.3 var(--beui-heading-face);
 }
 
 .detail-heading--nested {
@@ -142,8 +140,8 @@
 .detail-source {
   margin-top: 52px;
   padding: 24px 28px;
-  border-radius: 22px;
-  background: var(--beui-hover);
+  border-radius: var(--beui-radius);
+  background: var(--beui-linen);
 }
 
 .detail-source .detail-heading {
@@ -173,6 +171,7 @@
   flex-direction: column;
   height: 100vh;
   height: 100dvh;
+  max-width: 1040PX;
   padding: 20px 0 0;
 }
 
@@ -235,6 +234,19 @@
   margin-top: 14px;
 }
 
+.cooking-intro { min-width: 0; }
+
+@media (min-width: 760PX) {
+  .cooking-spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    align-items: start;
+    gap: 30PX;
+  }
+
+  .cooking-scroll { padding: 12PX 24PX 28PX; }
+}
+
 .cooking-step-number {
   display: block;
   margin: 16px 0 10px;
@@ -276,11 +288,18 @@
 }
 
 .cooking-controls .beui-button {
+  min-width: 44PX;
   min-height: 44PX;
+  font-size: 15PX;
 }
 
 .cooking-controls .beui-button--solid {
   flex: 1 0 auto;
+}
+
+@media (min-width: 760PX) {
+  .cooking-controls { justify-content: flex-end; padding-inline: 24PX; }
+  .cooking-controls .beui-button--solid { flex: none; min-width: 160PX; }
 }
 
 .cooking-sheet-body {

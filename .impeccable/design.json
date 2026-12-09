@@ -1,28 +1,32 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T05:45:34.801Z",
+  "generatedAt": "2026-12-09T12:54:21.528Z",
   "title": "Cookmate 设计系统",
   "extensions": {
     "colorMeta": {
       "paper": {
         "role": "neutral", "displayName": "暖纸色",
-        "tonalRamp": ["oklch(15% 0.005 95.1)", "oklch(27% 0.005 95.1)", "oklch(38% 0.005 95.1)", "oklch(49% 0.005 95.1)", "oklch(61% 0.005 95.1)", "oklch(72% 0.005 95.1)", "oklch(84% 0.005 95.1)", "oklch(95% 0.005 95.1)"]
+        "tonalRamp": ["oklch(15% 0.009 93.6)", "oklch(27% 0.009 93.6)", "oklch(38% 0.009 93.6)", "oklch(49% 0.009 93.6)", "oklch(61% 0.009 93.6)", "oklch(72% 0.009 93.6)", "oklch(84% 0.009 93.6)", "oklch(95% 0.009 93.6)"]
+      },
+      "linen": {
+        "role": "neutral", "displayName": "亚麻色",
+        "tonalRamp": ["oklch(15% 0.017 88.0)", "oklch(27% 0.017 88.0)", "oklch(38% 0.017 88.0)", "oklch(49% 0.017 88.0)", "oklch(61% 0.017 88.0)", "oklch(72% 0.017 88.0)", "oklch(84% 0.017 88.0)", "oklch(95% 0.017 88.0)"]
       },
       "foreground": {
         "role": "neutral", "displayName": "正文墨色",
-        "tonalRamp": ["oklch(15% 0.013 126.2)", "oklch(27% 0.013 126.2)", "oklch(38% 0.013 126.2)", "oklch(49% 0.013 126.2)", "oklch(61% 0.013 126.2)", "oklch(72% 0.013 126.2)", "oklch(84% 0.013 126.2)", "oklch(95% 0.013 126.2)"]
+        "tonalRamp": ["oklch(15% 0.015 141.2)", "oklch(27% 0.015 141.2)", "oklch(38% 0.015 141.2)", "oklch(49% 0.015 141.2)", "oklch(61% 0.015 141.2)", "oklch(72% 0.015 141.2)", "oklch(84% 0.015 141.2)", "oklch(95% 0.015 141.2)"]
       },
       "muted": {
         "role": "neutral", "displayName": "次要文字",
-        "tonalRamp": ["oklch(15% 0.017 124.9)", "oklch(27% 0.017 124.9)", "oklch(38% 0.017 124.9)", "oklch(49% 0.017 124.9)", "oklch(61% 0.017 124.9)", "oklch(72% 0.017 124.9)", "oklch(84% 0.017 124.9)", "oklch(95% 0.017 124.9)"]
+        "tonalRamp": ["oklch(15% 0.019 139.4)", "oklch(27% 0.019 139.4)", "oklch(38% 0.019 139.4)", "oklch(49% 0.019 139.4)", "oklch(61% 0.019 139.4)", "oklch(72% 0.019 139.4)", "oklch(84% 0.019 139.4)", "oklch(95% 0.019 139.4)"]
       },
       "border": {
         "role": "neutral", "displayName": "细线描边",
-        "tonalRamp": ["oklch(15% 0.012 106.6)", "oklch(27% 0.012 106.6)", "oklch(38% 0.012 106.6)", "oklch(49% 0.012 106.6)", "oklch(61% 0.012 106.6)", "oklch(72% 0.012 106.6)", "oklch(84% 0.012 106.6)", "oklch(95% 0.012 106.6)"]
+        "tonalRamp": ["oklch(15% 0.015 119.1)", "oklch(27% 0.015 119.1)", "oklch(38% 0.015 119.1)", "oklch(49% 0.015 119.1)", "oklch(61% 0.015 119.1)", "oklch(72% 0.015 119.1)", "oklch(84% 0.015 119.1)", "oklch(95% 0.015 119.1)"]
       },
       "ring": {
         "role": "primary", "displayName": "焦点绿",
-        "tonalRamp": ["oklch(15% 0.057 150.4)", "oklch(27% 0.057 150.4)", "oklch(38% 0.057 150.4)", "oklch(49% 0.057 150.4)", "oklch(61% 0.057 150.4)", "oklch(72% 0.057 150.4)", "oklch(84% 0.057 150.4)", "oklch(95% 0.057 150.4)"]
+        "tonalRamp": ["oklch(15% 0.051 151.3)", "oklch(27% 0.051 151.3)", "oklch(38% 0.051 151.3)", "oklch(49% 0.051 151.3)", "oklch(61% 0.051 151.3)", "oklch(72% 0.051 151.3)", "oklch(84% 0.051 151.3)", "oklch(95% 0.051 151.3)"]
       },
       "accent": {
         "role": "primary", "displayName": "森林绿",
@@ -34,11 +38,23 @@
       },
       "hover": {
         "role": "neutral", "displayName": "浅灰绿反馈底色",
-        "tonalRamp": ["oklch(15% 0.011 112.4)", "oklch(27% 0.011 112.4)", "oklch(38% 0.011 112.4)", "oklch(49% 0.011 112.4)", "oklch(61% 0.011 112.4)", "oklch(72% 0.011 112.4)", "oklch(84% 0.011 112.4)", "oklch(95% 0.011 112.4)"]
+        "tonalRamp": ["oklch(15% 0.014 138.7)", "oklch(27% 0.014 138.7)", "oklch(38% 0.014 138.7)", "oklch(49% 0.014 138.7)", "oklch(61% 0.014 138.7)", "oklch(72% 0.014 138.7)", "oklch(84% 0.014 138.7)", "oklch(95% 0.014 138.7)"]
       },
       "light-surface": {
         "role": "neutral", "displayName": "浅纸色",
+        "tonalRamp": ["oklch(15% 0.008 91.5)", "oklch(27% 0.008 91.5)", "oklch(38% 0.008 91.5)", "oklch(49% 0.008 91.5)", "oklch(61% 0.008 91.5)", "oklch(72% 0.008 91.5)", "oklch(84% 0.008 91.5)", "oklch(95% 0.008 91.5)"]
+      },
+      "on-accent": {
+        "role": "neutral", "displayName": "实底按钮文字",
         "tonalRamp": ["oklch(15% 0.005 95.1)", "oklch(27% 0.005 95.1)", "oklch(38% 0.005 95.1)", "oklch(49% 0.005 95.1)", "oklch(61% 0.005 95.1)", "oklch(72% 0.005 95.1)", "oklch(84% 0.005 95.1)", "oklch(95% 0.005 95.1)"]
+      },
+      "rose-accent": {
+        "role": "secondary", "displayName": "胭脂主题色",
+        "tonalRamp": ["oklch(15% 0.083 2.4)", "oklch(27% 0.083 2.4)", "oklch(38% 0.083 2.4)", "oklch(49% 0.083 2.4)", "oklch(61% 0.083 2.4)", "oklch(72% 0.083 2.4)", "oklch(84% 0.083 2.4)", "oklch(95% 0.083 2.4)"]
+      },
+      "ink-accent": {
+        "role": "secondary", "displayName": "墨蓝主题色",
+        "tonalRamp": ["oklch(15% 0.063 249.4)", "oklch(27% 0.063 249.4)", "oklch(38% 0.063 249.4)", "oklch(49% 0.063 249.4)", "oklch(61% 0.063 249.4)", "oklch(72% 0.063 249.4)", "oklch(84% 0.063 249.4)", "oklch(95% 0.063 249.4)"]
       },
       "error": {
         "role": "error", "displayName": "错误砖红",
@@ -46,13 +62,11 @@
       }
     },
     "typographyMeta": {
+      "page-title": { "displayName": "页面标题", "purpose": "用于主要页面标题，字号依页面和屏宽调整。" },
       "sheet-title": { "displayName": "弹层标题", "purpose": "用于 BottomSheet 顶部标题。" },
       "reading-body": { "displayName": "阅读正文", "purpose": "用于菜谱详情的连续阅读。" },
       "search-input": { "displayName": "搜索文字", "purpose": "用于 beUI 搜索框输入。" }
     },
-    "shadows": [
-      { "name": "field-focus", "value": "0 0 0 2PX #42634930", "purpose": "搜索框聚焦外环。" }
-    ],
     "motion": [
       { "name": "control-state", "value": "160ms ease-out", "purpose": "按钮、标签指示线和搜索框的状态过渡。" },
       { "name": "sheet-enter", "value": "260ms cubic-bezier(.32, .72, 0, 1)", "purpose": "底部弹层进入。" }
@@ -61,60 +75,60 @@
   "components": [
     {
       "name": "实底按钮", "kind": "button", "refersTo": "button-solid",
-      "description": "森林绿标记主要动作。",
+      "description": "主题色标记主要动作。",
       "html": "<button type=\"button\" class=\"ds-solid\">保存</button>",
-      "css": ".ds-solid { display: inline-flex; align-items: center; justify-content: center; min-height: 88px; min-width: 88px; padding: 0 28px; border: 1px solid transparent; border-radius: 24px; color: #fffefa; background: var(--beui-accent, #33583a); font: inherit; font-weight: 650; line-height: 1.45; transition: background-color 160ms ease-out, color 160ms ease-out; }\n.ds-solid:active:enabled { background: #29492f; }\n.ds-solid:focus-visible { outline: 2px solid var(--beui-ring, #426349); outline-offset: -3px; }\n.ds-solid:disabled { opacity: .55; }\n@media (hover: hover) { .ds-solid:hover:enabled { background: #29492f; } }\n@media (prefers-reduced-motion: reduce) { .ds-solid { transition: none; } }"
+      "css": ".ds-solid { display: inline-flex; align-items: center; justify-content: center; min-height: 88px; min-width: 88px; padding: 0 28px; border: 1px solid transparent; border-radius: var(--beui-radius, 10px); color: #fffefa; background: var(--beui-accent, #33583a); font: inherit; font-weight: 650; line-height: 1.45; transition: background-color 160ms ease-out, color 160ms ease-out; }\n.ds-solid:active:enabled { background: var(--beui-accent-pressed, #29492f); }\n.ds-solid:focus-visible { outline: 2px solid var(--beui-ring, #48664f); outline-offset: -3px; }\n.ds-solid:disabled { opacity: .55; }\n@media (hover: hover) { .ds-solid:hover:enabled { background: var(--beui-accent-pressed, #29492f); } }\n@media (prefers-reduced-motion: reduce) { .ds-solid { transition: none; } }"
     },
     {
       "name": "描边按钮", "kind": "button", "refersTo": "button-outline",
       "description": "透明底与细描边用于次要动作。",
       "html": "<button type=\"button\" class=\"ds-outline\">加入想做清单</button>",
-      "css": ".ds-outline { display: inline-flex; align-items: center; justify-content: center; min-height: 88px; min-width: 88px; padding: 0 28px; border: 1px solid var(--beui-border, #d8d8cf); border-radius: 24px; color: var(--beui-foreground, #23261f); background: transparent; font: inherit; line-height: 1.45; transition: background-color 160ms ease-out, color 160ms ease-out; }\n.ds-outline:active:enabled { background: var(--beui-hover, #eeefe7); }\n.ds-outline:focus-visible { outline: 2px solid var(--beui-ring, #426349); outline-offset: -3px; }\n.ds-outline:disabled { opacity: .55; }\n@media (hover: hover) { .ds-outline:hover:enabled { background: var(--beui-hover, #eeefe7); } }\n@media (prefers-reduced-motion: reduce) { .ds-outline { transition: none; } }"
+      "css": ".ds-outline { display: inline-flex; align-items: center; justify-content: center; min-height: 88px; min-width: 88px; padding: 0 28px; border: 1px solid var(--beui-border, #d9dcd1); border-radius: var(--beui-radius, 10px); color: var(--beui-foreground, #252b24); background: transparent; font: inherit; line-height: 1.45; transition: background-color 160ms ease-out, color 160ms ease-out; }\n.ds-outline:active:enabled { background: var(--beui-hover, #e7eee5); }\n.ds-outline:focus-visible { outline: 2px solid var(--beui-ring, #48664f); outline-offset: -3px; }\n.ds-outline:disabled { opacity: .55; }\n@media (hover: hover) { .ds-outline:hover:enabled { background: var(--beui-hover, #e7eee5); } }\n@media (prefers-reduced-motion: reduce) { .ds-outline { transition: none; } }"
     },
     {
       "name": "透明按钮", "kind": "button", "refersTo": "button-ghost",
       "description": "用文字承载清除等辅助动作。",
       "html": "<button type=\"button\" class=\"ds-ghost\">清除</button>",
-      "css": ".ds-ghost { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; min-height: 88px; min-width: 88px; padding: 0 28px; border: 1px solid transparent; border-radius: 24px; color: var(--beui-muted, #55594f); background: transparent; font: inherit; font-size: 28px; line-height: 1.45; transition: background-color 160ms ease-out, color 160ms ease-out; }\n.ds-ghost:active:enabled { background: var(--beui-hover, #eeefe7); }\n.ds-ghost:focus-visible { outline: 2px solid var(--beui-ring, #426349); outline-offset: -3px; }\n.ds-ghost:disabled { opacity: .55; }\n@media (hover: hover) { .ds-ghost:hover:enabled { background: var(--beui-hover, #eeefe7); } }\n@media (prefers-reduced-motion: reduce) { .ds-ghost { transition: none; } }"
+      "css": ".ds-ghost { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; min-height: 88px; min-width: 88px; padding: 0 28px; border: 1px solid transparent; border-radius: var(--beui-radius, 10px); color: var(--beui-muted, #525a50); background: transparent; font: inherit; font-size: 28px; line-height: 1.45; transition: background-color 160ms ease-out, color 160ms ease-out; }\n.ds-ghost:active:enabled { background: var(--beui-hover, #e7eee5); }\n.ds-ghost:focus-visible { outline: 2px solid var(--beui-ring, #48664f); outline-offset: -3px; }\n.ds-ghost:disabled { opacity: .55; }\n@media (hover: hover) { .ds-ghost:hover:enabled { background: var(--beui-hover, #e7eee5); } }\n@media (prefers-reduced-motion: reduce) { .ds-ghost { transition: none; } }"
     },
     {
       "name": "整行按钮", "kind": "button", "refersTo": "button-row",
       "description": "内容与末尾提示分列两端，整行可操作。",
       "html": "<button type=\"button\" class=\"ds-row\">查看详情<svg class=\"ds-row-arrow\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m6 3 5 5-5 5\"/></svg></button>",
-      "css": ".ds-row { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 88px; gap: 24px; padding: 24px 12px; border: 1px solid transparent; border-radius: 0; color: var(--beui-foreground, #23261f); background: transparent; font: inherit; line-height: 1.45; text-align: start; transition: background-color 160ms ease-out, color 160ms ease-out; }\n.ds-row-arrow { color: var(--beui-muted, #55594f); }\n.ds-row:active:enabled { background: var(--beui-hover, #eeefe7); }\n.ds-row:focus-visible { outline: 2px solid var(--beui-ring, #426349); outline-offset: -3px; }\n.ds-row:disabled { opacity: .55; }\n@media (hover: hover) { .ds-row:hover:enabled { background: var(--beui-hover, #eeefe7); } }\n@media (prefers-reduced-motion: reduce) { .ds-row { transition: none; } }"
+      "css": ".ds-row { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 88px; gap: 24px; padding: 24px 12px; border: 1px solid transparent; border-radius: 0; color: var(--beui-foreground, #252b24); background: transparent; font: inherit; line-height: 1.45; text-align: start; transition: background-color 160ms ease-out, color 160ms ease-out; }\n.ds-row-arrow { color: var(--beui-muted, #525a50); }\n.ds-row:active:enabled { background: var(--beui-hover, #e7eee5); }\n.ds-row:focus-visible { outline: 2px solid var(--beui-ring, #48664f); outline-offset: -3px; }\n.ds-row:disabled { opacity: .55; }\n@media (hover: hover) { .ds-row:hover:enabled { background: var(--beui-hover, #e7eee5); } }\n@media (prefers-reduced-motion: reduce) { .ds-row { transition: none; } }"
     },
     {
       "name": "内联链接按钮", "kind": "button", "refersTo": "button-link",
-      "description": "绿色下划线标识可点的正文链接。",
+      "description": "主题色下划线标识可点的正文链接。",
       "html": "<button type=\"button\" class=\"ds-link\">查看配料</button>",
-      "css": ".ds-link { display: inline-flex; align-items: center; min-height: 60px; padding: 0; border: 1px solid transparent; border-radius: 0; color: var(--beui-accent, #33583a); background: transparent; font: inherit; line-height: 1.45; text-decoration: underline; text-underline-offset: 5px; vertical-align: baseline; transition: background-color 160ms ease-out, color 160ms ease-out; }\n.ds-link:active:enabled { background: var(--beui-hover, #eeefe7); }\n.ds-link:focus-visible { outline: 2px solid var(--beui-ring, #426349); outline-offset: -3px; }\n.ds-link:disabled { opacity: .55; }\n@media (prefers-reduced-motion: reduce) { .ds-link { transition: none; } }"
+      "css": ".ds-link { display: inline-flex; align-items: center; min-height: 60px; padding: 0; border: 1px solid transparent; border-radius: 0; color: var(--beui-accent, #33583a); background: transparent; font: inherit; line-height: 1.45; text-decoration: underline; text-underline-offset: 5px; vertical-align: baseline; transition: background-color 160ms ease-out, color 160ms ease-out; }\n.ds-link:active:enabled { background: var(--beui-hover, #e7eee5); }\n.ds-link:focus-visible { outline: 2px solid var(--beui-ring, #48664f); outline-offset: -3px; }\n.ds-link:disabled { opacity: .55; }\n@media (prefers-reduced-motion: reduce) { .ds-link { transition: none; } }"
     },
     {
-      "name": "胶囊搜索框", "kind": "input", "refersTo": "input-search",
-      "description": "浅色胶囊容器，聚焦时显示绿色描边和外环。",
+      "name": "搜索框", "kind": "input", "refersTo": "input-search",
+      "description": "浅纸色输入容器，聚焦时使用主题色描边。",
       "html": "<label class=\"ds-search\"><svg class=\"ds-search-icon\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"7\"/><path d=\"m15 15 5 5\"/></svg><input class=\"ds-search-input\" type=\"search\" aria-label=\"搜索菜谱\" placeholder=\"搜索菜谱\"></label>",
-      "css": ".ds-search { display: flex; align-items: center; gap: 20px; min-height: 96px; padding-left: 28px; border: 1px solid var(--beui-border, #d8d8cf); border-radius: 48px; background: #fffefa; transition: border-color 160ms ease-out, box-shadow 160ms ease-out; }\n.ds-search:focus-within { border-color: var(--beui-ring, #426349); box-shadow: 0 0 0 2px #42634930; }\n.ds-search-icon { flex: 0 0 24px; color: var(--beui-muted, #55594f); }\n.ds-search-input { flex: 1 1 auto; width: 0; min-height: 84px; margin-right: 14px; padding: 0; border: 0; outline: 0; color: var(--beui-foreground, #23261f); background: transparent; font: inherit; font-size: 32px; caret-color: var(--beui-accent, #33583a); }\n.ds-search-input::placeholder { color: var(--beui-muted, #55594f); opacity: 1; }\n@media (prefers-reduced-motion: reduce) { .ds-search { transition: none; } }"
+      "css": ".ds-search { display: flex; align-items: center; gap: 20px; min-height: 96px; padding-left: 28px; border: 1px solid var(--beui-border, #d9dcd1); border-radius: var(--beui-radius, 10px); background: var(--beui-paper, #fffdf7); transition: border-color 160ms ease-out, box-shadow 160ms ease-out; }\n.ds-search:focus-within { border-color: var(--beui-ring, #48664f); outline: 1px solid var(--beui-ring, #48664f); }\n.ds-search-icon { flex: 0 0 24px; color: var(--beui-muted, #525a50); }\n.ds-search-input { flex: 1 1 auto; width: 0; min-height: 84px; margin-right: 14px; padding: 0; border: 0; outline: 0; color: var(--beui-foreground, #252b24); background: transparent; font: inherit; font-size: 32px; caret-color: var(--beui-accent, #33583a); }\n.ds-search-input::placeholder { color: var(--beui-muted, #525a50); opacity: 1; }\n@media (prefers-reduced-motion: reduce) { .ds-search { transition: none; } }"
     },
     {
       "name": "线形分类标签", "kind": "nav", "refersTo": "tab-selected",
-      "description": "绿色文字与细指示线提示当前分类。",
+      "description": "主题色文字与细指示线提示当前分类。",
       "html": "<div class=\"ds-tabs\" role=\"tablist\" aria-label=\"菜谱分类\"><button type=\"button\" class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">全部</button><button type=\"button\" class=\"ds-tab\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">家常菜</button></div>",
-      "css": ".ds-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--beui-border, #d8d8cf); white-space: nowrap; }\n.ds-tab { position: relative; min-height: 88px; min-width: 88px; padding: 0 20px; border: 1px solid transparent; border-radius: 0; color: var(--beui-muted, #55594f); background: transparent; font: inherit; line-height: 1.45; transition: background-color 160ms ease-out, color 160ms ease-out; }\n.ds-tab::before { position: absolute; right: 20px; bottom: 0; left: 20px; height: 4px; border-radius: 4px; background: transparent; content: ''; transition: background-color 160ms ease-out; }\n.ds-tab[aria-selected=\"true\"] { color: var(--beui-accent, #33583a); font-weight: 650; }\n.ds-tab[aria-selected=\"true\"]::before { background: var(--beui-accent, #33583a); }\n.ds-tab:active { background: var(--beui-hover, #eeefe7); }\n.ds-tab:focus-visible { outline: 2px solid var(--beui-ring, #426349); outline-offset: -3px; }\n@media (prefers-reduced-motion: reduce) { .ds-tab, .ds-tab::before { transition: none; } }"
+      "css": ".ds-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--beui-border, #d9dcd1); white-space: nowrap; }\n.ds-tab { position: relative; min-height: 88px; min-width: 88px; padding: 0 20px; border: 1px solid transparent; border-radius: 0; color: var(--beui-muted, #525a50); background: transparent; font: inherit; line-height: 1.45; transition: background-color 160ms ease-out, color 160ms ease-out; }\n.ds-tab::before { position: absolute; right: 20px; bottom: 0; left: 20px; height: 4px; border-radius: 4px; background: transparent; content: ''; transition: background-color 160ms ease-out; }\n.ds-tab[aria-selected=\"true\"] { color: var(--beui-accent, #33583a); font-weight: 650; }\n.ds-tab[aria-selected=\"true\"]::before { background: var(--beui-accent, #33583a); }\n.ds-tab:active { background: var(--beui-hover, #e7eee5); }\n.ds-tab:focus-visible { outline: 2px solid var(--beui-ring, #48664f); outline-offset: -3px; }\n@media (prefers-reduced-motion: reduce) { .ds-tab, .ds-tab::before { transition: none; } }"
     },
     {
       "name": "菜谱卡片", "kind": "card", "refersTo": "catalog-card",
       "description": "浅纸色、有边框的横向目录条目。",
       "html": "<div class=\"ds-card\"><button type=\"button\" class=\"ds-card-open\"><span class=\"ds-card-media\" aria-hidden=\"true\"></span><span class=\"ds-card-copy\"><strong class=\"ds-card-title\">番茄炒蛋</strong><span class=\"ds-card-detail\">番茄、鸡蛋</span></span></button></div>",
-      "css": ".ds-card { display: flex; min-width: 0; border: 1px solid var(--beui-border, #d8d8cf); border-radius: 12px; background: #fffefa; }\n.ds-card-open { display: flex; flex: 1 1 0; align-items: center; min-width: 0; gap: 10px; padding: 8px 0 8px 8px; border: 0; border-radius: 12px 0 0 12px; background: transparent; font: inherit; text-align: start; }\n.ds-card-open:active { background: var(--beui-hover, #eeefe7); }\n.ds-card-open:focus-visible { outline: 2px solid var(--beui-ring, #426349); outline-offset: -3px; }\n.ds-card-media { display: block; flex: 0 0 74px; height: 74px; border-radius: 8px; background: var(--beui-hover, #eeefe7); }\n.ds-card-copy { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; overflow-wrap: anywhere; }\n.ds-card-title { color: var(--beui-foreground, #23261f); font-size: 16px; font-weight: 650; line-height: 1.3; }\n.ds-card-detail { color: var(--beui-muted, #55594f); font-size: 13px; line-height: 1.4; }"
+      "css": ".ds-card { display: flex; min-width: 0; border: 1px solid var(--beui-border, #d9dcd1); border-radius: 12px; background: var(--beui-paper, #fffdf7); }\n.ds-card-open { display: flex; flex: 1 1 0; align-items: center; min-width: 0; gap: 10px; padding: 8px 0 8px 8px; border: 0; border-radius: 12px 0 0 12px; background: transparent; font: inherit; text-align: start; }\n.ds-card-open:active { background: var(--beui-hover, #e7eee5); }\n.ds-card-open:focus-visible { outline: 2px solid var(--beui-ring, #48664f); outline-offset: -3px; }\n.ds-card-media { display: block; flex: 0 0 74px; height: 74px; border-radius: 8px; background: var(--beui-hover, #e7eee5); }\n.ds-card-copy { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; overflow-wrap: anywhere; }\n.ds-card-title { color: var(--beui-foreground, #252b24); font-size: 16px; font-weight: 650; line-height: 1.3; }\n.ds-card-detail { color: var(--beui-muted, #525a50); font-size: 13px; line-height: 1.4; }"
     },
     {
       "name": "底部弹层", "kind": "custom", "refersTo": "sheet",
-      "description": "暖纸色面板从底部进入，正文独立滚动。",
+      "description": "浅纸色面板从底部进入，衬线标题下方的正文独立滚动。",
       "html": "<div class=\"ds-sheet-preview\"><section class=\"ds-sheet\" aria-label=\"详情\"><header class=\"ds-sheet-header\"><strong class=\"ds-sheet-title\">详情</strong><button type=\"button\" class=\"ds-sheet-close\">关闭</button></header><div class=\"ds-sheet-body\">查看详情</div></section></div>",
-      "css": ".ds-sheet-preview { display: flex; align-items: end; justify-content: center; min-height: 200px; background: #20281e70; overflow: hidden; }\n.ds-sheet { display: flex; flex-direction: column; width: 100%; max-width: 720px; border-radius: 32px 32px 0 0; color: var(--beui-foreground, #23261f); background: var(--beui-background, #f8f7f3); animation: ds-sheet-enter 260ms cubic-bezier(.32, .72, 0, 1) both; }\n.ds-sheet-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 108px; padding: 12px 32px 12px 40px; border-bottom: 1px solid var(--beui-border, #d8d8cf); }\n.ds-sheet-title { font-size: 44px; font-weight: 700; line-height: 1.25; }\n.ds-sheet-close { min-height: 44px; min-width: 88px; padding: 0 28px; border: 1px solid transparent; border-radius: 24px; color: var(--beui-accent, #33583a); background: transparent; font: inherit; font-size: 28px; line-height: 1.45; transition: background-color 160ms ease-out, color 160ms ease-out; }\n.ds-sheet-close:active { background: var(--beui-hover, #eeefe7); }\n.ds-sheet-close:focus-visible { outline: 2px solid var(--beui-ring, #426349); outline-offset: -3px; }\n.ds-sheet-body { overflow-y: auto; overscroll-behavior: contain; padding: 24px 34px 32px; }\n@keyframes ds-sheet-enter { from { transform: translateY(100%); } to { transform: translateY(0); } }\n@media (prefers-reduced-motion: reduce) { .ds-sheet { animation: none; } .ds-sheet-close { transition: none; } }"
+      "css": ".ds-sheet-preview { display: flex; align-items: end; justify-content: center; min-height: 200px; background: #20281e70; overflow: hidden; }\n.ds-sheet { display: flex; flex-direction: column; width: 100%; max-width: 720px; border-radius: 16px 16px 0 0; color: var(--beui-foreground, #252b24); background: var(--beui-paper, #fffdf7); animation: ds-sheet-enter 260ms cubic-bezier(.32, .72, 0, 1) both; }\n.ds-sheet-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 108px; padding: 12px 32px 12px 40px; border-bottom: 1px solid var(--beui-border, #d9dcd1); }\n.ds-sheet-title { color: var(--beui-accent, #33583a); font: 600 23px/1.25 var(--beui-heading-face, \"Songti SC\", \"Noto Serif CJK SC\", STSong, SimSun, Georgia, serif); }\n.ds-sheet-close { min-height: 44px; min-width: 88px; padding: 0 28px; border: 1px solid transparent; border-radius: var(--beui-radius, 10px); color: var(--beui-accent, #33583a); background: transparent; font: inherit; font-size: 28px; line-height: 1.45; transition: background-color 160ms ease-out, color 160ms ease-out; }\n.ds-sheet-close:active { background: var(--beui-hover, #e7eee5); }\n.ds-sheet-close:focus-visible { outline: 2px solid var(--beui-ring, #48664f); outline-offset: -3px; }\n.ds-sheet-body { overflow-y: auto; overscroll-behavior: contain; padding: 24px 34px 32px; }\n@keyframes ds-sheet-enter { from { transform: translateY(100%); } to { transform: translateY(0); } }\n@media (prefers-reduced-motion: reduce) { .ds-sheet { animation: none; } .ds-sheet-close { transition: none; } }"
     }
   ],
   "narrative": {
-    "overview": "微信小程序与 H5 共用 beUI 适配组件。暖纸色承托内容，森林绿标记主要操作与当前选择。界面使用简洁的中文标签，通过字号、留白和细线组织内容。"
+    "overview": "微信小程序与 H5 共用 beUI 适配组件。暖纸底、衬线标题与细分隔线形成手账式层级。照片和重点版块用于聚焦当页内容，主要操作与选中状态使用当前主题色。"
   }
 }

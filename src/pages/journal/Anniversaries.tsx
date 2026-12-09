@@ -2,7 +2,7 @@ import { Image, Text, View } from '@tarojs/components';
 import { useEffect, useState } from 'react';
 import BottomSheet from '../../components/beui/BottomSheet';
 import ButtonBase from '../../components/beui/ButtonBase';
-import defaultCover from '../../assets/today/photo.jpg';
+import defaultCover from '../../assets/journal-cover.jpg';
 import { daysTo, monthDays, nextAnniversary, togetherText } from '../../features/journal/calendar';
 import { isFamily, moduleOrder, usePhotoUrls, type Journal, type JournalItem, type JournalValue } from '../../features/journal/model';
 import { localDate } from '../../features/together/plans';
@@ -31,7 +31,8 @@ export default function Anniversaries({ journal, feed, idea }: { journal: Journa
     ?? journal.items.find((item) => item.kind === 'relationship');
   const appearance = journal.items.find((item) => item.kind === 'appearance');
   const url = usePhotoUrls(appearance ? [appearance] : []);
-  const cover = appearance?.photos?.[0] ? url(appearance.photos[0]) : defaultCover;
+  const storedCover = appearance?.photos?.[0];
+  const cover = (storedCover && url(storedCover)) || defaultCover;
   const anniversaries = journal.items.filter(({ kind }) => kind === 'anniversary')
     .flatMap((item) => {
       const next = nextAnniversary(item, now);
@@ -41,6 +42,9 @@ export default function Anniversaries({ journal, feed, idea }: { journal: Journa
   const todayMood = moodsFor(localDate(now)).find(({ actor }) => actor === journal.snapshot?.actor || actor === 'local');
   const dateLabel = `${now.getMonth() + 1}月${now.getDate()}日`;
   const ordered = [...new Set([...(appearance?.order ?? []), ...moduleOrder])].filter((key) => !appearance?.hidden?.includes(key));
+  const standardLayout = moduleOrder.every((key, index) => key === ordered[index]);
+  const coverStyle = appearance?.cover ?? 'photo';
+  const showCover = coverStyle === 'photo';
 
   function edit(target: Target, item?: JournalItem) {
     setError('');
@@ -71,7 +75,7 @@ export default function Anniversaries({ journal, feed, idea }: { journal: Journa
   }
 
   const modules = {
-    anniversary: <View className="journal-panel" key="anniversary">
+    anniversary: <View className="journal-panel journal-milestones" key="anniversary">
       <View className="journal-section-head"><Text className="journal-heading" ariaRole="heading">纪念日</Text>
         <ButtonBase variant="link" onClick={() => edit('anniversary')}>添加</ButtonBase></View>
       {anniversaries.length ? anniversaries.map(({ item, next, days }) => (
@@ -82,15 +86,15 @@ export default function Anniversaries({ journal, feed, idea }: { journal: Journa
             <Text className="journal-count">{days ? `${days} 天` : '今天'}</Text>
           </ButtonBase>
         </View>
-      )) : <Text className="journal-meta">把接下来想一起庆祝的日子放在这里。</Text>}
+      )) : <Text className="journal-meta">还没有纪念日</Text>}
     </View>,
-    mood: <View className="journal-panel" key="mood">
+    mood: <View className="journal-panel journal-mood" key="mood">
       <View className="journal-section-head"><View><Text className="journal-heading" ariaRole="heading">今日心情</Text>
         <Text className="journal-meta">{todayMood?.title ?? dateLabel}</Text></View>
         <ButtonBase variant="outline" onClick={() => edit('mood', todayMood)}>{todayMood ? '改一改' : '记心情'}</ButtonBase></View>
       <View className="journal-month-controls">
         <ButtonBase label="上个月" variant="ghost" onClick={() => setVisibleMonth(new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - 1, 1))}>上月</ButtonBase>
-        <Text>{visibleMonth.getFullYear()} 年 {visibleMonth.getMonth() + 1} 月</Text>
+        <Text className="journal-month">{visibleMonth.getFullYear()} 年 {visibleMonth.getMonth() + 1} 月</Text>
         <ButtonBase label="下个月" variant="ghost" onClick={() => setVisibleMonth(new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 1))}>下月</ButtonBase>
       </View>
       <View className="journal-calendar">
@@ -121,21 +125,27 @@ export default function Anniversaries({ journal, feed, idea }: { journal: Journa
     </View>,
   };
   return <>
-    <View className={`journal-relation journal-relation--${appearance?.cover ?? 'photo'}`}>
+    <View className={`journal-relation journal-relation--${coverStyle}${showCover ? ' journal-relation--with-photo' : ''}`}>
       <View className="journal-relation-copy">
-        <Text className="journal-relation-label">在一起</Text>
-        <Text className="journal-relation-time">{relationship?.on
-          ? togetherText(relationship.on, relationship.time ?? '', now, mode === '年月日' ? 'calendar' : mode === '实时计时' ? 'live' : 'day')
-          : '从哪天开始？'}</Text>
-        <ButtonBase variant="link" onClick={() => edit('relationship', paired && relationship && !isFamily(relationship) ? undefined : relationship)}>
-          {relationship?.on ? `始于 ${relationship.on}` : '设置在一起的日子'}
+        <Text className="journal-relation-title" ariaRole="heading">在一起的日子</Text>
+        {relationship?.on ? <Text className="journal-relation-time">
+          {togetherText(relationship.on, relationship.time ?? '', now, mode === '年月日' ? 'calendar' : mode === '实时计时' ? 'live' : 'day')}
+        </Text> : null}
+        <ButtonBase variant={relationship?.on ? 'link' : 'solid'}
+          onClick={() => edit('relationship', paired && relationship && !isFamily(relationship) ? undefined : relationship)}>
+          {relationship?.on ? `始于 ${relationship.on}` : '设置开始日期'}
         </ButtonBase>
       </View>
-      {cover && (appearance?.cover ?? 'photo') === 'photo'
-        ? <Image className="journal-relation-photo" src={cover} mode="aspectFill" ariaHidden /> : null}
+      {showCover ? <View className="journal-relation-art">
+        <Image className="journal-relation-photo" src={cover} mode="aspectFill" ariaHidden />
+      </View> : null}
     </View>
-    {relationship?.on ? <Choices values={modes} value={mode} onChange={setMode} /> : null}
-    <View className="journal-modules">{ordered.map((module) => modules[module])}</View>
+    {relationship?.on ? <View className="journal-relation-modes">
+      <Choices values={modes} value={mode} onChange={setMode} />
+    </View> : null}
+    <View className={`journal-modules${standardLayout ? ' journal-modules--standard' : ''}`}>
+      {ordered.map((module) => modules[module])}
+    </View>
     <BottomSheet title={editor?.target === 'relationship' ? '在一起的日子' : editor?.target === 'mood' ? '今日心情' : '纪念日'}
       open={Boolean(editor)} onOpenChange={(open) => { if (!open && !busy) setEditor(undefined); }}
       footer={editor ? <ButtonBase variant="solid" disabled={busy} onClick={() => { void save(); }}>保存</ButtonBase> : null}>

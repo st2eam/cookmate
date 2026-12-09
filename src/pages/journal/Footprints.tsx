@@ -143,7 +143,7 @@ export default function Footprints({ journal, externalId }: { journal: Journal; 
     finally { setBusy(false); }
   }
 
-  return <View className="journal-stack">
+  return <View className="journal-stack journal-editorial">
     <View className="journal-section-head">
       <View><Text className="journal-heading" ariaRole="heading">我们的足迹</Text><Text className="journal-meta">点亮 {cities.length} 座城市 · {list.length} 条足迹</Text></View>
       <ButtonBase variant="solid" onClick={() => newPoint()}>记录足迹</ButtonBase>
@@ -160,6 +160,7 @@ export default function Footprints({ journal, externalId }: { journal: Journal; 
       }}>{item.city || '已点亮城市'}</ButtonBase>)}
     </View>
     <Choices values={['全部', '美食', '旅行']} value={filter} onChange={setFilter} />
+    {!visible.length ? <Text className="journal-meta">{list.length ? '这个筛选下没有足迹' : '还没有足迹'}</Text> : null}
     {visible.map((item) => <View key={item.id} className="journal-panel journal-place">
       <ButtonBase variant="row" onClick={() => show(item)}><View>
         <Text className="journal-row-name">{item.title}</Text>

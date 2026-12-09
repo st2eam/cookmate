@@ -72,16 +72,15 @@ export default function ProfileCard({ snapshot }: { snapshot?: Snapshot }) {
     } finally { setSaving(false); }
   }
   const avatar = profile?.photos?.[0] ? url(profile.photos[0]) : undefined;
-  return <View className="journal-stack">
+  return <View className="journal-stack profile-content">
     <View className="journal-panel profile-lead">
       <View className="profile-identity">
         {avatar ? <Image className="profile-avatar" src={avatar} mode="aspectFill" ariaLabel="我的头像" /> :
           <View className="profile-avatar profile-initial" ariaHidden>{profile?.title?.slice(0, 1) ?? '我'}</View>}
-        <View><Text className="journal-heading">{profile?.title ?? snapshot?.names?.[snapshot.actor] ?? '我的资料'}</Text>
-          <Text className="journal-meta">{profile?.on ? `生日 ${profile.on}` : '昵称、头像与生日'}</Text></View>
+        <View><Text className="journal-heading" ariaRole="heading">{profile?.title ?? snapshot?.names?.[snapshot.actor] ?? '我的资料'}</Text>
+          <Text className="journal-meta">{profile?.on ? `生日 ${profile.on} · ` : ''}{points} 积分</Text></View>
       </View>
-      <Text className="journal-count">{points} 积分</Text>
-      <ButtonBase onClick={() => start('profile')}>编辑资料</ButtonBase>
+      <ButtonBase variant="solid" onClick={() => start('profile')}>编辑资料</ButtonBase>
     </View>
     <View className="journal-panel">
       <View className="journal-section-head"><View><Text className="journal-heading">装扮</Text>

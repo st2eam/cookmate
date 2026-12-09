@@ -1,8 +1,8 @@
 .records-surface {
-  --records-ink: #244438;
-  --records-paper: #e9ede2;
+  --records-ink: var(--beui-accent);
+  --records-paper: var(--beui-hover);
   --records-on-ink: #fffdf4;
-  --records-on-ink-muted: #cddccc;
+  --records-on-ink-muted: #f0ebe0;
 }
 
 .taro-tabbar__panel .records-surface {
@@ -11,13 +11,16 @@
 
 .records-content {
   max-width: 900PX;
-  padding: 72px 42px 90px;
+  padding: 24PX 16PX 46PX;
 }
 
+.records-header { display: grid; align-items: center; gap: 16PX; margin-bottom: 24PX; }
+.records-header .beui-field { min-height: 44PX; }
+
 .records-heading {
-  margin: 0 0 52px;
+  margin: 0;
   color: var(--records-ink);
-  font-size: max(30PX, 76px);
+  font: 600 36PX/1.2 var(--beui-heading-face);
 }
 
 .records-layout {
@@ -36,7 +39,7 @@
 
 .records-section-title {
   margin-block-end: 22px;
-  font-size: max(16PX, 35px);
+  font: 600 23PX/1.3 var(--beui-heading-face);
 }
 
 .records-featured .beui-button--row {
@@ -53,7 +56,7 @@
 
 .records-featured .beui-button--row:active,
 .records-featured .beui-button--pressed {
-  background: #1d372d;
+  background: var(--beui-accent-pressed);
 }
 
 .records-featured-top,
@@ -238,9 +241,7 @@
 .records-empty-title {
   margin: 0;
   color: var(--records-ink);
-  font-size: max(21PX, 48px);
-  font-weight: 700;
-  line-height: 1.35;
+  font: 600 23PX/1.35 var(--beui-heading-face);
 }
 
 .records-empty-action {
@@ -342,8 +343,10 @@
 
 @media (min-width: 740PX) {
   .records-content {
-    padding-block-start: 120px;
+    padding: 32PX 40PX 46PX;
   }
+
+  .records-header { grid-template-columns: minmax(0, 1fr) minmax(0, 340PX); }
 
   .records-layout--with-history {
     grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
@@ -364,7 +367,7 @@
 
 @media (hover: hover) {
   .records-featured .beui-button--row:hover {
-    background: #2d5143;
+    background: var(--beui-accent-pressed);
   }
 
   .records-entry .beui-button:hover,
@@ -373,7 +376,7 @@
   }
 
   .records-surface .beui-button--solid:hover:not([aria-disabled="true"]) {
-    background: #29492f;
+    background: var(--beui-accent-pressed);
   }
 }
 

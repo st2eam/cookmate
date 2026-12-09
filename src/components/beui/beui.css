@@ -1,17 +1,38 @@
 /* Taro adaptations of beUI's pill input, line tabs and Button Base variants. */
 .cookmate-surface {
-  --beui-background: #f8f7f3;
-  --beui-foreground: #23261f;
-  --beui-muted: #55594f;
-  --beui-border: #d8d8cf;
-  --beui-ring: #426349;
+  --beui-background: #f9f7f0;
+  --beui-paper: #fffdf7;
+  --beui-linen: #efeade;
+  --beui-foreground: #252b24;
+  --beui-muted: #525a50;
+  --beui-border: #d9dcd1;
+  --beui-ring: #48664f;
   --beui-accent: #33583a;
-  --beui-hover: #eeefe7;
+  --beui-accent-pressed: #29492f;
+  --beui-hover: #e7eee5;
   --beui-scroll-thumb: #858e7b;
+  --beui-heading-face: "Songti SC", "Noto Serif CJK SC", STSong, SimSun, Georgia, serif;
+  --beui-radius: 10PX;
   box-sizing: border-box;
   min-height: 100vh;
   color: var(--beui-foreground);
   background: var(--beui-background);
+}
+
+.cookmate-surface.journal-theme--rose {
+  --beui-accent: #804556;
+  --beui-accent-pressed: #693645;
+  --beui-ring: #9a6171;
+  --beui-border: #e2d0d2;
+  --beui-hover: #f4e5e5;
+}
+
+.cookmate-surface.journal-theme--ink {
+  --beui-accent: #385776;
+  --beui-accent-pressed: #294059;
+  --beui-ring: #5a7594;
+  --beui-border: #d2dce6;
+  --beui-hover: #e8edf4;
 }
 
 .beui-button {
@@ -25,7 +46,7 @@
   margin: 0;
   padding: 0 28px;
   border: 1px solid transparent;
-  border-radius: 24px;
+  border-radius: var(--beui-radius);
   color: inherit;
   background: transparent;
   font: inherit;
@@ -109,7 +130,7 @@
 
 .beui-button--solid.beui-button--pressed,
 .beui-button--solid:active:not([aria-disabled="true"]) {
-  background: #29492f;
+  background: var(--beui-accent-pressed);
 }
 
 .beui-button:focus-visible {
@@ -137,14 +158,14 @@
   min-height: 96px;
   padding-left: 28px;
   border: 1PX solid var(--beui-border);
-  border-radius: 48px;
-  background: #fffefa;
+  border-radius: var(--beui-radius);
+  background: var(--beui-paper);
   transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
 }
 
 .beui-field--focused {
   border-color: var(--beui-ring);
-  box-shadow: 0 0 0 2PX #42634930;
+  outline: 1PX solid var(--beui-ring);
 }
 
 .beui-field__input {
