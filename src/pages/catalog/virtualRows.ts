@@ -46,3 +46,14 @@ export class VirtualRows {
     } : { start: 0, end: 0 };
   }
 }
+
+export interface RecipeScrollAnchor { id: string; inset: number }
+
+export function recipeScrollTop(rows: VirtualRows, columns: number, items: readonly { id: string }[], saved?: RecipeScrollAnchor) {
+  if (!saved) return undefined;
+  const index = items.findIndex(({ id }) => id === saved.id);
+  if (index < 0) return undefined;
+  const row = Math.floor(index / columns);
+  const offset = rows.offset(row);
+  return offset + Math.max(0, Math.min(saved.inset, rows.offset(row + 1) - offset - 1));
+}

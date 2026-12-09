@@ -1,7 +1,9 @@
 // Adapted from beUI Bottom Sheet (https://beui.dev/r/bottom-sheet.json). See LICENSE.
 import { ScrollView, Text, View } from '@tarojs/components';
-import { useId, useLayoutEffect, useRef, type PropsWithChildren, type ReactNode } from 'react';
+import Taro from '@tarojs/taro';
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type PropsWithChildren, type ReactNode } from 'react';
 import ButtonBase from './ButtonBase';
+import { useReduceMotion } from './motion';
 import './bottom-sheet.css';
 
 type BottomSheetProps = PropsWithChildren<{
@@ -10,6 +12,8 @@ type BottomSheetProps = PropsWithChildren<{
   onOpenChange: (open: boolean) => void;
   initialFocus?: string;
   footer?: ReactNode;
+  editor?: boolean;
+  scrollTo?: string;
 }>;
 
 const focusable = '[tabindex], button, input, textarea, select, a[href]';
@@ -19,15 +23,33 @@ function getControls(root: HTMLElement) {
     .filter((control) => control.tabIndex >= 0 && !control.matches(':disabled') && control.getClientRects().length);
 }
 
-export default function BottomSheet({ title, open, onOpenChange, initialFocus, footer, children }: BottomSheetProps) {
+export default function BottomSheet({ title, open, onOpenChange, initialFocus, footer, editor, scrollTo, children }: BottomSheetProps) {
   const titleId = useId();
   const rootRef = useRef<HTMLElement | null>(null);
   const changeOpen = useRef(onOpenChange);
   const hasFooter = Boolean(footer);
+  const reduceMotion = useReduceMotion();
+  const [keyboard, setKeyboard] = useState(0);
+  const [present, setPresent] = useState(open);
+  const lastContent = useRef({ title, footer, children, editor });
 
   useLayoutEffect(() => {
     changeOpen.current = onOpenChange;
   }, [onOpenChange]);
+
+  useLayoutEffect(() => {
+    if (open) {
+      lastContent.current = { title, footer, children, editor };
+      setPresent(true);
+    }
+  }, [open, title, footer, children, editor]);
+
+  useLayoutEffect(() => {
+    if (open || !present) return;
+    if (reduceMotion) { setPresent(false); return; }
+    const timer = setTimeout(() => setPresent(false), 180);
+    return () => clearTimeout(timer);
+  }, [open, present, reduceMotion]);
 
   useLayoutEffect(() => {
     if (process.env.TARO_ENV !== 'h5' || !open) return;
@@ -51,6 +73,11 @@ export default function BottomSheet({ title, open, onOpenChange, initialFocus, f
       if (event.isComposing || event.keyCode === 229) return;
       if (event.key === 'Escape') {
         event.preventDefault();
+        if (root.classList.contains('beui-sheet--keyboard') &&
+            (document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLTextAreaElement)) {
+          document.activeElement.blur();
+          return;
+        }
         changeOpen.current(false);
         return;
       }
@@ -95,6 +122,15 @@ export default function BottomSheet({ title, open, onOpenChange, initialFocus, f
       const bottom = viewport.scale === 1 ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop) : 0;
       root.style.setProperty('--beui-sheet-bottom', `${bottom}px`);
       root.style.setProperty('--beui-sheet-available', viewport.scale === 1 ? `${viewport.height}px` : '100vh');
+      root.classList.toggle('beui-sheet--keyboard', bottom > 0);
+      const focused = document.activeElement;
+      const scroll = root.querySelector<HTMLElement>('.beui-sheet__scroll');
+      if (scroll && focused instanceof HTMLElement && scroll.contains(focused)) {
+        const field = focused.getBoundingClientRect();
+        const bounds = scroll.getBoundingClientRect();
+        if (field.bottom > bounds.bottom - 12) scroll.scrollTop += field.bottom - bounds.bottom + 12;
+        else if (field.top < bounds.top + 12) scroll.scrollTop -= bounds.top - field.top + 12;
+      }
     }
     fitViewport();
     viewport.addEventListener('resize', fitViewport);
@@ -104,27 +140,51 @@ export default function BottomSheet({ title, open, onOpenChange, initialFocus, f
       viewport.removeEventListener('scroll', fitViewport);
       root.style.removeProperty('--beui-sheet-bottom');
       root.style.removeProperty('--beui-sheet-available');
+      root.classList.remove('beui-sheet--keyboard');
     };
   }, [open, hasFooter]);
 
-  if (!open) return null;
+  useLayoutEffect(() => {
+    if (process.env.TARO_ENV !== 'weapp' || !open || !editor) return;
+    const resize = ({ height }: { height: number }) => setKeyboard(height);
+    Taro.onKeyboardHeightChange(resize);
+    return () => {
+      Taro.offKeyboardHeightChange(resize);
+      setKeyboard(0);
+    };
+  }, [open, editor]);
+
+  useLayoutEffect(() => {
+    if (process.env.TARO_ENV !== 'h5' || !open || !scrollTo) return;
+    const root = rootRef.current;
+    const field = root?.querySelector<HTMLElement>(`#${scrollTo}`);
+    if (!field) return;
+    const control = field.querySelector<HTMLElement>('input, textarea, button, [role="button"]');
+    control?.focus({ preventScroll: true });
+    field.scrollIntoView({ block: 'nearest' });
+  }, [open, scrollTo]);
+
+  if (!open && (!present || reduceMotion)) return null;
   const web = process.env.TARO_ENV === 'h5';
-  const webProps = web ? { 'aria-labelledby': titleId, 'aria-modal': true } : {};
+  const webProps = web ? { 'aria-labelledby': titleId, 'aria-modal': open } : {};
+  const content = open ? { title, footer, children, editor } : lastContent.current;
 
   return (
-    <View className="beui-sheet" ref={web ? rootRef : undefined}>
+    <View className={`beui-sheet${content.editor ? ' beui-sheet--editor' : ''}${keyboard ? ' beui-sheet--keyboard' : ''}${reduceMotion ? ' beui-sheet--reduce-motion' : ''}${open ? '' : ' beui-sheet--closing'}`}
+      ariaHidden={!open || undefined} style={keyboard ? { '--beui-sheet-bottom': `${keyboard}px` } as CSSProperties : undefined}
+      ref={web ? rootRef : undefined}>
       <View className="beui-sheet__shade" onClick={() => onOpenChange(false)} ariaHidden />
-      <View {...webProps} className="beui-sheet__panel" ariaRole="dialog" ariaLabel={web ? undefined : title}>
+      <View {...webProps} className="beui-sheet__panel" ariaRole="dialog" ariaLabel={web ? undefined : content.title}>
         <View className="beui-sheet__header">
-          <Text id={titleId} className="beui-sheet__title" ariaRole="heading">{title}</Text>
+          <Text id={titleId} className="beui-sheet__title" ariaRole="heading">{content.title}</Text>
           <ButtonBase variant="ghost" onClick={() => onOpenChange(false)}>关闭</ButtonBase>
         </View>
         {web ? (
-          <div className="beui-sheet__scroll beui-scrollbar">{children}</div>
+          <div className="beui-sheet__scroll beui-scrollbar">{content.children}</div>
         ) : (
-          <ScrollView className="beui-sheet__scroll beui-scrollbar" scrollY>{children}</ScrollView>
+          <ScrollView className="beui-sheet__scroll beui-scrollbar" scrollY scrollIntoView={scrollTo}>{content.children}</ScrollView>
         )}
-        {footer ? <View className="beui-sheet__footer">{footer}</View> : null}
+        {content.footer ? <View className="beui-sheet__footer">{content.footer}</View> : null}
       </View>
     </View>
   );

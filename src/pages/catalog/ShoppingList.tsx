@@ -1,7 +1,9 @@
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import BottomSheet from '../../components/beui/BottomSheet';
+import SwipeRow from '../../components/beui/SwipeRow';
+import UndoNotice from '../../components/beui/UndoNotice';
 import { openStockForPurchase } from '../../features/together/household';
 import ButtonBase from '../../components/beui/ButtonBase';
 import { formatIngredientAmount, type getShoppingList } from '../../features/recipes/shopping';
@@ -12,6 +14,11 @@ interface ShoppingListProps {
   list: ReturnType<typeof getShoppingList>;
   ingredientsStatus: 'loading' | 'error' | 'ready';
   open: boolean;
+  inline?: boolean;
+  recent: { id: string; name: string }[];
+  undo?: string;
+  onUndo: (id: string) => void;
+  onDismissUndo: () => void;
   onOpenChange: (open: boolean) => void;
   onRemove: (id: string) => void;
   onOpenEntry: (id: string) => void;
@@ -127,22 +134,30 @@ function ChecklistRow({ ingredient, checked, onToggle, onOpenEntry }: {
   );
 }
 
-type ShoppingContentProps = Omit<ShoppingListProps, 'open'> & {
+type ShoppingContentProps = Omit<ShoppingListProps, 'open' | 'inline'> & {
   checked: Checklist;
   onToggle: (ingredient: Ingredient) => void;
 };
 
 function ShoppingContent({
   list: { dishes, ingredients, missingDishes }, ingredientsStatus, onOpenChange, onRemove, onOpenEntry, onRetry,
-  checked, onToggle,
+  checked, onToggle, recent, undo, onUndo, onDismissUndo,
 }: ShoppingContentProps) {
   const [showDishes, setShowDishes] = useState(false);
+  const [showBought, setShowBought] = useState(false);
+  const [showRecent, setShowRecent] = useState(false);
+  const [swipe, setSwipe] = useState('');
+  const [settling, setSettling] = useState<Set<string>>(() => new Set());
+  const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
+  const root = useRef<HTMLElement | null>(null);
+  useEffect(() => () => { timers.current.forEach(clearTimeout); timers.current.clear(); }, []);
   const dishCount = `已选 ${dishes.length} 道菜`;
   const sections = ingredientSections.map((section) => ({
     ...section, rows: ingredients.filter(({ category }) => category === section.category),
   })).filter(({ rows }) => rows.length > 0);
   const isChecked = (ingredient: Ingredient) => checked.get(ingredient.key) === ingredient.checkVersion;
   const checkedCount = ingredients.filter(isChecked).length;
+  const bought = ingredients.filter((ingredient) => isChecked(ingredient) && !settling.has(ingredient.key));
   const hasAmounts = ingredients.some(({ amount }) => amount);
   const hasCookingAmounts = ingredients.some(({ uses }) => uses.some(({ basis }) => basis === '工艺用量'));
   const listGuide = [
@@ -150,13 +165,42 @@ function ShoppingContent({
     hasCookingAmounts ? '「制作步骤」的用量仅供参考，原文未注明份数。' : '',
   ].join('');
 
+  function toggle(ingredient: Ingredient) {
+    const key = ingredient.key;
+    const active = timers.current.get(key);
+    if (active) clearTimeout(active);
+    timers.current.delete(key);
+    if (!isChecked(ingredient)) {
+      setSettling((current) => new Set(current).add(key));
+      const timer = setTimeout(() => {
+        timers.current.delete(key);
+        const area = root.current;
+        const focus = area?.contains(document.activeElement) ? document.activeElement : undefined;
+        const currentRow = focus?.closest('.shopping-ingredient');
+        const next = currentRow?.nextElementSibling?.querySelector<HTMLElement>('[role=button]');
+        setSettling((current) => { const pending = new Set(current); pending.delete(key); return pending; });
+        if (currentRow) {
+          requestAnimationFrame(() => {
+            if (currentRow.isConnected) return;
+            (next?.isConnected ? next : area?.querySelector<HTMLElement>('.shopping-bought-toggle [role=button]'))?.focus();
+          });
+        }
+      }, 300);
+      timers.current.set(key, timer);
+    } else if (active) {
+      setSettling((current) => { const pending = new Set(current); pending.delete(key); return pending; });
+    }
+    onToggle(ingredient);
+  }
+
   return (
-    <View className="shopping-list">
+    <View className="shopping-list" ref={process.env.TARO_ENV === 'h5' ? root : undefined}>
+      {undo ? <UndoNotice key={undo} text="已移除菜谱" onUndo={() => onUndo(undo)} onExpire={onDismissUndo} /> : null}
       {dishes.length ? (
         <>
           <View className="shopping-toolbar">
             {ingredientsStatus === 'ready' && ingredients.length ? (
-              <Text className="shopping-toolbar__count" ariaRole="status">已备齐 {checkedCount} / {ingredients.length} 项</Text>
+              <Text className="shopping-toolbar__count" ariaRole="status">已买 {checkedCount} / {ingredients.length} 项</Text>
             ) : null}
             <ButtonBase variant="ghost" expanded={showDishes} label={dishCount} onClick={() => setShowDishes((value) => !value)}>
               <Text>{dishCount}</Text>
@@ -166,11 +210,13 @@ function ShoppingContent({
           {showDishes ? (
             <View className="shopping-dishes" ariaRole="list" ariaLabel="已选菜品">
               {dishes.map(({ id, name }) => (
-                <View className="shopping-dish" ariaRole="listitem" key={id}>
-                  <ButtonBase variant="link" label={`查看菜谱 ${name}`} onClick={() => onOpenEntry(id)}>
-                    <Text className="shopping-dish__name">{name}</Text>
-                  </ButtonBase>
-                  <ButtonBase variant="ghost" label={`移除${name}`} onClick={() => onRemove(id)}>移除</ButtonBase>
+                <View ariaRole="listitem" key={id}>
+                  <SwipeRow open={swipe === id} onOpenChange={(open) => setSwipe(open ? id : '')}
+                    label={`从清单移除${name}`} onRemove={() => { setSwipe(''); onRemove(id); }}>
+                    <ButtonBase variant="link" label={`查看菜谱 ${name}`} onClick={() => onOpenEntry(id)}>
+                      <Text className="shopping-dish__name">{name}</Text>
+                    </ButtonBase>
+                  </SwipeRow>
                 </View>
               ))}
             </View>
@@ -186,7 +232,8 @@ function ShoppingContent({
           {ingredients.length ? (
             <View className="shopping-checklist">
               <Text className="shopping-guide">{listGuide}</Text>
-              {sections.map(({ title, hint, rows }) => (
+              {sections.map((section) => ({ ...section, rows: section.rows.filter((row) => !isChecked(row) || settling.has(row.key)) }))
+                .filter(({ rows }) => rows.length).map(({ title, hint, rows }) => (
                 <View className="shopping-section" key={title}>
                   <View className="shopping-section__heading">
                     <Text className="shopping-section__title" ariaRole="heading">{title}</Text>
@@ -195,11 +242,27 @@ function ShoppingContent({
                   <View ariaRole="list" ariaLabel={title}>
                     {rows.map((ingredient) => (
                       <ChecklistRow key={ingredient.key} ingredient={ingredient} checked={isChecked(ingredient)}
-                        onToggle={() => onToggle(ingredient)} onOpenEntry={onOpenEntry} />
+                        onToggle={() => toggle(ingredient)} onOpenEntry={onOpenEntry} />
                     ))}
                   </View>
                 </View>
               ))}
+              {bought.length ? (
+                <View className="shopping-section">
+                  <View className="shopping-bought-toggle">
+                    <ButtonBase variant="row" expanded={showBought} onClick={() => setShowBought((visible) => !visible)}>
+                      <Text>已买 · {bought.length} 项</Text>
+                      <View className={`shopping-chevron${showBought ? ' shopping-chevron--expanded' : ''}`} ariaHidden />
+                    </ButtonBase>
+                  </View>
+                  {showBought ? <View ariaRole="list" ariaLabel="已买食材">
+                    {bought.map((ingredient) => (
+                      <ChecklistRow key={ingredient.key} ingredient={ingredient} checked
+                        onToggle={() => toggle(ingredient)} onOpenEntry={onOpenEntry} />
+                    ))}
+                  </View> : null}
+                </View>
+              ) : null}
             </View>
           ) : null}
           {ingredientsStatus === 'loading' && <Text className="shopping-list__empty" ariaRole="status">正在加载食材…</Text>}
@@ -216,12 +279,23 @@ function ShoppingContent({
           <ButtonBase onClick={() => onOpenChange(false)}>继续选菜</ButtonBase>
         </View>
       )}
+      {recent.length ? (
+        <View className="shopping-section">
+          <ButtonBase variant="link" expanded={showRecent} onClick={() => setShowRecent((shown) => !shown)}>最近移除 · {recent.length} 道</ButtonBase>
+          {showRecent ? recent.map(({ id, name }) => (
+            <View key={id} className="shopping-dish">
+              <Text className="shopping-dish__name">{name}</Text>
+              <ButtonBase variant="ghost" label={`恢复${name}`} onClick={() => onUndo(id)}>恢复</ButtonBase>
+            </View>
+          )) : null}
+        </View>
+      ) : null}
     </View>
   );
 }
 
-export default function ShoppingList({ open, ...content }: ShoppingListProps) {
-  const { list: { dishes, ingredients }, ingredientsStatus, onOpenChange } = content;
+export default function ShoppingList({ open, inline, ...content }: ShoppingListProps) {
+  const { list: { dishes }, onOpenChange, recent, undo, onUndo, onDismissUndo } = content;
   const [checked, setChecked] = useState(readChecklist);
 
   useEffect(() => {
@@ -241,20 +315,28 @@ export default function ShoppingList({ open, ...content }: ShoppingListProps) {
     });
   }
 
-  if (!dishes.length && !open) return null;
+  if (!dishes.length && !open && !recent.length) return null;
 
-  const count = `已选 ${dishes.length} 道菜`;
-  const ingredientCount = ingredientsStatus === 'ready' ? ` · ${ingredients.length} 项` : '';
+  if (inline) return (
+    <View className="shopping-panel" ariaRole="region" ariaLabel="食材清单">
+      <View className="shopping-panel__title">
+        <Text ariaRole="heading">食材清单</Text>
+        <ButtonBase variant="ghost" onClick={() => onOpenChange(false)}>关闭</ButtonBase>
+      </View>
+      <View className="shopping-panel__body beui-scrollbar">
+        <ShoppingContent {...content} checked={checked} onToggle={toggleIngredient} />
+      </View>
+    </View>
+  );
 
   return (
     <>
-      {dishes.length ? (
+      {dishes.length || recent.length ? (
         <View className="shopping-bar" ariaHidden={process.env.TARO_ENV === 'weapp' && open}>
-          <View className="shopping-bar__summary" ariaRole="status">
-            <Text className="shopping-bar__title">{count + ingredientCount}</Text>
-            {dishes.length === 1 ? <Text className="shopping-bar__preview">{dishes[0].name}</Text> : null}
-          </View>
-          <ButtonBase variant="solid" onClick={() => onOpenChange(true)}>查看清单</ButtonBase>
+          {!open && undo ? <UndoNotice key={undo} text="已移除菜谱" onUndo={() => onUndo(undo)} onExpire={onDismissUndo} /> : null}
+          <ButtonBase variant={dishes.length ? 'solid' : 'outline'} onClick={() => onOpenChange(true)}>
+            {dishes.length ? `食材清单 · ${dishes.length} 道菜` : '食材清单 · 最近移除'}
+          </ButtonBase>
         </View>
       ) : null}
       <BottomSheet title="食材清单" open={open} onOpenChange={onOpenChange}>

@@ -1,3 +1,4 @@
+import { useReduceMotion } from '../../components/beui/motion';
 import { Image, Input as Field, PageMeta, Text, Textarea, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import { useState } from 'react';
@@ -78,6 +79,7 @@ function FeaturedRecord({ plan, onOpen }: { plan: CompletedPlan; onOpen: () => v
 
 export default function RecordsPage() {
   const theme = useStudioTheme();
+  const reduceMotion = useReduceMotion();
   const [plans, setPlans] = useState(readPlans);
   const [chores, setChores] = useState(() => readLocal().chores);
   const [query, setQuery] = useState('');
@@ -172,7 +174,7 @@ export default function RecordsPage() {
   return (
     <>
       {isWeapp ? <PageMeta pageStyle={active ? 'overflow: hidden;' : ''} /> : null}
-      <View className={`cookmate-surface together-surface records-surface journal-theme--${theme}${editing ? ' records-surface--editing' : ''}`}>
+      <View className={`cookmate-surface${reduceMotion ? ' cookmate-reduce-motion' : ''} together-surface records-surface journal-theme--${theme}${editing ? ' records-surface--editing' : ''}`}>
         <View className="together-content records-content" ariaHidden={isWeapp && Boolean(active)}>
           <View className="records-header">
             <RecordHeading level={1} className="together-heading records-heading">我们的记录</RecordHeading>

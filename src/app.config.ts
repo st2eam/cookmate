@@ -3,14 +3,14 @@ export default defineAppConfig({
   subPackages: [{ root: 'package-recipe', pages: ['pages/detail/index'] }],
   window: {
     navigationBarTitleText: 'Cookmate',
-    navigationBarBackgroundColor: '#f9f7f0',
+    navigationBarBackgroundColor: '#f7f4ec',
     navigationBarTextStyle: 'black',
-    backgroundColor: '#f9f7f0',
+    backgroundColor: '#f7f4ec',
   },
   tabBar: {
-    backgroundColor: '#f9f7f0',
-    color: '#525a50',
-    selectedColor: '#33583a',
+    backgroundColor: '#f7f4ec',
+    color: '#525d50',
+    selectedColor: '#315740',
     borderStyle: 'white',
     list: [
       {

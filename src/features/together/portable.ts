@@ -144,10 +144,19 @@ export async function chooseRecordPhoto() {
   return photos[0];
 }
 
-export async function chooseRecordPhotos(count: number) {
+export async function chooseRecordPhotos(count: number, report?: (photos: string[], failed: number) => void) {
   const { tempFilePaths } = await Taro.chooseImage({ count, sizeType: ['compressed'], sourceType: ['album', 'camera'] });
   const photos: string[] = [];
-  for (const path of tempFilePaths.slice(0, count)) photos.push(await encodePhoto(path));
+  let failed = 0;
+  for (const path of tempFilePaths.slice(0, count)) {
+    try {
+      photos.push(await encodePhoto(path));
+    } catch (error) {
+      if (!report) throw error;
+      failed++;
+    }
+    report?.([...photos], failed);
+  }
   return photos;
 }
 

@@ -1,0 +1,53 @@
+.beui-swipe {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+  border-bottom: 1PX solid var(--beui-border);
+}
+
+.beui-swipe__front {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  background: var(--beui-paper);
+  transition: transform var(--beui-swipe-time, 180ms) var(--beui-ease);
+}
+
+.beui-swipe__front--drag { transition: none; }
+.beui-swipe__front > :first-child { flex: 1; min-width: 0; }
+
+.beui-swipe__back {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  width: 72PX;
+  place-items: center;
+  color: var(--beui-error);
+  background: var(--beui-error-surface);
+}
+
+.beui-swipe__back .beui-button,
+.beui-swipe__menu .beui-button:first-child { color: var(--beui-error); }
+
+.beui-swipe__more .beui-button { padding-inline: 8PX; }
+
+.beui-swipe__menu {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4PX;
+  background: var(--beui-linen);
+}
+
+.beui-undo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 8PX;
+  padding-inline: 12PX;
+  border: 1PX solid var(--beui-border);
+  border-radius: var(--beui-radius);
+  color: var(--beui-foreground);
+  background: var(--beui-linen);
+}

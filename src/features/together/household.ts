@@ -4,6 +4,7 @@ import config from '../../../.cloudbase/project.json';
 import { newLocalId, type ChoreLog, type ChoreTemplate, type StockBatch } from './local';
 import type { Plan } from './plans';
 import { openHomeSection } from './sections';
+import { createMutationAttempts } from './mutationAttempts';
 
 export type TaskSetup =
   | { mode: 'assigned'; assignee: string; confirmation: 'direct' | 'review' }
@@ -94,6 +95,23 @@ export async function householdCall<T>(data: Request): Promise<T> {
 
 export function householdMutation<T>(data: Request, op = newLocalId()) {
   return householdCall<T>({ ...data, op });
+}
+
+export function useHouseholdMutation(snapshot?: Snapshot) {
+  const attempts = useRef<ReturnType<typeof createMutationAttempts>>();
+  attempts.current ??= createMutationAttempts(newLocalId);
+  return async function mutate<T>(data: Request, op?: string): Promise<T> {
+    const signature = JSON.stringify([snapshot?.actor, snapshot?.homeId, data]);
+    const current = attempts.current!;
+    try {
+      const result = await householdMutation<T>(data, op ?? current.get(signature));
+      current.clear(signature);
+      return result;
+    } catch (error) {
+      if (!(error instanceof HouseholdError) || error.code !== 'UNAVAILABLE') current.clear(signature);
+      throw error;
+    }
+  };
 }
 
 export function startBrowserAuthorization() {

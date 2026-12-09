@@ -1,7 +1,7 @@
 import { ScrollView, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { VirtualRows } from './virtualRows';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
+import { recipeScrollTop, VirtualRows, type RecipeScrollAnchor } from './virtualRows';
 
 const scrollId = 'catalog-virtual-scroll';
 const probeId = 'catalog-virtual-probe';
@@ -13,12 +13,16 @@ interface VirtualRecipeListProps<T> {
   items: readonly T[];
   label: string;
   shopping: boolean;
+  anchor: MutableRefObject<RecipeScrollAnchor | undefined>;
+  restoreScroll: number;
+  fadeRows?: boolean;
+  footer?: ReactNode;
   renderItem: (item: T) => ReactNode;
   children: ReactNode;
 }
 
 export default function VirtualRecipeList<T extends { id: string }>({
-  items, label, shopping, renderItem, children,
+  items, label, shopping, anchor, restoreScroll, fadeRows, footer, renderItem, children,
 }: VirtualRecipeListProps<T>) {
   const [layout, setLayout] = useState(initialLayout);
   const [frame, setFrame] = useState<{ top: number; scrollTo?: number }>({ top: 0 });
@@ -30,11 +34,19 @@ export default function VirtualRecipeList<T extends { id: string }>({
     [items, columns, estimate, width]);
   const { start, end } = rows.window(frame.top, height, buffer);
   const previousLayout = useRef({ rows, columns, items });
+  const restored = useRef(restoreScroll);
 
   const moveTo = useCallback((top: number) => {
     liveTop.current = top;
     setFrame((previous) => ({ top, scrollTo: previous.scrollTo === top ? top + 0.01 : top }));
   }, []);
+
+  useLayoutEffect(() => {
+    if (restored.current === restoreScroll) return;
+    restored.current = restoreScroll;
+    const top = recipeScrollTop(rows, columns, items, anchor.current);
+    if (top !== undefined) moveTo(top);
+  }, [anchor, columns, items, moveTo, restoreScroll, rows]);
 
   useEffect(() => {
     let active = true;
@@ -129,6 +141,9 @@ export default function VirtualRecipeList<T extends { id: string }>({
   function onScroll(scrollTop: number) {
     const top = Math.max(0, scrollTop);
     liveTop.current = top;
+    const row = rows.rowAt(top);
+    const item = items[row * columns];
+    anchor.current = item ? { id: item.id, inset: top - rows.offset(row) } : undefined;
     const next = rows.window(top, height, buffer);
     setFrame((current) => {
       const previous = rows.window(current.top, height, buffer);
@@ -146,7 +161,7 @@ export default function VirtualRecipeList<T extends { id: string }>({
               const index = start + slot;
               const first = index * columns;
               return (
-                <View className={`catalog-virtual-row${index === 0 ? ' catalog-virtual-row--first' : ''}`}
+                <View className={`catalog-virtual-row${index === 0 ? ' catalog-virtual-row--first' : ''}${fadeRows ? ' catalog-virtual-row--fade' : ''}`}
                   data-row-index={index} ariaRole="presentation" key={items[first].id}>
                   {items.slice(first, first + columns).map(renderItem)}
                 </View>
@@ -155,6 +170,7 @@ export default function VirtualRecipeList<T extends { id: string }>({
           </View>
         </View>
       ) : children}
+      {footer}
     </>
   );
 

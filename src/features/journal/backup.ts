@@ -1,6 +1,6 @@
 import { householdCall } from '../together/household';
-import { readLocal } from '../together/local';
-import { importBackup, mergeBackup } from '../together/portable';
+import { readLocal, updateLocal } from '../together/local';
+import { mergeBackup } from '../together/portable';
 import { localJournal, writeLocalJournal, type JournalItem } from './model';
 
 type Scope = 'personal' | 'family';
@@ -145,22 +145,43 @@ export function previewBackup(text: string, existing: Set<string>) {
     invalid: (old?.invalid ?? 0) + local.length - validLocal.length + raw.entries.length - validCloud.length };
 }
 
-export async function restoreBackup(text: string, preview: ReturnType<typeof previewBackup>) {
+export async function restoreBackup(text: string, preview: ReturnType<typeof previewBackup>,
+  onProgress?: (done: number, total: number) => void) {
+  const result = { added: 0, duplicate: 0, invalid: preview.invalid - (preview.old?.invalid ?? 0) };
+  const count = (added: boolean) => { if (added) result.added++; else result.duplicate++; };
+  function restoreLocal(legacy: string) {
+    const next = updateLocal((current) => {
+      const merged = mergeBackup(legacy, current);
+      result.added += merged.added;
+      result.duplicate += merged.duplicate;
+      result.invalid += merged.invalid;
+      return merged.next;
+    });
+    if (!next) throw new Error('本机数据暂时没有恢复。');
+  }
   if (preview.backup) {
+    let done = 0;
     for (const entry of [...preview.backup.entries].sort((a, b) => order(a) - order(b))) {
-      await householdCall({ action: 'journal.backup.import', shared: preview.backup.scope === 'family', ...entry });
+      const reply = await householdCall<{ added: boolean }>({ action: 'journal.backup.import', shared: preview.backup.scope === 'family', ...entry });
+      count(reply.added);
+      onProgress?.(++done, preview.backup.entries.length);
     }
     const local = localJournal();
     const ids = new Set(local.map(({ id }) => id));
     if (preview.local?.length) {
       writeLocalJournal([...local, ...preview.local.flatMap((item) => {
-        if (ids.has(item.id)) return [];
+        const added = !ids.has(item.id);
+        count(added);
+        if (!added) return [];
         ids.add(item.id);
         return [{ ...item, actor: 'local', scope: 'local' }];
       })]);
     }
     if (preview.backup.personal?.local) {
-      if (!importBackup(JSON.stringify({ version: 1, data: preview.backup.personal.local }))) throw new Error('本机数据暂时没有恢复。');
+      restoreLocal(JSON.stringify({ version: 1, data: preview.backup.personal.local }));
     }
-  } else if (!importBackup(text)) throw new Error('本机数据暂时没有恢复。');
+  } else {
+    restoreLocal(text);
+  }
+  return result;
 }

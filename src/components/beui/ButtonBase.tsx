@@ -7,6 +7,7 @@ type ButtonBaseProps = PropsWithChildren<{
   variant?: 'outline' | 'ghost' | 'row' | 'link' | 'tab' | 'solid';
   onClick: () => void;
   disabled?: boolean;
+  busy?: boolean;
   selected?: boolean;
   pressed?: boolean;
   expanded?: boolean;
@@ -16,15 +17,17 @@ type ButtonBaseProps = PropsWithChildren<{
 }>;
 
 export default function ButtonBase({
-  children, onClick, variant = 'outline', disabled, selected, pressed, expanded, label, openType, onKeyDown,
+  children, onClick, variant = 'outline', disabled: unavailable, busy, selected, pressed, expanded, label, openType, onKeyDown,
 }: ButtonBaseProps) {
-  const className = `beui-button beui-button--${variant}${selected ? ' beui-button--selected' : ''}${pressed ? ' beui-button--checked' : ''}`;
+  const disabled = unavailable || busy;
+  const className = `beui-button beui-button--${variant}${selected ? ' beui-button--selected' : ''}${pressed ? ' beui-button--checked' : ''}${busy ? ' beui-button--busy' : ''}`;
   const role = variant === 'tab' ? 'tab' : undefined;
 
   if (process.env.TARO_ENV === 'h5') {
     const webProps = {
       tabIndex: disabled || (role && !selected) ? -1 : 0,
       'aria-disabled': disabled || undefined,
+      'aria-busy': busy || undefined,
       'aria-pressed': pressed,
       'aria-expanded': expanded,
       onKeyDown: ((event) => {

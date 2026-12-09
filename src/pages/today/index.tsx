@@ -1,3 +1,4 @@
+import { useReduceMotion } from '../../components/beui/motion';
 import { Image, Input, PageMeta, Picker, Text, Textarea, View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter, useShareAppMessage } from '@tarojs/taro';
 import { useEffect, useState } from 'react';
@@ -26,6 +27,7 @@ const isWeapp = process.env.TARO_ENV === 'weapp';
 
 export default function TodayPage({ embedded = false, focusPlanId }: { embedded?: boolean; focusPlanId?: string } = {}) {
   const theme = useStudioTheme();
+  const reduceMotion = useReduceMotion();
   const { params } = useRouter();
   const incomingActivity = findActivity(params.idea ?? '');
   const [recommendation, setRecommendation] = useState(() => ({
@@ -61,6 +63,13 @@ export default function TodayPage({ embedded = false, focusPlanId }: { embedded?
   const openPlans = groups.flatMap((group) => group.plans);
   const next = groups[1].plans[0];
   const pendingPreview = [...groups[0].plans, ...groups[2].plans].slice(0, 2);
+  const todayKey = localDate(today);
+  const embeddedGroups = [
+    { label: '今天', plans: groups[1].plans.filter(({ scheduledAt }) => scheduledAt?.startsWith(todayKey)) },
+    { label: '近期', plans: groups[1].plans.filter(({ scheduledAt }) => !scheduledAt?.startsWith(todayKey)) },
+    { label: '待改期', plans: groups[0].plans },
+    { label: '无日期', plans: groups[2].plans },
+  ];
   const suggestionSaved = openPlans.some((plan) => plan.activityId === activity.id);
 
   const onShow = () => {
@@ -280,7 +289,7 @@ export default function TodayPage({ embedded = false, focusPlanId }: { embedded?
   const priority = nextPlan || hasSharedPlans ? (
     <View className="today-priority" key="priority">
       <SharedPlans {...household} focusId={focusPlanId} />
-      {nextPlan}
+      {embedded ? null : nextPlan}
     </View>
   ) : null;
   const scheduleEditor = panel === 'edit' && hasSchedule;
@@ -288,7 +297,7 @@ export default function TodayPage({ embedded = false, focusPlanId }: { embedded?
   return (
     <>
       {isWeapp ? <PageMeta pageStyle={panel ? 'overflow: hidden;' : ''} /> : null}
-      <View className={`cookmate-surface together-surface today-surface journal-theme--${theme}${embedded ? ' today-surface--embedded' : ''}${panel ? ` together-surface--${panel}` : ''}${scheduleEditor ? ' today-surface--schedule' : ''}`}>
+      <View className={`cookmate-surface${reduceMotion ? ' cookmate-reduce-motion' : ''} together-surface today-surface journal-theme--${theme}${embedded ? ' today-surface--embedded' : ''}${panel ? ` together-surface--${panel}` : ''}${scheduleEditor ? ' today-surface--schedule' : ''}`}>
         <View className="today-content" ariaHidden={isWeapp && Boolean(panel)}>
           <View className="today-header">
             <Text className="today-title" ariaRole="heading">{embedded ? '共同待办' : '今天'}</Text>
@@ -320,7 +329,20 @@ export default function TodayPage({ embedded = false, focusPlanId }: { embedded?
                 <Text>{embedded ? '新建待办' : '新建计划'}</Text>
               </ButtonBase>
             </View>
-            {pendingPreview.map((plan) => (
+            {embedded ? embeddedGroups.filter((group) => group.plans.length).map((group) => (
+              <View className="today-local-group" key={group.label}>
+                <Text className="today-section-title" ariaRole="heading">{group.label}</Text>
+                {group.plans.slice(0, 3).map((plan) => (
+                  <View key={plan.id} className="today-list-preview">
+                    <ButtonBase variant="row" onClick={() => openPlan(plan)}>
+                      <Text className="today-list-preview-title">{plan.title}</Text>
+                      {plan.scheduledAt ? <Text className="today-list-status">{formatDateTime(plan.scheduledAt)}</Text> : null}
+                    </ButtonBase>
+                  </View>
+                ))}
+                {group.plans.length > 3 ? <ButtonBase variant="link" onClick={() => setPanel('ideas')}>查看全部待办</ButtonBase> : null}
+              </View>
+            )) : pendingPreview.map((plan) => (
               <View className="today-list-preview" key={plan.id}>
                 <ButtonBase variant="row" label={`查看计划：${plan.title}，${plan.scheduledAt ? '待改期' : '时间待定'}`} onClick={() => openPlan(plan)}>
                   <Text className="today-list-preview-title">{plan.title}</Text>
@@ -329,6 +351,9 @@ export default function TodayPage({ embedded = false, focusPlanId }: { embedded?
                 </ButtonBase>
               </View>
             ))}
+            {embedded ? <ButtonBase variant="link" onClick={() => {
+              void Taro.navigateTo({ url: '/pages/records/index' });
+            }}>查看完成记录</ButtonBase> : null}
           </View>
         </View>
 

@@ -236,6 +236,14 @@
 
 .cooking-intro { min-width: 0; }
 
+.cooking-progress { flex: none; padding: 4PX 16PX; border-bottom: 1PX solid var(--beui-border); }
+.cooking-scroll--active .cooking-spread { animation: cooking-fade var(--beui-step-time) linear both; }
+
+@keyframes cooking-fade {
+  from { opacity: .45; }
+  to { opacity: 1; }
+}
+
 @media (min-width: 760PX) {
   .cooking-spread {
     display: grid;

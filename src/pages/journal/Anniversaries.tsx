@@ -40,6 +40,9 @@ export default function Anniversaries({ journal, feed, idea }: { journal: Journa
     }).sort((a, b) => Number(Boolean(b.item.pinned)) - Number(Boolean(a.item.pinned)) || a.days - b.days);
   const moodsFor = (on: string) => journal.items.filter((item) => item.kind === 'mood' && item.on === on);
   const todayMood = moodsFor(localDate(now)).find(({ actor }) => actor === journal.snapshot?.actor || actor === 'local');
+  const nextAnniversaryEntry = anniversaries.reduce<(typeof anniversaries)[number] | undefined>(
+    (next, entry) => !next || entry.days < next.days ? entry : next, undefined);
+  const selectedMood = moodsFor(moodDate).find(({ actor }) => actor === journal.snapshot?.actor || actor === 'local');
   const dateLabel = `${now.getMonth() + 1}月${now.getDate()}日`;
   const ordered = [...new Set([...(appearance?.order ?? []), ...moduleOrder])].filter((key) => !appearance?.hidden?.includes(key));
   const standardLayout = moduleOrder.every((key, index) => key === ordered[index]);
@@ -49,7 +52,7 @@ export default function Anniversaries({ journal, feed, idea }: { journal: Journa
   function edit(target: Target, item?: JournalItem) {
     setError('');
     setEditor({ target, item });
-    setValues(item ?? { on: localDate(now), time: '00:00', calendar: 'solar' });
+    setValues(item ?? { on: target === 'mood' ? moodDate : localDate(now), time: '00:00', calendar: 'solar' });
   }
   function patch(value: JournalValue) { setValues((current) => ({ ...current, ...value })); }
 
@@ -78,8 +81,8 @@ export default function Anniversaries({ journal, feed, idea }: { journal: Journa
     anniversary: <View className="journal-panel journal-milestones" key="anniversary">
       <View className="journal-section-head"><Text className="journal-heading" ariaRole="heading">纪念日</Text>
         <ButtonBase variant="link" onClick={() => edit('anniversary')}>添加</ButtonBase></View>
-      {anniversaries.length ? anniversaries.map(({ item, next, days }) => (
-        <View className="journal-countdown" key={item.id}>
+      {anniversaries.length ? [nextAnniversaryEntry!, ...anniversaries.filter((entry) => entry !== nextAnniversaryEntry)].map(({ item, next, days }, index) => (
+        <View className={`journal-countdown${index === 0 ? ' journal-countdown--next' : ''}`} key={item.id}>
           <ButtonBase variant="row" onClick={() => edit('anniversary', item)}>
             <View><Text className="journal-row-name">{item.title}</Text>
               <Text className="journal-meta">{item.calendar === 'lunar' ? `农历${item.leap ? '闰' : ''}${item.month}月${item.day}日` : next}{item.pinned ? ' · 已置顶' : ''}</Text></View>
@@ -91,7 +94,7 @@ export default function Anniversaries({ journal, feed, idea }: { journal: Journa
     mood: <View className="journal-panel journal-mood" key="mood">
       <View className="journal-section-head"><View><Text className="journal-heading" ariaRole="heading">今日心情</Text>
         <Text className="journal-meta">{todayMood?.title ?? dateLabel}</Text></View>
-        <ButtonBase variant="outline" onClick={() => edit('mood', todayMood)}>{todayMood ? '改一改' : '记心情'}</ButtonBase></View>
+        <ButtonBase variant="outline" onClick={() => edit('mood', selectedMood)}>{selectedMood ? '改心情' : '记心情'}</ButtonBase></View>
       <View className="journal-month-controls">
         <ButtonBase label="上个月" variant="ghost" onClick={() => setVisibleMonth(new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - 1, 1))}>上月</ButtonBase>
         <Text className="journal-month">{visibleMonth.getFullYear()} 年 {visibleMonth.getMonth() + 1} 月</Text>

@@ -1,11 +1,11 @@
 import { Input, Picker, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import BottomSheet from '../../components/beui/BottomSheet';
 import ButtonBase from '../../components/beui/ButtonBase';
 import { openCatalog } from '../../features/recipes/navigation';
 import { openRecipeEntry } from '../../features/recipes/routes';
-import { householdMutation, type Notice, type SharedPlan, type useHousehold } from '../../features/together/household';
+import { useHouseholdMutation, type Notice, type SharedPlan, type useHousehold } from '../../features/together/household';
 import { isFuturePlanTime, localDate, exportAppointment, type Plan } from '../../features/together/plans';
 
 import TaskActions, { taskLabel } from './TaskActions';
@@ -22,6 +22,8 @@ export default function SharedPlans({ snapshot, state, refresh, focusId }: Retur
   const [place, setPlace] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const locked = useRef(false);
+  const mutate = useHouseholdMutation(snapshot);
   const [showNotices, setShowNotices] = useState(false);
   const [showCompleted, setShowCompleted] = useState(false);
   useEffect(() => { if (focusId) setActiveId(focusId); }, [focusId]);
@@ -44,11 +46,12 @@ export default function SharedPlans({ snapshot, state, refresh, focusId }: Retur
   }
 
   async function change(change: string, input: Record<string, unknown> = {}) {
-    if (!active || disabled) return;
+    if (!active || disabled || locked.current) return;
+    locked.current = true;
     setBusy(true);
     setError('');
     try {
-      await householdMutation({ action: 'plan.change', change, id: active.id, version: active.version, ...input });
+      await mutate({ action: 'plan.change', change, id: active.id, version: active.version, ...input });
       await refresh();
       setEditing(false);
       if (change === 'cancel' || change === 'abandon') setActiveId('');
@@ -56,13 +59,14 @@ export default function SharedPlans({ snapshot, state, refresh, focusId }: Retur
       setError(failure instanceof Error ? failure.message : '更新失败，请重试。');
       await refresh();
     } finally {
+      locked.current = false;
       setBusy(false);
     }
   }
 
   function selectNotice(notice: Notice) {
     select(notice.planId);
-    if (!disabled) void householdMutation({ action: 'notice.read', id: notice.id, version: notice.version })
+    if (!disabled) void mutate({ action: 'notice.read', id: notice.id, version: notice.version })
       .then(refresh, () => { void refresh(); });
   }
 

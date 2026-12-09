@@ -11,7 +11,8 @@
 .beui-sheet__shade {
   position: absolute;
   inset: 0;
-  background: #20281e70;
+  background: rgba(32, 40, 31, .36);
+  animation: sheet-shade-in var(--beui-motion-fast, 160ms) linear both;
 }
 
 .beui-sheet__panel {
@@ -27,10 +28,28 @@
   max-height: var(--beui-sheet-available, 100vh);
   padding-bottom: env(safe-area-inset-bottom, 0px);
   overflow: hidden;
-  border-radius: 16PX 16PX 0 0;
+  border-radius: 20PX 20PX 0 0;
   background: var(--beui-paper);
+  box-shadow: 0 8PX 24PX rgba(32, 40, 31, .1);
   transform: translateX(-50%);
-  animation: sheet-enter 260ms cubic-bezier(.32, .72, 0, 1) both;
+  animation: sheet-enter var(--beui-sheet-time, 240ms) var(--beui-enter, ease-out) both;
+}
+
+.beui-sheet--keyboard .beui-sheet__panel { padding-bottom: 0; }
+.beui-sheet--reduce-motion .beui-sheet__panel,
+.beui-sheet--reduce-motion .beui-sheet__shade { animation: none; }
+.beui-sheet--closing { pointer-events: none; }
+.beui-sheet--closing .beui-sheet__panel { animation: sheet-exit 180ms cubic-bezier(.4, 0, 1, 1) both; }
+.beui-sheet--closing .beui-sheet__shade { animation: sheet-shade-out 140ms linear both; }
+
+@media (max-width: 767PX) {
+  .beui-sheet--editor .beui-sheet__panel { height: 100%; border-radius: 0; }
+}
+
+.beui-sheet--keyboard .beui-sheet__panel { max-height: 100%; }
+
+@media (min-width: 768PX) {
+  .beui-sheet { --beui-sheet-distance: 8PX; }
 }
 
 .beui-sheet__header {
@@ -79,9 +98,17 @@
 .beui-sheet__footer > .beui-button { min-height: 44PX; }
 
 @keyframes sheet-enter {
-  from { transform: translate(-50%, 100%); }
-  to { transform: translate(-50%, 0); }
+  from { opacity: 0; transform: translate(-50%, var(--beui-sheet-distance, 24PX)); }
+  to { opacity: 1; transform: translate(-50%, 0); }
 }
+
+@keyframes sheet-exit {
+  from { opacity: 1; transform: translate(-50%, 0); }
+  to { opacity: 0; transform: translate(-50%, var(--beui-sheet-distance, 24PX)); }
+}
+
+@keyframes sheet-shade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-shade-out { from { opacity: 1; } to { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   .beui-sheet__panel { animation: none; }

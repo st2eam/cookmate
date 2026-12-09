@@ -401,3 +401,5 @@
   height: 120px;
   border-radius: 12px;
 }
+.today-local-group { padding-top: 12PX; }
+.today-local-group > .today-section-title { display: block; margin-bottom: 4PX; }

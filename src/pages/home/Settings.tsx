@@ -2,6 +2,7 @@ import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useState } from 'react';
 import ButtonBase from '../../components/beui/ButtonBase';
+import { readReduceMotion, saveReduceMotion } from '../../components/beui/motion';
 import { readLocal, updateLocal, type Preferences } from '../../features/together/local';
 import Backup from '../profile/Backup';
 import type { Snapshot } from '../../features/together/household';
@@ -14,6 +15,8 @@ const choices: { key: Preferences['homeFirst']; label: string }[] = [
 
 export default function Settings({ snapshot }: { snapshot?: Snapshot }) {
   const [preferences, setPreferences] = useState(() => readLocal().preferences);
+  const [reduceMotion, setReduceMotion] = useState(readReduceMotion);
+  const [settingsError, setSettingsError] = useState('');
   function change(patch: Partial<Preferences>) {
     const next = updateLocal((data) => ({ ...data, preferences: { ...data.preferences, ...patch } }));
     if (next) setPreferences(next.preferences);
@@ -32,6 +35,18 @@ export default function Settings({ snapshot }: { snapshot?: Snapshot }) {
         onClick={() => change({ cookingContrast: !preferences.cookingContrast })}>
         高对比阅读 · {preferences.cookingContrast ? '已开启' : '已关闭'}
       </ButtonBase>
+      <ButtonBase pressed={reduceMotion} variant="row" onClick={() => {
+        try {
+          saveReduceMotion(!reduceMotion);
+          setReduceMotion(!reduceMotion);
+          setSettingsError('');
+        } catch {
+          setSettingsError('保存偏好失败，请检查本机存储后重试。');
+        }
+      }}>
+        <Text>减少动态效果</Text><Text>{reduceMotion ? '已开启' : '已关闭'}</Text>
+      </ButtonBase>
+      {settingsError ? <Text className="journal-error" ariaRole="status">{settingsError}</Text> : null}
     </View>
     <View className="home-section">
       <Text className="home-subtitle" ariaRole="heading">跨平台访问</Text>

@@ -84,9 +84,9 @@
 
 .together-field {
   box-sizing: border-box;
-  min-height: 88px;
+  min-height: 44PX;
   padding: 16px 22px;
-  border: 1PX solid var(--beui-border);
+  border: 1PX solid var(--beui-control-border);
   border-radius: var(--beui-radius);
   background: var(--beui-paper);
   color: var(--beui-foreground);

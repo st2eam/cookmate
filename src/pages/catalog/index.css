@@ -1,7 +1,16 @@
 .cookmate-surface.catalog-page {
   height: 100vh;
+  height: 100dvh;
   min-height: 0;
   overflow: hidden;
+}
+
+.catalog-page--with-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260PX, 360PX);
+  width: 100%;
+  max-width: 1120PX;
+  margin-inline: auto;
 }
 
 .taro_tabbar_page .catalog-page {
@@ -10,10 +19,15 @@
   height: calc(100dvh - var(--catalog-tabbar-space));
 }
 
+.cookmate-surface.catalog-page--embedded,
+.taro_tabbar_page .catalog-page--embedded {
+  height: 100%;
+}
+
 .catalog {
   --catalog-paper: var(--beui-paper);
-  --catalog-gutter: 12PX;
-  --catalog-photo-size: 74PX;
+  --catalog-gutter: 20PX;
+  --catalog-photo-size: 56PX;
   --catalog-card-gap: 8PX;
   --catalog-columns: 1;
   display: flex;
@@ -34,7 +48,7 @@
   display: block;
   margin-bottom: 14PX;
   color: var(--beui-accent);
-  font: 600 34PX/1.2 var(--beui-heading-face);
+  font: 650 24PX/1.25 system-ui, sans-serif;
   letter-spacing: -.025em;
   line-height: 1.2;
 }
@@ -45,7 +59,7 @@
 }
 
 .catalog-header .beui-field__input {
-  font-size: 15PX;
+  font-size: 16PX;
 }
 
 .catalog-menu {
@@ -53,7 +67,6 @@
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  border-block: 1PX solid var(--beui-border);
 }
 
 .catalog-categories {
@@ -117,7 +130,7 @@
 
 .catalog-section-title {
   color: var(--beui-accent);
-  font: 600 23PX/1.25 var(--beui-heading-face);
+  font: 650 18PX/1.3 system-ui, sans-serif;
 }
 
 .catalog-count {
@@ -180,6 +193,24 @@
   padding-top: 0;
 }
 
+.catalog-virtual-row--fade { animation: catalog-fade var(--beui-swap-time) linear both; }
+
+@keyframes catalog-fade {
+  from { opacity: .45; }
+  to { opacity: 1; }
+}
+
+.catalog-class-control { padding-inline: var(--catalog-gutter); }
+.catalog-class-control .beui-button { padding-inline: 0; color: var(--beui-accent); }
+.catalog-class-options { padding: 0 20PX 20PX; }
+.catalog-class-options .beui-button { border-bottom: 1PX solid var(--beui-border); }
+.catalog-class-options .beui-button--checked { color: var(--beui-accent); background: var(--beui-hover); font-weight: 650; }
+.catalog-browse { padding: 2PX var(--catalog-gutter) 18PX; }
+.catalog-browse .beui-button { width: 100%; }
+
+.catalog-skeleton { display: grid; gap: 8PX; padding: 16PX var(--catalog-gutter); }
+.catalog-skeleton__row { height: 72PX; border-radius: 12PX; background: var(--beui-linen); }
+
 .catalog-card {
   display: flex;
   min-width: 0;
@@ -239,6 +270,10 @@
 }
 
 .catalog-recipe-name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   color: var(--beui-foreground);
   font-size: 16PX;
   font-weight: 650;
@@ -304,8 +339,18 @@
   display: none;
 }
 
+.beui-button--checked .catalog-card-toggle::before {
+  width: 11PX;
+  height: 6PX;
+  border: solid currentColor;
+  border-width: 0 0 2PX 2PX;
+  border-radius: 0;
+  background: transparent;
+  transform: translate(-50%, -65%) rotate(-45deg);
+}
+
 .catalog--shopping {
-  padding-bottom: calc(176px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(72PX + env(safe-area-inset-bottom, 0px));
 }
 
 .catalog-empty {
@@ -328,7 +373,6 @@
 @media (min-width: 560PX) {
   .catalog {
     --catalog-gutter: 20PX;
-    --catalog-photo-size: 84PX;
     --catalog-card-gap: 12PX;
   }
 
@@ -379,3 +423,6 @@
   color: var(--beui-muted);
   font-size: 28px;
 }
+
+.catalog-page--with-panel .catalog { --catalog-columns: 1; }
+.catalog-page--with-panel .catalog-results--recommendations { --catalog-columns: 1; }

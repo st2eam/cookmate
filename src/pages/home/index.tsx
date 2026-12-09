@@ -1,13 +1,14 @@
+import { useReduceMotion } from '../../components/beui/motion';
 import { Input, Picker, Text, View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter, useShareAppMessage } from '@tarojs/taro';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import BottomSheet from '../../components/beui/BottomSheet';
 import ButtonBase from '../../components/beui/ButtonBase';
 import Tabs from '../../components/beui/Tabs';
 import { openTaskDraft } from '../../features/together/taskDraft';
 import { openCatalog } from '../../features/recipes/navigation';
 import {
-  homeRoute, householdCall, householdEnabled, householdMutation, startBrowserAuthorization, takeStockIntent, useHousehold, webRoot,
+  homeRoute, householdCall, householdEnabled, startBrowserAuthorization, takeStockIntent, useHousehold, useHouseholdMutation, webRoot,
 } from '../../features/together/household';
 import { expiryDays, newLocalId, readLocal, stockQuantity, subtractQuantity, updateLocal, upsert,
   type ChoreLog, type ChoreTemplate, type StockBatch } from '../../features/together/local';
@@ -52,6 +53,7 @@ export default function HomePage({ surface = 'home' } = {}) {
   const { params } = useRouter();
   const profile = surface === 'profile';
   const theme = useStudioTheme();
+  const reduceMotion = useReduceMotion();
   const [tab, setTab] = useState(() => params.invite ? 'family' : profile ? 'profile' : takeHomeSection() ?? 'catalog');
   const [focus, setFocus] = useState(() => profile ? undefined : takeHomeTarget());
   const [data, setData] = useState(readLocal);
@@ -65,6 +67,8 @@ export default function HomePage({ surface = 'home' } = {}) {
   const [expiresOn, setExpiresOn] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
+  const locked = useRef(false);
+  const [stockConflict, setStockConflict] = useState(false);
   const [showArchive, setShowArchive] = useState(false);
   const [showOlderChores, setShowOlderChores] = useState(false);
   const [authCode, setAuthCode] = useState('');
@@ -74,6 +78,7 @@ export default function HomePage({ surface = 'home' } = {}) {
   const [shareCode, setShareCode] = useState('');
   const [selected, setSelected] = useState<string[]>([]);
   const { snapshot, state, refresh } = useHousehold();
+  const householdMutation = useHouseholdMutation(snapshot);
 
   const hasFamily = Boolean(snapshot?.homeId);
   const shared = hasFamily && !personal;
@@ -89,6 +94,14 @@ export default function HomePage({ surface = 'home' } = {}) {
   const ordered = stock.filter(({ quantity: remaining }) => showArchive || remaining > 0)
     .slice().sort((a, b) => Number(a.quantity === 0) - Number(b.quantity === 0) ||
       (a.expiresOn ?? '9999').localeCompare(b.expiresOn ?? '9999') || a.title.localeCompare(b.title));
+  const stockGroups = [
+    { name: '快到期', items: ordered.filter((batch) => batch.quantity > 0 && expiryDays(batch, today) >= 0 && expiryDays(batch, today) <= 3) },
+    { name: '可用', items: ordered.filter((batch) => batch.quantity > 0 && expiryDays(batch, today) > 3) },
+    { name: '已过期', items: ordered.filter((batch) => batch.quantity > 0 && expiryDays(batch, today) < 0) },
+    { name: '已用完', items: ordered.filter((batch) => batch.quantity === 0) },
+  ];
+  const stockId = editor?.kind === 'stock' ? editor.id : editor?.kind === 'consume' ? editor.batch.id : undefined;
+  const latestStock = stockConflict ? stock.find(({ id }) => stockId === id) : undefined;
   const transfers: Transfer[] = [
     ...data.templates.map((item): Transfer => ({ kind: 'template', item })),
     ...data.chores.map((item): Transfer => ({ kind: 'chore', item })),
@@ -143,20 +156,25 @@ export default function HomePage({ surface = 'home' } = {}) {
   }
 
   async function run(action: () => Promise<void>) {
+    if (locked.current) return;
+    locked.current = true;
     setBusy(true);
     setMessage('');
     try {
       await action();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : '操作没完成，请重试。');
-      void refresh();
+      if (stockId && error && typeof error === 'object' && 'code' in error && error.code === 'CONFLICT') setStockConflict(true);
+      await refresh();
     } finally {
+      locked.current = false;
       setBusy(false);
     }
   }
 
   function openStock(batch?: StockBatch & { version?: number }, name = '') {
     setMessage('');
+    setStockConflict(false);
     setTitle(batch?.title ?? name);
     setQuantity(batch ? String(batch.quantity) : '1');
     setUnit(batch?.unit ?? '');
@@ -232,7 +250,7 @@ export default function HomePage({ surface = 'home' } = {}) {
     setMessage('已移入家庭');
   }
 
-  return <View className={`cookmate-surface together-surface studio-shell journal-theme--${theme}${profile ? '' : ' studio-shell--home'}${tab === 'catalog' ? ' studio-shell--catalog' : ''}`}>
+  return <View className={`cookmate-surface${reduceMotion ? ' cookmate-reduce-motion' : ''} together-surface studio-shell journal-theme--${theme}${profile ? '' : ' studio-shell--home'}${tab === 'catalog' ? ' studio-shell--catalog' : ''}`}>
     <View className="studio-frame">
       <View className="studio-header">
         <Text className="studio-title" ariaRole="heading">{profile ? '我的' : '家'}</Text>
@@ -251,7 +269,10 @@ export default function HomePage({ surface = 'home' } = {}) {
         <ButtonBase variant={personal ? 'solid' : 'outline'} pressed={personal} onClick={() => setPersonal(true)}>本机</ButtonBase>
       </View> : null}
       {state === 'offline' && (shared || tab === 'family')
-        ? <Text className="together-muted" ariaRole="status">目前无法同步家庭，联网后可重试。</Text> : null}
+        ? <View className="together-actions">
+          <Text className="together-muted" ariaRole="status">目前无法同步家庭。</Text>
+          <ButtonBase variant="link" onClick={() => { void refresh(); }}>重试同步</ButtonBase>
+        </View> : null}
       {tab === 'chores' ? <View className="home-stack">
         <View className="home-section">
         <View className="home-toolbar">
@@ -301,7 +322,9 @@ export default function HomePage({ surface = 'home' } = {}) {
           <ButtonBase variant="solid" disabled={busy || (shared && state !== 'ready')} onClick={() => openStock()}>记入库</ButtonBase>
         </View>
         {!ordered.length ? <Text className="together-muted">买回家的食材和用品，都可以从这里记一笔。</Text> : null}
-        {ordered.map((batch) => {
+        {stockGroups.filter(({ items }) => items.length).map(({ name, items }) => <View className="home-section" key={name}>
+          <Text className="home-subtitle" ariaRole="heading">{name}</Text>
+          {items.map((batch) => {
           const remaining = expiryDays(batch, today);
           const status = batch.quantity === 0 ? '已用完' : remaining < 0 ? '已过期' : remaining === 0 ? '今天到期' :
             remaining <= 3 ? `${remaining} 天内到期` : '';
@@ -314,7 +337,7 @@ export default function HomePage({ surface = 'home' } = {}) {
             </View>
             {batch.quantity > 0 ? <View className="together-actions">
               <ButtonBase variant="link" disabled={busy || (shared && state !== 'ready')} onClick={() => {
-                setQuantity('1'); setMessage(''); setEditor({ kind: 'consume', batch, version: batch.version });
+                setQuantity('1'); setMessage(''); setStockConflict(false); setEditor({ kind: 'consume', batch, version: batch.version });
               }}>用掉一些</ButtonBase>
               <ButtonBase variant="link" disabled={busy || (shared && state !== 'ready')} onClick={() => openStock(batch)}>编辑</ButtonBase>
               {remaining >= 0 && remaining <= 3 ? <ButtonBase variant="link" onClick={() => {
@@ -322,7 +345,8 @@ export default function HomePage({ surface = 'home' } = {}) {
               }}>找菜谱</ButtonBase> : null}
             </View> : null}
           </View>;
-        })}
+          })}
+        </View>)}
         {stock.some((batch) => batch.quantity === 0) ? <ButtonBase variant="link" onClick={() => setShowArchive((value) => !value)}>
           {showArchive ? '隐藏用完的批次' : '查看用完的批次'}
         </ButtonBase> : null}
@@ -422,7 +446,8 @@ export default function HomePage({ surface = 'home' } = {}) {
     </View> : null}
     <BottomSheet open={Boolean(editor)} title={editor?.kind === 'consume' ? '使用库存' : editor?.kind === 'template' ? '添加家务' : editor?.kind === 'review' ? '确认打卡' : '记录库存'}
       onOpenChange={(open) => { if (!open && !busy) { setEditor(undefined); setMessage(''); } }}
-      footer={editor ? <ButtonBase variant="solid" disabled={busy || (shared && state !== 'ready')} onClick={() => { void run(saveEditor); }}>保存</ButtonBase> : null}>
+      footer={editor ? <ButtonBase variant="solid" disabled={busy || (Boolean(stockId) && stockConflict) || (shared && state !== 'ready')}
+        onClick={() => { void run(saveEditor); }}>{busy ? '正在保存…' : '保存'}</ButtonBase> : null}>
       {editor ? <View className="together-sheet-body">
         {editor.kind === 'review' ? <>
           <Text>{editor.item.title}</Text>
@@ -443,6 +468,19 @@ export default function HomePage({ surface = 'home' } = {}) {
           <DateField label="到期日（选填）" value={expiresOn} onChange={setExpiresOn} optional />
         </> : null}
         {message ? <Text className="home-expiry" ariaRole="status">{message}</Text> : null}
+        {stockConflict && stockId && editor ? (
+          <View className="home-section">
+            {latestStock ? <>
+              <Text className="together-muted">最新库存 · {latestStock.title} · {latestStock.quantity} {latestStock.unit}</Text>
+              <ButtonBase onClick={() => {
+                if (editor.kind === 'stock') setEditor({ ...editor, version: latestStock.version });
+                else if (editor.kind === 'consume') setEditor({ ...editor, batch: latestStock, version: latestStock.version });
+                setStockConflict(false);
+                setMessage('');
+              }}>保留输入并使用最新版本</ButtonBase>
+            </> : <ButtonBase onClick={() => { void refresh(); }}>刷新库存</ButtonBase>}
+          </View>
+        ) : null}
       </View> : null}
     </BottomSheet>
   </View>;

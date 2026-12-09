@@ -1,3 +1,4 @@
+import { useReduceMotion } from '../../../components/beui/motion';
 import { Image, ScrollView, Swiper, SwiperItem, Text, View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter, useShareAppMessage } from '@tarojs/taro';
 import { Fragment, useState, type ReactNode } from 'react';
@@ -200,15 +201,16 @@ function CardImage({ url, caption, description, load, cover = false }: EntryImag
 }
 
 function CardScroll({ active, children }: { active: boolean; children: ReactNode }) {
+  const className = `cooking-scroll beui-scrollbar${active ? ' cooking-scroll--active' : ''}`;
   if (process.env.TARO_ENV === 'h5') {
     return (
-      <div className="cooking-scroll beui-scrollbar" aria-hidden={!active}
+      <div className={className} aria-hidden={!active}
         ref={(node) => { if (node) node.inert = !active; }}>
         {children}
       </div>
     );
   }
-  return <ScrollView className="cooking-scroll beui-scrollbar" scrollY ariaHidden={!active}>{children}</ScrollView>;
+  return <ScrollView className={className} scrollY ariaHidden={!active}>{children}</ScrollView>;
 }
 
 function CookingCards({ entry, data: { cover, steps, ingredientSections } }: { entry: Entry; data: CookingCardsData }) {
@@ -228,7 +230,12 @@ function CookingCards({ entry, data: { cover, steps, ingredientSections } }: { e
 
   return (
     <>
-      <Swiper className="cooking-swiper" current={page} duration={240}
+      {!onCover ? (
+        <View className="cooking-progress">
+          <Text className="cooking-step-number" ariaRole="status">第 {page} 步 / 共 {steps.length} 步</Text>
+        </View>
+      ) : null}
+      <Swiper className="cooking-swiper" current={page} duration={0}
         onChange={({ detail }) => setPage(detail.current)}>
         <SwiperItem>
           <CardScroll active={onCover}>
@@ -255,7 +262,6 @@ function CookingCards({ entry, data: { cover, steps, ingredientSections } }: { e
                 <View className="cooking-spread">
                   <CardImage {...image} load={Math.abs(number - page) <= 1} />
                   <View className="cooking-intro">
-                    <Text className="cooking-step-number" ariaRole="heading">第 {number} 步 / 共 {steps.length} 步</Text>
                     <View className="cooking-step-text">
                       {stage ? <Text className="cooking-step-stage">{stage}</Text> : null}
                       <LinkedText {...step} />
@@ -276,8 +282,8 @@ function CookingCards({ entry, data: { cover, steps, ingredientSections } }: { e
             <ButtonBase variant="ghost" onClick={() => setPanel('ingredients')}>配料</ButtonBase>
           </>
         )}
-        <ButtonBase variant="solid" onClick={() => setPage(page + 1)} disabled={isLast}>
-          {onCover ? '开始做' : '下一步'}
+        <ButtonBase variant="solid" onClick={() => setPage(isLast ? 0 : page + 1)}>
+          {onCover ? '开始做' : isLast ? '回到菜谱' : '下一步'}
         </ButtonBase>
       </View>
       <BottomSheet open={panel !== null} title={panel === 'ingredients' ? '配料' : '菜谱资料'}
@@ -316,6 +322,7 @@ function returnToPreviousPage() {
 
 export default function DetailPage() {
   const theme = useStudioTheme();
+  const reduceMotion = useReduceMotion();
   const { params } = useRouter();
   const [contrast, setContrast] = useState(() => readLocal().preferences.cookingContrast);
   useDidShow(() => setContrast(readLocal().preferences.cookingContrast));
@@ -327,7 +334,7 @@ export default function DetailPage() {
   const cookingCards = entry?.type === 'recipe' && entry.cookingCards?.steps.length ? entry.cookingCards : undefined;
 
   return (
-    <View className={`cookmate-surface journal-theme--${theme}`}>
+    <View className={`cookmate-surface${reduceMotion ? ' cookmate-reduce-motion' : ''} journal-theme--${theme}`}>
       <View className={`detail${cookingCards ? ' detail--cards' : ''}${contrast ? ' detail--contrast' : ''}`}>
         {process.env.TARO_ENV === 'h5' && id && (entry || result.status !== 'ready') && (
           <View className="detail-back"><ButtonBase variant="ghost" onClick={returnToPreviousPage}>返回</ButtonBase></View>

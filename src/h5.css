@@ -1,12 +1,12 @@
 /* These rules target Taro's browser wrappers, which are absent from the mini program. */
 body,
 .taro-tabbar__panel {
-  background: #f9f7f0;
+  background: #f7f4ec;
 }
 
 .taro_navigation_page:has(.cookmate-surface) {
   /* Taro applies its page background inline on standalone routes. */
-  background-color: #f9f7f0 !important;
+  background-color: #f7f4ec !important;
 }
 
 .taro_page:has(.catalog-page) {

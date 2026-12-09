@@ -1,3 +1,4 @@
+import { useReduceMotion } from '../../components/beui/motion';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import { useEffect, useState } from 'react';
@@ -9,7 +10,6 @@ import { openHomeSection } from '../../features/together/sections';
 import Anniversaries from './Anniversaries';
 import Diary from './Diary';
 import Footprints from './Footprints';
-import ButtonBase from '../../components/beui/ButtonBase';
 import '../together.css';
 
 const tabs = [{ id: 'anniversary', name: '纪念日' }, { id: 'diary', name: '日记' }, { id: 'map', name: '地图' }];
@@ -22,6 +22,7 @@ export default function JournalPage() {
   const journal = useJournal(snapshot);
   const appearance = journal.items.find((item) => item.kind === 'appearance');
   const theme = useStudioTheme();
+  const reduceMotion = useReduceMotion();
   useEffect(() => rememberTheme(appearance?.theme), [appearance?.theme]);
 
   function showPlace(id: string) { setPlaceId(id); setTab('map'); }
@@ -41,7 +42,7 @@ export default function JournalPage() {
   });
   const feed = [...journalFeed, ...houseFeed].sort((a, b) => b.at.localeCompare(a.at));
 
-  return <View className={`cookmate-surface studio-shell journal-app journal-theme--${appearance?.theme ?? theme}`}>
+  return <View className={`cookmate-surface${reduceMotion ? ' cookmate-reduce-motion' : ''} studio-shell journal-app journal-theme--${appearance?.theme ?? theme}`}>
     <View className="studio-frame">
       <View className="studio-header"><Text className="studio-title" ariaRole="heading">Cookmate</Text></View>
       <Tabs label="首页视图" items={tabs} value={tab} onChange={(value) => {
@@ -51,12 +52,7 @@ export default function JournalPage() {
     <View className="studio-body">
       {journal.error ? <Text className="journal-meta" ariaRole="status">{journal.error}</Text> : null}
       {tab === 'anniversary' ? <Anniversaries journal={journal} feed={feed} idea={() => { void Taro.navigateTo({ url: todayRoute }); }} /> : null}
-      {tab === 'diary' ? <>
-        <Diary journal={journal} openPlace={showPlace} externalId={diaryId} />
-        <View className="journal-records-link"><ButtonBase variant="link" onClick={() => {
-          void Taro.navigateTo({ url: '/pages/records/index' });
-        }}>查看完成记录</ButtonBase></View>
-      </> : null}
+      {tab === 'diary' ? <Diary journal={journal} openPlace={showPlace} externalId={diaryId} /> : null}
       {tab === 'map' ? <Footprints journal={journal} externalId={placeId} /> : null}
     </View>
   </View>;
