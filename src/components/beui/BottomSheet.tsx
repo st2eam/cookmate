@@ -97,8 +97,15 @@ export default function BottomSheet({ title, open, onOpenChange, initialFocus, f
     return () => {
       document.removeEventListener('keydown', handleKeys, true);
       background.forEach((element) => { element.inert = false; });
-      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
-        previousFocus.focus({ preventScroll: true });
+      if (previousFocus instanceof HTMLElement && previousFocus !== document.body) {
+        // Wait until React has applied the closing DOM and the background can receive focus again.
+        requestAnimationFrame(() => {
+          const focused = document.activeElement;
+          if (previousFocus.isConnected && !previousFocus.closest('[inert]') &&
+              (focused === document.body || root.contains(focused))) {
+            previousFocus.focus({ preventScroll: true });
+          }
+        });
       }
     };
   }, [open]);

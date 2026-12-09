@@ -1,10 +1,9 @@
 import { useReduceMotion } from '../../components/beui/motion';
 import { Input, Picker, Text, View } from '@tarojs/components';
 import Taro, { useDidShow, useRouter, useShareAppMessage } from '@tarojs/taro';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import BottomSheet from '../../components/beui/BottomSheet';
 import ButtonBase from '../../components/beui/ButtonBase';
-import Tabs from '../../components/beui/Tabs';
 import { openTaskDraft } from '../../features/together/taskDraft';
 import { openCatalog } from '../../features/recipes/navigation';
 import {
@@ -13,24 +12,18 @@ import {
 import { expiryDays, newLocalId, readLocal, stockQuantity, subtractQuantity, updateLocal, upsert,
   type ChoreLog, type ChoreTemplate, type StockBatch } from '../../features/together/local';
 import { localDate } from '../../features/together/plans';
-import Settings from './Settings';
 import CatalogPage from '../catalog/index';
 import TodayPage from '../today/index';
-import ProfileCard from '../profile/ProfileCard';
+import ProfileList from '../profile/ProfileList';
 import Rewards from './Rewards';
 import { Field } from '../journal/Fields';
 import { usePhotoUrls, useStudioTheme, type JournalItem } from '../../features/journal/model';
-import { observeHomeSection, takeHomeSection, takeHomeTarget, profileRoute } from '../../features/together/sections';
+import { observeHomeSection, takeHomeSection, takeHomeTarget, profileRoute, type HomeSection } from '../../features/together/sections';
+import HomeEntries from './HomeEntries';
 import '../together.css';
 import './index.css';
 
 const weapp = process.env.TARO_ENV === 'weapp';
-const tabs = [
-  { id: 'catalog', name: '今天吃什么' }, { id: 'plans', name: '待办' },
-  { id: 'chores', name: '家务' }, { id: 'rewards', name: '心愿商店' },
-  { id: 'coupons', name: '券包' }, { id: 'stock', name: '库存' },
-];
-const profileTabs = [{ id: 'profile', name: '资料与装扮' }, { id: 'family', name: '家庭' }, { id: 'settings', name: '备份与设置' }];
 type Editor = { kind: 'template'; id: string } | { kind: 'review'; item: { id: string; title: string; version: number } } | { kind: 'stock'; id: string; existing: boolean; version?: number } | { kind: 'consume'; batch: StockBatch; version?: number };
 type Transfer = { kind: 'template'; item: ChoreTemplate } | { kind: 'chore'; item: ChoreLog } | { kind: 'stock'; item: StockBatch };
 
@@ -54,7 +47,9 @@ export default function HomePage({ surface = 'home' } = {}) {
   const profile = surface === 'profile';
   const theme = useStudioTheme();
   const reduceMotion = useReduceMotion();
-  const [tab, setTab] = useState(() => params.invite ? 'family' : profile ? 'profile' : takeHomeSection() ?? 'catalog');
+  const [tab, setTab] = useState(() => profile ? 'overview' : params.invite ? 'family' : takeHomeSection() ?? 'overview');
+  const navigationFocus = useRef<string>();
+  const overview = !profile && tab === 'overview';
   const [focus, setFocus] = useState(() => profile ? undefined : takeHomeTarget());
   const [data, setData] = useState(readLocal);
   const [personal, setPersonal] = useState(false);
@@ -74,6 +69,8 @@ export default function HomePage({ surface = 'home' } = {}) {
   const [authCode, setAuthCode] = useState('');
   const [approvalCode, setApprovalCode] = useState('');
   const [invite, setInvite] = useState(params.invite ?? '');
+  const [inviteVisit, setInviteVisit] = useState(0);
+  const lastInvite = useRef<string>();
   const [myName, setMyName] = useState('');
   const [shareCode, setShareCode] = useState('');
   const [selected, setSelected] = useState<string[]>([]);
@@ -109,6 +106,36 @@ export default function HomePage({ surface = 'home' } = {}) {
   ];
 
   useEffect(() => {
+    if (weapp || !navigationFocus.current) return;
+    const id = navigationFocus.current;
+    navigationFocus.current = undefined;
+    const frame = requestAnimationFrame(() => {
+      const group = document.getElementById(id) ?? document.getElementById('home-entry-catalog');
+      const control = group?.querySelector<HTMLElement>('[role="button"]');
+      control?.focus({ preventScroll: true });
+      control?.scrollIntoView({ block: 'nearest' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [tab]);
+
+  function showHomeView(view: HomeSection | 'overview') {
+    // A same-tab switch can leave an already delivered navigation intent queued for the next page-show.
+    takeHomeSection();
+    takeHomeTarget();
+    takeStockIntent();
+    navigationFocus.current = view === 'overview' ? `home-entry-${tab}` : 'home-overview-back';
+    setFocus(undefined);
+    setEditor(undefined);
+    setMessage('');
+    setTab(view);
+    if (view !== 'overview') {
+      Taro.nextTick(() => {
+        void Taro.pageScrollTo({ scrollTop: 0, duration: 0 }).catch(() => undefined);
+      });
+    }
+  }
+
+  useEffect(() => {
     if (profile) return;
     return observeHomeSection((section, target) => {
       setTab(section);
@@ -136,13 +163,43 @@ export default function HomePage({ surface = 'home' } = {}) {
       openStock(undefined, incoming);
     }
   });
+  const receiveInvite = useCallback((incoming: string) => {
+    if (!incoming || lastInvite.current === incoming) return;
+    lastInvite.current = incoming;
+    setInvite(incoming);
+    if (profile) setInviteVisit((visit) => visit + 1);
+    else setTab('family');
+  }, [profile]);
+  const readBrowserInvite = useCallback(() => {
+    const [path, query] = window.location.hash.slice(1).split('?');
+    if (path !== (profile ? profileRoute : homeRoute)) {
+      lastInvite.current = undefined;
+      return '';
+    }
+    const incoming = new URLSearchParams(query).get('invite') ?? '';
+    if (incoming) receiveInvite(incoming);
+    else if (lastInvite.current) {
+      lastInvite.current = undefined;
+      if (profile) {
+        Taro.nextTick(() => { void Taro.pageScrollTo({ scrollTop: 0, duration: 0 }).catch(() => undefined); });
+      }
+    }
+    return incoming;
+  }, [profile, receiveInvite]);
   useEffect(() => {
-    if (params.invite) { setInvite(params.invite); setTab('family'); }
-  }, [params.invite]);
+    if ((weapp || !profile) && typeof params.invite === 'string') receiveInvite(params.invite);
+  }, [params.invite, profile, receiveInvite]);
+  useEffect(() => {
+    if (weapp || !profile) return;
+    readBrowserInvite();
+    window.addEventListener('hashchange', readBrowserInvite);
+    return () => window.removeEventListener('hashchange', readBrowserInvite);
+  }, [profile, readBrowserInvite]);
   useDidShow(() => {
-    if (weapp) return;
-    const incoming = new URLSearchParams(window.location.hash.split('?')[1]).get('invite');
-    if (incoming) { setInvite(incoming); setTab('family'); }
+    const linked = weapp ? params.invite : readBrowserInvite();
+    if (profile && !linked) {
+      Taro.nextTick(() => { void Taro.pageScrollTo({ scrollTop: 0, duration: 0 }).catch(() => undefined); });
+    }
   });
   useShareAppMessage(() => ({
     title: '一起用 Cookmate',
@@ -250,19 +307,139 @@ export default function HomePage({ surface = 'home' } = {}) {
     setMessage('已移入家庭');
   }
 
-  return <View className={`cookmate-surface${reduceMotion ? ' cookmate-reduce-motion' : ''} together-surface studio-shell journal-theme--${theme}${profile ? '' : ' studio-shell--home'}${tab === 'catalog' ? ' studio-shell--catalog' : ''}`}>
+  const familyItemClass = profile ? 'home-section profile-item' : 'home-section';
+  const familyItemRole = profile ? 'listitem' : undefined;
+  const familyContent = (profile || tab === 'family') ? <View className={profile ? 'profile-items' : householdEnabled ? 'home-stack home-family' : undefined}
+    ariaRole={profile ? 'list' : undefined}>
+    {profile && state === 'offline' ? <View className="profile-item together-actions" ariaRole="listitem">
+      <Text className="together-muted" ariaRole="status">目前无法同步家庭。</Text>
+      <ButtonBase variant="link" onClick={() => { void refresh(); }}>重试同步</ButtonBase>
+    </View> : null}
+    {!householdEnabled ? <View className={familyItemClass} ariaRole={familyItemRole}>
+        <Text className="home-subtitle" ariaRole="heading">家庭共享待启用</Text>
+        <Text className="together-muted">可以先在这台设备上使用家务和库存。</Text>
+      </View> : null}
+      {householdEnabled ? <>
+        <View className={familyItemClass} ariaRole={familyItemRole}>
+          <Text className="home-subtitle" ariaRole="heading">网页授权</Text>
+          {weapp ? <>
+            <Input className="together-field" ariaLabel="八位授权码" type="number" maxlength={8} placeholder="输入网页上的八位授权码"
+              value={approvalCode} onInput={(event) => setApprovalCode(event.detail.value)} />
+            <View className="together-actions">
+              <ButtonBase disabled={busy || !/^\d{8}$/.test(approvalCode)} onClick={() => { void run(async () => {
+                const confirm = await Taro.showModal({ title: '授权这个浏览器？', content: '浏览器可访问并修改你们的共享家庭数据。' });
+                if (!confirm.confirm) return;
+                const reply = await householdCall<{ approved: boolean; limited?: boolean }>({ action: 'login.approve', code: approvalCode });
+                if (!reply.approved) throw new Error(reply.limited ? '尝试过多，请稍后重试。' : '授权码已失效，请在网页重新生成。');
+                setApprovalCode(''); setMessage('网页已授权');
+              }); }}>确认授权</ButtonBase>
+              <ButtonBase variant="ghost" disabled={busy} onClick={() => { void run(async () => {
+                await householdCall({ action: 'login.revoke' });
+                setMessage('网页授权已撤销');
+              }); }}>撤销网页授权</ButtonBase>
+            </View>
+          </> : snapshot ? <View className="together-actions">
+            <Text className="together-muted">此网页已授权</Text>
+            <ButtonBase variant="link" disabled={busy} onClick={() => { void run(async () => {
+              await householdCall({ action: 'login.revoke' }); await refresh();
+            }); }}>退出网页</ButtonBase>
+          </View> : <>
+            {authCode ? <><Text className="home-code">{authCode}</Text>
+              <Text className="together-muted">在小程序进入「我的 → 家庭」，输入上方数字。授权码五分钟内有效。</Text></> :
+              <Text className="together-muted">用 Cookmate 小程序授权后，就能在网页访问同一份家庭数据。</Text>}
+            <View className="together-actions">
+              <ButtonBase disabled={busy} onClick={() => { void run(async () => {
+                const result = await startBrowserAuthorization();
+                setAuthCode(result.code ?? '');
+                await refresh();
+              }); }}>{authCode ? '重新检查授权码' : '生成授权码'}</ButtonBase>
+              {authCode ? <ButtonBase variant="link" onClick={() => { void refresh(); }}>我已授权</ButtonBase> : null}
+            </View>
+          </>}
+        </View>
+        {snapshot ? <View className={familyItemClass} ariaRole={familyItemRole}>
+          <Text className="home-subtitle" ariaRole="heading">家庭成员</Text>
+          {hasFamily ? <>
+            <Text className="together-muted">{Object.values(snapshot.names ?? {}).join(' · ')}</Text>
+            {snapshot.members?.length === 1 ? <View className="together-actions">
+              <ButtonBase disabled={busy || state !== 'ready'} onClick={() => { void run(async () => {
+                const result = await householdMutation<{ code: string }>({ action: 'home.invite' });
+                setShareCode(result.code);
+              }); }}>生成家庭邀请</ButtonBase>
+              {shareCode ? <>
+                {weapp ? <ButtonBase openType="share" onClick={() => {}}>发微信邀请</ButtonBase> : null}
+                <ButtonBase onClick={() => { void Taro.setClipboardData({ data: `${webRoot}#${profileRoute}?invite=${shareCode}` }); }}>复制邀请链接</ButtonBase>
+                <ButtonBase variant="link" onClick={() => { void Taro.setClipboardData({ data: shareCode }); }}>复制邀请码</ButtonBase>
+              </> : null}
+            </View> : null}
+            <ButtonBase variant="link" disabled={busy || state !== 'ready'} onClick={() => { void run(async () => {
+              const result = await Taro.showModal({ title: '退出家庭？', content: '退出后将失去对当前共享数据的访问。' });
+              if (!result.confirm) return;
+              await householdMutation({ action: 'home.leave' });
+              setShareCode(''); await refresh();
+            }); }}>退出家庭</ButtonBase>
+          </> : <>
+            <Input className="together-field" ariaLabel="家里怎么称呼你" maxlength={24} placeholder="家里怎么称呼你"
+              value={myName} onInput={(event) => setMyName(event.detail.value)} />
+            <Input className="together-field" ariaLabel="家庭邀请码" maxlength={48} placeholder="有邀请？粘贴邀请码"
+              value={invite} onInput={(event) => setInvite(event.detail.value)} />
+            <View className="together-actions">
+              <ButtonBase variant="solid" disabled={busy || state !== 'ready'} onClick={() => { void run(async () => {
+                await householdMutation(invite.trim() ? { action: 'home.join', code: invite.trim(), name: myName }
+                  : { action: 'home.create', name: myName });
+                setInvite(''); await refresh();
+              }); }}>{invite.trim() ? '接受邀请' : '建立家庭'}</ButtonBase>
+            </View>
+          </>}
+        </View> : null}
+        {hasFamily && transfers.length ? <View className={familyItemClass} ariaRole={familyItemRole}>
+          <Text className="home-subtitle" ariaRole="heading">从本机移入家庭</Text>
+          {transfers.map(({ kind, item }) => {
+            const key = `${kind}:${item.id}`;
+            const chosen = selected.includes(key);
+            return <ButtonBase key={key} variant="row" pressed={chosen} disabled={busy} onClick={() => setSelected((current) =>
+              chosen ? current.filter((id) => id !== key) : [...current, key])}>
+              <Text>{item.title}</Text><Text className="together-muted">{chosen ? '已选' : { template: '家务模板', chore: '打卡', stock: '库存' }[kind]}</Text>
+            </ButtonBase>;
+          })}
+          <ButtonBase variant="solid" disabled={busy || !selected.length || state !== 'ready'} onClick={() => { void run(transfer); }}>移入选中条目</ButtonBase>
+        </View> : null}
+      </> : null}
+    {profile && message ? <View className="profile-item" ariaRole="listitem">
+      <Text className="together-muted" ariaRole="status">{message}</Text>
+    </View> : null}
+  </View> : null;
+
+  const shellClass = `cookmate-surface${reduceMotion ? ' cookmate-reduce-motion' : ''} together-surface studio-shell journal-theme--${theme}`;
+  if (profile) return <View className={`${shellClass} studio-shell--profile`}>
     <View className="studio-frame">
-      <View className="studio-header">
-        <Text className="studio-title" ariaRole="heading">{profile ? '我的' : '家'}</Text>
-        {!profile && tab === 'family' ? <ButtonBase variant="link" onClick={() => setTab('catalog')}>回到今天吃什么</ButtonBase> : null}
-      </View>
-      <Tabs label={profile ? '我的设置' : '家里的功能'} value={tab} items={profile ? profileTabs : tabs}
-        onChange={(value) => { setTab(value); setFocus(undefined); setMessage(''); }} />
+      <View className="studio-header"><Text className="studio-title" ariaRole="heading">我的</Text></View>
     </View>
+    <ProfileList snapshot={snapshot} inviteVisit={inviteVisit}>{familyContent}</ProfileList>
+  </View>;
+
+  return <View className={`${shellClass} studio-shell--home${tab === 'catalog' ? ' studio-shell--catalog' : ''}`}>
+    <View className={`studio-frame${overview ? '' : ' home-section-frame'}`}>
+      {overview ? (
+        <View className="studio-header">
+          <Text className="studio-title" ariaRole="heading">家</Text>
+        </View>
+      ) : (
+        <View className="home-section-nav">
+          <View id="home-overview-back">
+            <ButtonBase variant="ghost" onClick={() => showHomeView('overview')}>
+              <View className="home-section-nav__back" ariaHidden />
+              <Text>返回家</Text>
+            </ButtonBase>
+          </View>
+          {tab === 'catalog' ? <Text ariaRole="heading" className="home-section-nav__title">今天吃什么</Text> : null}
+        </View>
+      )}
+    </View>
+    {overview ? <HomeEntries onOpen={showHomeView} /> : null}
     {tab === 'catalog' ? <View className="studio-catalog"><CatalogPage embedded /></View> : null}
     {tab === 'plans' ? <TodayPage embedded focusPlanId={focus} /> : null}
-    {tab !== 'catalog' && tab !== 'plans' ? <View className="studio-body home-content">
-      {tab === 'profile' ? <ProfileCard snapshot={snapshot} /> : null}
+    {!overview && tab !== 'catalog' && tab !== 'plans' ? <View className="studio-body home-content">
       {(tab === 'rewards' || tab === 'coupons') ? <Rewards view={tab} snapshot={snapshot} focusId={focus} /> : null}
       {hasFamily && ['chores', 'stock'].includes(tab) ? <View className="together-actions">
         <ButtonBase variant={!personal ? 'solid' : 'outline'} pressed={!personal} onClick={() => setPersonal(false)}>家庭</ButtonBase>
@@ -351,97 +528,7 @@ export default function HomePage({ surface = 'home' } = {}) {
           {showArchive ? '隐藏用完的批次' : '查看用完的批次'}
         </ButtonBase> : null}
       </View> : null}
-      {tab === 'family' && !householdEnabled ? <View className="home-section">
-        <Text className="home-subtitle" ariaRole="heading">家庭共享待启用</Text>
-        <Text className="together-muted">可以先在这台设备上使用家务和库存。</Text>
-      </View> : null}
-      {tab === 'family' && householdEnabled ? <View className="home-stack home-family">
-        <View className="home-section">
-          <Text className="home-subtitle" ariaRole="heading">网页授权</Text>
-          {weapp ? <>
-            <Input className="together-field" ariaLabel="八位授权码" type="number" maxlength={8} placeholder="输入网页上的八位授权码"
-              value={approvalCode} onInput={(event) => setApprovalCode(event.detail.value)} />
-            <View className="together-actions">
-              <ButtonBase disabled={busy || !/^\d{8}$/.test(approvalCode)} onClick={() => { void run(async () => {
-                const confirm = await Taro.showModal({ title: '授权这个浏览器？', content: '浏览器可访问并修改你们的共享家庭数据。' });
-                if (!confirm.confirm) return;
-                const reply = await householdCall<{ approved: boolean; limited?: boolean }>({ action: 'login.approve', code: approvalCode });
-                if (!reply.approved) throw new Error(reply.limited ? '尝试过多，请稍后重试。' : '授权码已失效，请在网页重新生成。');
-                setApprovalCode(''); setMessage('网页已授权');
-              }); }}>确认授权</ButtonBase>
-              <ButtonBase variant="ghost" disabled={busy} onClick={() => { void run(async () => {
-                await householdCall({ action: 'login.revoke' });
-                setMessage('网页授权已撤销');
-              }); }}>撤销网页授权</ButtonBase>
-            </View>
-          </> : snapshot ? <View className="together-actions">
-            <Text className="together-muted">此网页已授权</Text>
-            <ButtonBase variant="link" disabled={busy} onClick={() => { void run(async () => {
-              await householdCall({ action: 'login.revoke' }); await refresh();
-            }); }}>退出网页</ButtonBase>
-          </View> : <>
-            {authCode ? <><Text className="home-code">{authCode}</Text>
-              <Text className="together-muted">在小程序进入「我的 → 家庭」，输入上方数字。授权码五分钟内有效。</Text></> :
-              <Text className="together-muted">用 Cookmate 小程序授权后，就能在网页访问同一份家庭数据。</Text>}
-            <View className="together-actions">
-              <ButtonBase disabled={busy} onClick={() => { void run(async () => {
-                const result = await startBrowserAuthorization();
-                setAuthCode(result.code ?? '');
-                await refresh();
-              }); }}>{authCode ? '重新检查授权码' : '生成授权码'}</ButtonBase>
-              {authCode ? <ButtonBase variant="link" onClick={() => { void refresh(); }}>我已授权</ButtonBase> : null}
-            </View>
-          </>}
-        </View>
-        {snapshot ? <View className="home-section">
-          <Text className="home-subtitle" ariaRole="heading">家庭成员</Text>
-          {hasFamily ? <>
-            <Text className="together-muted">{Object.values(snapshot.names ?? {}).join(' · ')}</Text>
-            {snapshot.members?.length === 1 ? <View className="together-actions">
-              <ButtonBase disabled={busy || state !== 'ready'} onClick={() => { void run(async () => {
-                const result = await householdMutation<{ code: string }>({ action: 'home.invite' });
-                setShareCode(result.code);
-              }); }}>生成家庭邀请</ButtonBase>
-              {shareCode ? <>
-                {weapp ? <ButtonBase openType="share" onClick={() => {}}>发微信邀请</ButtonBase> : null}
-                <ButtonBase onClick={() => { void Taro.setClipboardData({ data: `${webRoot}#${profileRoute}?invite=${shareCode}` }); }}>复制邀请链接</ButtonBase>
-                <ButtonBase variant="link" onClick={() => { void Taro.setClipboardData({ data: shareCode }); }}>复制邀请码</ButtonBase>
-              </> : null}
-            </View> : null}
-            <ButtonBase variant="link" disabled={busy || state !== 'ready'} onClick={() => { void run(async () => {
-              const result = await Taro.showModal({ title: '退出家庭？', content: '退出后将失去对当前共享数据的访问。' });
-              if (!result.confirm) return;
-              await householdMutation({ action: 'home.leave' });
-              setShareCode(''); await refresh();
-            }); }}>退出家庭</ButtonBase>
-          </> : <>
-            <Input className="together-field" ariaLabel="家里怎么称呼你" maxlength={24} placeholder="家里怎么称呼你"
-              value={myName} onInput={(event) => setMyName(event.detail.value)} />
-            <Input className="together-field" ariaLabel="家庭邀请码" maxlength={48} placeholder="有邀请？粘贴邀请码"
-              value={invite} onInput={(event) => setInvite(event.detail.value)} />
-            <View className="together-actions">
-              <ButtonBase variant="solid" disabled={busy || state !== 'ready'} onClick={() => { void run(async () => {
-                await householdMutation(invite.trim() ? { action: 'home.join', code: invite.trim(), name: myName }
-                  : { action: 'home.create', name: myName });
-                setInvite(''); await refresh();
-              }); }}>{invite.trim() ? '接受邀请' : '建立家庭'}</ButtonBase>
-            </View>
-          </>}
-        </View> : null}
-        {hasFamily && transfers.length ? <View className="home-section">
-          <Text className="home-subtitle" ariaRole="heading">从本机移入家庭</Text>
-          {transfers.map(({ kind, item }) => {
-            const key = `${kind}:${item.id}`;
-            const chosen = selected.includes(key);
-            return <ButtonBase key={key} variant="row" pressed={chosen} disabled={busy} onClick={() => setSelected((current) =>
-              chosen ? current.filter((id) => id !== key) : [...current, key])}>
-              <Text>{item.title}</Text><Text className="together-muted">{chosen ? '已选' : { template: '家务模板', chore: '打卡', stock: '库存' }[kind]}</Text>
-            </ButtonBase>;
-          })}
-          <ButtonBase variant="solid" disabled={busy || !selected.length || state !== 'ready'} onClick={() => { void run(transfer); }}>移入选中条目</ButtonBase>
-        </View> : null}
-      </View> : null}
-      {tab === 'settings' ? <Settings snapshot={snapshot} /> : null}
+      {tab === 'family' ? familyContent : null}
       {message && !editor ? <Text className="together-muted" ariaRole="status">{message}</Text> : null}
     </View> : null}
     <BottomSheet open={Boolean(editor)} title={editor?.kind === 'consume' ? '使用库存' : editor?.kind === 'template' ? '添加家务' : editor?.kind === 'review' ? '确认打卡' : '记录库存'}

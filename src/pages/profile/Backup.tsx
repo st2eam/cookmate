@@ -2,13 +2,12 @@ import { Text, View } from '@tarojs/components';
 import { useRef, useState } from 'react';
 import ButtonBase from '../../components/beui/ButtonBase';
 import { prepareVolumes, previewBackup, restoreBackup } from '../../features/journal/backup';
-import { useJournal } from '../../features/journal/model';
-import type { Snapshot } from '../../features/together/household';
+import type { Journal } from '../../features/journal/model';
 import { downloadBackup, readBackupFile } from '../../features/together/portable';
 import { Choices, Field } from '../journal/Fields';
 
-export default function Backup({ snapshot, onRestored }: { snapshot?: Snapshot; onRestored: () => void }) {
-  const journal = useJournal(snapshot);
+export default function Backup({ journal, onRestored }: { journal: Journal; onRestored: () => void }) {
+  const { snapshot } = journal;
   const [scope, setScope] = useState<'personal' | 'family'>('personal');
   const [month, setMonth] = useState('');
   const [volumes, setVolumes] = useState<{ name: string; text: string }[]>([]);
@@ -31,7 +30,7 @@ export default function Backup({ snapshot, onRestored }: { snapshot?: Snapshot; 
       if (!/cancel/i.test(reason)) setMessage(reason || '备份操作暂时失败，请重试。');
     } finally { locked.current = false; setBusy(false); setStage(''); }
   }
-  return <View className="home-section profile-backup">
+  return <View className="home-section profile-backup profile-item" ariaRole="listitem">
     <Text className="home-subtitle" ariaRole="heading">备份与迁移</Text>
     <Choices values={['个人备份', '家庭备份']} value={scope === 'family' ? '家庭备份' : '个人备份'}
       onChange={(mode) => { setScope(mode === '家庭备份' ? 'family' : 'personal'); setVolumes([]); }} />

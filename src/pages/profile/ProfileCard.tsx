@@ -3,16 +3,15 @@ import { Image, Text, View } from '@tarojs/components';
 import { useState } from 'react';
 import BottomSheet from '../../components/beui/BottomSheet';
 import ButtonBase from '../../components/beui/ButtonBase';
-import { localJournal, writeLocalJournal, rememberTheme, useJournal, usePhotoUrls, moduleOrder, type JournalValue, type ModuleKey } from '../../features/journal/model';
-import type { Snapshot } from '../../features/together/household';
+import { localJournal, writeLocalJournal, rememberTheme, usePhotoUrls, moduleOrder, type Journal, type JournalValue, type ModuleKey } from '../../features/journal/model';
 import { DateField, Field, Photos, Choices } from '../journal/Fields';
 
 const modules: Record<ModuleKey, string> = { anniversary: '纪念日', mood: '今日心情', feed: '最近动态', idea: '活动推荐' };
 const palette = { 松绿: 'forest', 胭脂: 'rose', 墨蓝: 'ink' } as const;
 const covers = { 相片: 'photo', 暖纸: 'linen', 深绿: 'forest' } as const;
 
-export default function ProfileCard({ snapshot }: { snapshot?: Snapshot }) {
-  const journal = useJournal(snapshot);
+export default function ProfileCard({ journal }: { journal: Journal }) {
+  const { snapshot } = journal;
   const profile = journal.items.find((item) => item.kind === 'profile');
   const design = journal.items.find((item) => item.kind === 'appearance');
   const points = journal.items.find((item) => item.kind === 'wallet' && item.actor === snapshot?.actor)?.balance ?? 0;
@@ -72,26 +71,28 @@ export default function ProfileCard({ snapshot }: { snapshot?: Snapshot }) {
     } finally { setSaving(false); }
   }
   const avatar = profile?.photos?.[0] ? url(profile.photos[0]) : undefined;
-  return <View className="journal-stack profile-content">
-    <View className="journal-panel profile-lead">
-      <View className="profile-identity">
-        {avatar ? <Image className="profile-avatar" src={avatar} mode="aspectFill" ariaLabel="我的头像" /> :
-          <View className="profile-avatar profile-initial" ariaHidden>{profile?.title?.slice(0, 1) ?? '我'}</View>}
-        <View><Text className="journal-heading" ariaRole="heading">{profile?.title ?? snapshot?.names?.[snapshot.actor] ?? '我的资料'}</Text>
-          <Text className="journal-meta">{profile?.on ? `生日 ${profile.on} · ` : ''}{points} 积分</Text></View>
+  return <>
+    <View className="profile-items" ariaRole="list">
+      <View className="profile-item profile-lead" ariaRole="listitem">
+        <View className="profile-identity">
+          {avatar ? <Image className="profile-avatar" src={avatar} mode="aspectFill" ariaLabel="我的头像" /> :
+            <View className="profile-avatar profile-initial" ariaHidden>{profile?.title?.slice(0, 1) ?? '我'}</View>}
+          <View><Text className="journal-heading" ariaRole="heading">{profile?.title ?? snapshot?.names?.[snapshot.actor] ?? '我的资料'}</Text>
+            <Text className="journal-meta">{profile?.on ? `生日 ${profile.on} · ` : ''}{points} 积分</Text></View>
+        </View>
+        <ButtonBase variant="solid" onClick={() => start('profile')}>编辑资料</ButtonBase>
       </View>
-      <ButtonBase variant="solid" onClick={() => start('profile')}>编辑资料</ButtonBase>
+      <View className="profile-item" ariaRole="listitem">
+        <View className="journal-section-head"><View><Text className="journal-heading">装扮</Text>
+          <Text className="journal-meta">主题色、纪念日封面和首页布局</Text></View>
+          <ButtonBase variant="outline" onClick={() => start('appearance')}>调整</ButtonBase></View>
+      </View>
+      {snapshot?.actor && localEntries.length ? <View className="profile-item home-section" ariaRole="listitem">
+        <Text className="journal-heading">本机日记与足迹</Text>
+        <Text className="journal-meta">{localEntries.length} 条可同步到个人空间。</Text>
+        <ButtonBase disabled={saving} onClick={() => { void migrate(); }}>同步为私密记录</ButtonBase>
+      </View> : null}
     </View>
-    <View className="journal-panel">
-      <View className="journal-section-head"><View><Text className="journal-heading">装扮</Text>
-        <Text className="journal-meta">主题色、纪念日封面和首页布局</Text></View>
-        <ButtonBase variant="outline" onClick={() => start('appearance')}>调整</ButtonBase></View>
-    </View>
-    {snapshot?.actor && localEntries.length ? <View className="journal-panel">
-      <Text className="journal-heading">本机日记与足迹</Text>
-      <Text className="journal-meta">{localEntries.length} 条可同步到个人空间。</Text>
-      <ButtonBase disabled={saving} onClick={() => { void migrate(); }}>同步为私密记录</ButtonBase>
-    </View> : null}
     {migration ? <Text className="journal-meta" ariaRole="status">{migration}</Text> : null}
     <BottomSheet title={editor === 'profile' ? '编辑资料' : '装扮'} open={Boolean(editor)}
       onOpenChange={(open) => { if (!open && !saving) setEditor(undefined); }}
@@ -123,5 +124,5 @@ export default function ProfileCard({ snapshot }: { snapshot?: Snapshot }) {
       </View> : null}
       {error ? <Text className="journal-error" ariaRole="status">{error}</Text> : null}
     </BottomSheet>
-  </View>;
+  </>;
 }
