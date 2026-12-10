@@ -66,8 +66,8 @@
 
 .today-recommendation {
   margin-top: 24px;
-  padding: 32px 32px 24px;
-  border-radius: 16PX;
+  padding: var(--beui-space-4);
+  border-radius: var(--beui-card-radius);
   background: var(--beui-linen);
 }
 
@@ -75,7 +75,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 24px;
+  gap: var(--beui-space-3);
 }
 
 .today-recommendation-image {
@@ -123,10 +123,6 @@
   margin-top: 24px;
   padding-top: 20px;
   border-top: 1PX solid var(--beui-border);
-}
-
-.today-content .beui-button {
-  min-height: 44PX;
 }
 
 .today-recommendation-actions .beui-button {
@@ -340,7 +336,6 @@
 
 .today-editor-save .beui-button {
   width: 100%;
-  min-height: 44PX;
   font-size: 36px;
 }
 

@@ -154,7 +154,6 @@
 
 .detail-back .beui-button,
 .detail-empty .beui-button {
-  min-height: 44PX;
   color: var(--beui-accent);
 }
 
@@ -237,7 +236,7 @@
 .cooking-intro { min-width: 0; }
 
 .cooking-progress { flex: none; padding: 4PX 16PX; border-bottom: 1PX solid var(--beui-border); }
-.cooking-scroll--active .cooking-spread { animation: cooking-fade var(--beui-step-time) linear both; }
+.cooking-scroll--active .cooking-spread { animation: cooking-fade var(--beui-step-time) var(--beui-enter) both; }
 
 @keyframes cooking-fade {
   from { opacity: .45; }
@@ -296,8 +295,6 @@
 }
 
 .cooking-controls .beui-button {
-  min-width: 44PX;
-  min-height: 44PX;
   font-size: 15PX;
 }
 

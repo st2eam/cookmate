@@ -62,20 +62,20 @@
 
 .together-sheet-body {
   display: grid;
-  gap: 20px;
+  gap: var(--beui-space-3);
 }
 
 .together-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: var(--beui-space-2);
 }
 
 .together-field {
   box-sizing: border-box;
-  min-height: 44PX;
-  padding: 16px 22px;
+  min-height: var(--beui-control-size);
+  padding: var(--beui-space-2) var(--beui-space-3);
   border: 1PX solid var(--beui-control-border);
   border-radius: var(--beui-radius);
   background: var(--beui-paper);
@@ -102,7 +102,7 @@
 
 .together-surface .beui-sheet__scroll {
   box-sizing: border-box;
-  padding: 24px 34px max(32px, env(safe-area-inset-bottom));
+  padding: var(--beui-space-3) var(--beui-space-4) max(var(--beui-space-4), env(safe-area-inset-bottom));
 }
 
 .together-field[type='date'],
@@ -122,17 +122,12 @@
   height: min(600px, 76vh);
 }
 
-.together-content .beui-button,
-.together-sheet-body .beui-button {
-  min-height: 44PX;
-}
-
 .together-empty {
   display: grid;
   gap: 12px;
   margin-top: 30px;
-  padding: 35px 30px;
-  border-radius: var(--beui-radius);
+  padding: var(--beui-space-4);
+  border-radius: var(--beui-card-radius);
   background: var(--beui-hover);
 }
 

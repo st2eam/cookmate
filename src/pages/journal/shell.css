@@ -10,18 +10,18 @@
   width: 100%;
   max-width: 1120PX;
   margin-inline: auto;
-  padding-inline: 16PX;
+  padding-inline: var(--beui-space-4);
 }
 
 .studio-frame {
-  padding-top: 18PX;
+  padding-top: var(--beui-space-4);
 }
 
 .studio-header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding-bottom: 6PX;
+  padding-bottom: var(--beui-space-2);
 }
 
 .studio-title {
@@ -35,13 +35,9 @@
 }
 
 .studio-frame .beui-button--tab {
-  min-width: 44PX;
-  min-height: 44PX;
-  padding-inline: 12PX;
+  --beui-tab-inset: var(--beui-space-3);
   font-size: 15PX;
 }
-
-.studio-frame .beui-button--tab::before { inset-inline: 12PX; height: 2PX; }
 
 .studio-body {
   padding-block: 26px 52px;
@@ -74,11 +70,9 @@
   .studio-shell--home .studio-frame { padding-inline: 12PX; }
   .studio-shell--home .studio-frame .beui-tabs__list { gap: 0; }
   .studio-shell--home .studio-frame .beui-button--tab {
-    min-width: 36PX;
-    padding-inline: 4PX;
+    --beui-tab-inset: var(--beui-space-1);
     font-size: 14PX;
   }
-  .studio-shell--home .studio-frame .beui-button--tab::before { inset-inline: 4PX; }
 }
 
 @media (min-width: 720px) {

@@ -29,34 +29,36 @@ typography:
     fontSize: "max(16PX, 37px)"
     lineHeight: 1.7
   search-input:
-    fontSize: "32px"
+    fontSize: "16PX"
 rounded:
   flat: "0px"
-  control: "10px"
-  sheet-top: "20px"
+  control: "12PX"
+  pill: "9999PX"
+  card: "16PX"
+  sheet-top: "16PX"
 spacing:
-  button-inset: "28px"
-  row-gap: "24px"
-  field-gap: "20px"
+  button-inset: "16PX"
+  row-gap: "12PX"
+  field-gap: "8PX"
 components:
   button-solid:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.on-accent}"
-    rounded: "{rounded.control}"
-    padding: "0 28px"
+    rounded: "{rounded.pill}"
+    padding: "0 16PX"
   button-solid-pressed:
     backgroundColor: "{colors.accent-pressed}"
   button-outline:
-    rounded: "{rounded.control}"
-    padding: "0 28px"
+    rounded: "{rounded.pill}"
+    padding: "0 16PX"
   button-ghost:
     textColor: "{colors.muted}"
-    rounded: "{rounded.control}"
-    padding: "0 28px"
+    rounded: "{rounded.pill}"
+    padding: "0 16PX"
   button-row:
     rounded: "{rounded.flat}"
     width: "100%"
-    padding: "24px 12px"
+    padding: "12PX 8PX"
   button-link:
     textColor: "{colors.accent}"
     rounded: "{rounded.flat}"
@@ -64,15 +66,15 @@ components:
   tab-selected:
     textColor: "{colors.accent}"
     rounded: "{rounded.flat}"
-    padding: "0 20px"
+    padding: "0 12PX"
   input-search:
     backgroundColor: "{colors.light-surface}"
     textColor: "{colors.foreground}"
     typography: "{typography.search-input}"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.pill}"
   catalog-card:
     backgroundColor: "{colors.light-surface}"
-    rounded: "12PX"
+    rounded: "{rounded.card}"
   sheet:
     backgroundColor: "{colors.light-surface}"
     textColor: "{colors.accent}"
@@ -109,18 +111,18 @@ components:
 
 ## Elevation & Depth
 
-页面层次主要由底色和细线形成。弹层遮罩使用 36% 墨色，面板保留轻阴影。控件色彩过渡为 120 ms，换菜为 140 ms 原位淡入，图解换步为 160 ms，弹层从底部 24 px 淡入用 240 ms、收起用 180 ms。H5 跟随系统减少动态效果，两端也支持本机偏好。
+页面层次用底色与 1 px 分隔线组织。弹层遮罩使用 `rgb(32 40 31 / 0.36)`，面板阴影为 `0 8px 24px rgb(32 40 31 / 0.10)`。按压缩放至 0.97，过渡 120 ms，搜索焦点过渡 200 ms，换菜和换步分别用 140 ms 和 160 ms 的 EASE_OUT。弹层进出移动 100% 面板高，用 500 ms 的 EASE_DRAWER，减少动态效果时改为 180 ms 透明度过渡。H5 跟随系统，两端也支持本机偏好。
 
 ## Shapes
 
-普通按钮和搜索框使用 10 px 圆角，底部弹层上沿使用 20 px 圆角。基础行按钮和标签用直角，图片按内容设置圆角与裁切。触控目标以 44 px 为基准，粗指针环境的共享按钮使用 48 px 最小尺寸。
+普通按钮和搜索框使用胶囊圆角，卡片和底部弹层上沿使用 16 px 圆角。基础行按钮和标签用 0 px 圆角，图片按内容裁切。共享控件在细指针环境以 44 px 为基准，在粗指针环境和小程序以 48 px 为基准。
 
 ## Components
 
 - **ButtonBase** 实底用于主要动作，描边和透明用于次要动作，行按钮覆盖整条入口，内联链接保留下划线。共享样式提供按压、焦点和禁用反馈。
-- **搜索框与分类 Tabs** 搜索框用浅底、细线和放大镜，输入后出现清除按钮。选中标签用主题色文字与指示线，横向指示线在底部，纵向在左侧。H5 可用方向键切换标签。
-- **底栏与 BottomSheet** 底栏依次使用 Tabler 的手账（`notebook`）、房屋（`home-2`）和圆形头像（`user-circle`），下方保留「首页」「家」「我的」。常态为灰绿，当前入口为松绿。底部弹层采用浅纸底与衬线标题，正文独立滚动，按需提供固定操作区。H5 支持 Escape 关闭并恢复进入前的焦点。
+- **搜索框与分类 Tabs** 搜索框用浅底、1 px 边线与 16 px 放大镜，输入后出现清除按钮。指示线厚 2 px，横向位于底部，纵向位于左侧。H5 支持方向键切换，使用刚度 245、阻尼 36、质量 1.2 的弹簧响应移动指示线。
+- **底栏与 BottomSheet** 底栏依次使用 Tabler 的手账（`notebook`）、房屋（`home-2`）和圆形头像（`user-circle`）。底部弹层采用浅纸底与衬线标题，正文独立滚动，按需提供固定操作区。H5 支持 Escape 关闭并恢复焦点。菜谱分类、食材清单和菜谱资料可以从把手下拉关闭。
 - **图标** 项目图标采用 Tabler Icons 3.34.1 的 Outline 系列，保持原始 24 × 24 画布和 2 px 线宽。以透明 PNG 随包发布，普通图标用松绿，搜索用灰绿，深底上的图标用暖白。普通控件复用 `Icon`，底栏和地图复用同一目录的导出。
 - **滑动操作与撤销** 本机日记和已选菜行支持左滑或「更多」。横移超过 10 px 后判定方向，露出 72 px，超出部分以 0.28 倍随手指移动，最多 96 px。显式移除后提供 6 秒撤销，也可在「最近移除」恢复。
 
-[共享 beUI 样式](src/components/beui/beui.css) · [弹层样式](src/components/beui/bottom-sheet.css) · [应用配置](src/app.config.ts) · [Taro 构建配置](config/index.ts)
+[beUI 设计与动效规范](docs/beui-design-motion-spec.md) · [共享 beUI 样式](src/components/beui/beui.css) · [弹层样式](src/components/beui/bottom-sheet.css) · [应用配置](src/app.config.ts) · [Taro 构建配置](config/index.ts)

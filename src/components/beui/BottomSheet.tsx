@@ -1,5 +1,6 @@
 // Adapted from beUI Bottom Sheet (https://beui.dev/r/bottom-sheet.json). See LICENSE.
 import { ScrollView, Text, View } from '@tarojs/components';
+import type { ITouchEvent } from '@tarojs/components/types/common';
 import Taro from '@tarojs/taro';
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type PropsWithChildren, type ReactNode } from 'react';
 import ButtonBase from './ButtonBase';
@@ -14,8 +15,14 @@ type BottomSheetProps = PropsWithChildren<{
   footer?: ReactNode;
   editor?: boolean;
   scrollTo?: string;
+  dragToDismiss?: boolean;
 }>;
 
+const sheetDuration = 500;
+const reducedSheetDuration = 180;
+const dragLock = 10;
+const dismissDistance = 120;
+const dismissSpeed = 600;
 const focusable = '[tabindex], button, input, textarea, select, a[href]';
 
 function getControls(root: HTMLElement) {
@@ -23,7 +30,7 @@ function getControls(root: HTMLElement) {
     .filter((control) => control.tabIndex >= 0 && !control.matches(':disabled') && control.getClientRects().length);
 }
 
-export default function BottomSheet({ title, open, onOpenChange, initialFocus, footer, editor, scrollTo, children }: BottomSheetProps) {
+export default function BottomSheet({ title, open, onOpenChange, initialFocus, footer, editor, scrollTo, dragToDismiss, children }: BottomSheetProps) {
   const titleId = useId();
   const rootRef = useRef<HTMLElement | null>(null);
   const changeOpen = useRef(onOpenChange);
@@ -31,7 +38,11 @@ export default function BottomSheet({ title, open, onOpenChange, initialFocus, f
   const reduceMotion = useReduceMotion();
   const [keyboard, setKeyboard] = useState(0);
   const [present, setPresent] = useState(open);
-  const lastContent = useRef({ title, footer, children, editor });
+  const [drag, setDrag] = useState<{ offset: number; active: boolean }>();
+  const gesture = useRef<{ x: number; y: number; started: number; locked: boolean }>();
+  const canDrag = Boolean(dragToDismiss && !editor);
+  const lastContent = useRef({ title, footer, children, editor, canDrag });
+  const duration = reduceMotion ? reducedSheetDuration : sheetDuration;
 
   useLayoutEffect(() => {
     changeOpen.current = onOpenChange;
@@ -39,17 +50,63 @@ export default function BottomSheet({ title, open, onOpenChange, initialFocus, f
 
   useLayoutEffect(() => {
     if (open) {
-      lastContent.current = { title, footer, children, editor };
+      lastContent.current = { title, footer, children, editor, canDrag };
       setPresent(true);
     }
-  }, [open, title, footer, children, editor]);
+  }, [open, title, footer, children, editor, canDrag]);
+
+  useLayoutEffect(() => {
+    gesture.current = undefined;
+    if (open) setDrag(undefined);
+    if (rootRef.current) rootRef.current.inert = !open;
+  }, [open]);
 
   useLayoutEffect(() => {
     if (open || !present) return;
-    if (reduceMotion) { setPresent(false); return; }
-    const timer = setTimeout(() => setPresent(false), 180);
+    const timer = setTimeout(() => setPresent(false), duration);
     return () => clearTimeout(timer);
-  }, [open, present, reduceMotion]);
+  }, [open, present, duration]);
+
+  function startDrag(event: ITouchEvent) {
+    const touch = event.touches?.[0];
+    if (!open || !touch || event.touches.length !== 1) return;
+    gesture.current = { x: touch.clientX, y: touch.clientY, started: Date.now(), locked: false };
+  }
+
+  function cancelDrag() {
+    gesture.current = undefined;
+    setDrag((current) => current && { offset: 0, active: false });
+  }
+
+  function moveDrag(event: ITouchEvent) {
+    const current = gesture.current;
+    const touch = event.touches?.[0];
+    if (!current || !touch) return;
+    if (event.touches.length !== 1) { cancelDrag(); return; }
+    const offset = touch.clientY - current.y;
+    if (!current.locked) {
+      const horizontal = Math.abs(touch.clientX - current.x);
+      if (horizontal > dragLock && horizontal > Math.abs(offset)) { cancelDrag(); return; }
+      if (offset <= dragLock) return;
+      current.locked = true;
+    }
+    if (!reduceMotion) setDrag({ offset: Math.max(0, offset), active: true });
+  }
+
+  function endDrag(event: ITouchEvent) {
+    const current = gesture.current;
+    const touch = event.changedTouches?.[0];
+    if (!current?.locked || !touch) { cancelDrag(); return; }
+    gesture.current = undefined;
+    const offset = touch.clientY - current.y;
+    const speed = offset * 1000 / Math.max(1, Date.now() - current.started);
+    if (offset > dismissDistance || (offset > dragLock && speed > dismissSpeed)) {
+      if (!reduceMotion) setDrag({ offset, active: false });
+      onOpenChange(false);
+    } else {
+      cancelDrag();
+    }
+  }
 
   useLayoutEffect(() => {
     if (process.env.TARO_ENV !== 'h5' || !open) return;
@@ -171,18 +228,28 @@ export default function BottomSheet({ title, open, onOpenChange, initialFocus, f
     field.scrollIntoView({ block: 'nearest' });
   }, [open, scrollTo]);
 
-  if (!open && (!present || reduceMotion)) return null;
+  if (!open && !present) return null;
   const web = process.env.TARO_ENV === 'h5';
   const webProps = web ? { 'aria-labelledby': titleId, 'aria-modal': open } : {};
-  const content = open ? { title, footer, children, editor } : lastContent.current;
+  const content = open ? { title, footer, children, editor, canDrag } : lastContent.current;
+  const style = {
+    '--beui-sheet-duration': `${duration}ms`,
+    '--beui-sheet-drag': `${drag?.offset ?? 0}px`,
+    ...(keyboard ? { '--beui-sheet-bottom': `${keyboard}px` } : {}),
+  } as CSSProperties;
 
   return (
-    <View className={`beui-sheet${content.editor ? ' beui-sheet--editor' : ''}${keyboard ? ' beui-sheet--keyboard' : ''}${reduceMotion ? ' beui-sheet--reduce-motion' : ''}${open ? '' : ' beui-sheet--closing'}`}
-      ariaHidden={!open || undefined} style={keyboard ? { '--beui-sheet-bottom': `${keyboard}px` } as CSSProperties : undefined}
+    <View className={`beui-sheet${content.editor ? ' beui-sheet--editor' : ''}${keyboard ? ' beui-sheet--keyboard' : ''}${reduceMotion ? ' beui-sheet--reduce-motion' : ''}${drag ? ' beui-sheet--drag-used' : ''}${drag?.active ? ' beui-sheet--dragging' : ''}${open ? '' : ' beui-sheet--closing'}`}
+      ariaHidden={!open || undefined} style={style}
       ref={web ? rootRef : undefined}>
       <View className="beui-sheet__shade" onClick={() => onOpenChange(false)} ariaHidden />
       <View {...webProps} className="beui-sheet__panel" ariaRole="dialog" ariaLabel={web ? undefined : content.title}>
-        <View className="beui-sheet__header">
+        <View className={`beui-sheet__header${content.canDrag ? ' beui-sheet__header--draggable' : ''}`}>
+          {content.canDrag ? <View className="beui-sheet__handle" ariaHidden
+            onTouchStart={(event) => startDrag(event as ITouchEvent)}
+            onTouchMove={(event) => moveDrag(event as ITouchEvent)}
+            onTouchEnd={(event) => endDrag(event as ITouchEvent)}
+            onTouchCancel={cancelDrag}><View className="beui-sheet__grip" /></View> : null}
           <Text id={titleId} className="beui-sheet__title" ariaRole="heading">{content.title}</Text>
           <ButtonBase variant="ghost" onClick={() => onOpenChange(false)}>关闭</ButtonBase>
         </View>

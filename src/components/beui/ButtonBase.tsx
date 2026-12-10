@@ -20,7 +20,8 @@ export default function ButtonBase({
   children, onClick, variant = 'outline', disabled: unavailable, busy, selected, pressed, expanded, label, openType, onKeyDown,
 }: ButtonBaseProps) {
   const disabled = unavailable || busy;
-  const className = `beui-button beui-button--${variant}${selected ? ' beui-button--selected' : ''}${pressed ? ' beui-button--checked' : ''}${busy ? ' beui-button--busy' : ''}`;
+  const scales = variant === 'solid' || variant === 'outline' || variant === 'ghost';
+  const className = `beui-button beui-button--${variant}${scales ? ' beui-button--scale' : ''}${selected ? ' beui-button--selected' : ''}${pressed ? ' beui-button--checked' : ''}${busy ? ' beui-button--busy' : ''}`;
   const role = variant === 'tab' ? 'tab' : undefined;
 
   if (process.env.TARO_ENV === 'h5') {
@@ -60,7 +61,7 @@ export default function ButtonBase({
 
   return (
     <Button
-      className={className}
+      className={`${className} beui-button--touch`}
       openType={openType}
       hoverClass="beui-button--pressed"
       hoverStartTime={0}

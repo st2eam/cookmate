@@ -78,7 +78,7 @@ export default function SwipeRow({ children, open, onOpenChange, label, onRemove
       ) : null}
       <View className={`beui-swipe__front${drag !== undefined ? ' beui-swipe__front--drag' : ''}`}
         style={{ transform: `translateX(-${drag ?? (open && revealedByTouch ? swipeRevealWidth : 0)}px)` }}>
-        {children}
+        <View className="beui-swipe__content">{children}</View>
         <View ref={process.env.TARO_ENV === 'h5' ? more : undefined} className="beui-swipe__more">
           <ButtonBase variant="ghost" disabled={disabled} expanded={open && !revealedByTouch} label="更多操作" onClick={() => {
             setRevealedByTouch(false);

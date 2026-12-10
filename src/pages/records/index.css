@@ -15,7 +15,6 @@
 }
 
 .records-header { display: grid; align-items: center; gap: 16PX; margin-bottom: 24PX; }
-.records-header .beui-field { min-height: 44PX; }
 
 .records-heading {
   margin: 0;
@@ -44,8 +43,8 @@
 
 .records-featured .beui-button--row {
   display: block;
-  padding: 34px;
-  border-radius: max(14PX, 30px);
+  padding: var(--beui-space-4);
+  border-radius: var(--beui-card-radius);
   background: var(--records-ink);
   color: var(--records-on-ink);
 }
@@ -224,8 +223,8 @@
   box-sizing: border-box;
   max-width: 630PX;
   gap: 24px;
-  padding: 34px;
-  border-radius: max(14PX, 30px);
+  padding: var(--beui-space-4);
+  border-radius: var(--beui-card-radius);
   background: var(--records-paper);
 }
 
@@ -272,8 +271,8 @@
 
 .records-full-note {
   display: block;
-  padding: 25px 29px;
-  border-radius: max(12PX, 25px);
+  padding: var(--beui-space-4);
+  border-radius: var(--beui-card-radius);
   background: var(--records-paper);
   font-size: max(17PX, 38px);
   line-height: 1.65;
@@ -281,11 +280,6 @@
 
 .records-sheet-actions {
   margin-block-start: 12px;
-}
-
-.records-sheet-actions .beui-button,
-.records-save .beui-button {
-  min-height: 44PX;
 }
 
 .records-editor {
@@ -351,7 +345,7 @@
 
   .records-featured .beui-button--row,
   .records-empty {
-    padding: 50px;
+    padding: var(--beui-space-6);
   }
 
   .records-empty {

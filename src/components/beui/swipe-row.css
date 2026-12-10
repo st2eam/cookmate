@@ -15,7 +15,8 @@
 }
 
 .beui-swipe__front--drag { transition: none; }
-.beui-swipe__front > :first-child { flex: 1; min-width: 0; }
+.beui-swipe__content { display: flex; flex: 1; min-width: 0; }
+.beui-swipe__content > .beui-button { flex: 1; min-width: 0; }
 
 .beui-swipe__back {
   position: absolute;
@@ -44,10 +45,10 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  column-gap: 8PX;
-  padding-inline: 12PX;
+  column-gap: var(--beui-space-2);
+  padding-inline: var(--beui-space-3);
   border: 1PX solid var(--beui-border);
-  border-radius: var(--beui-radius);
+  border-radius: var(--beui-card-radius);
   color: var(--beui-foreground);
   background: var(--beui-linen);
 }

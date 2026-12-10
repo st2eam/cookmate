@@ -77,7 +77,7 @@ export default function ProfileCard({ journal }: { journal: Journal }) {
         <View className="profile-identity">
           {avatar ? <Image className="profile-avatar" src={avatar} mode="aspectFill" ariaLabel="我的头像" /> :
             <View className="profile-avatar profile-initial" ariaHidden>{profile?.title?.slice(0, 1) ?? '我'}</View>}
-          <View><Text className="journal-heading" ariaRole="heading">{profile?.title ?? snapshot?.names?.[snapshot.actor] ?? '我的资料'}</Text>
+          <View className="profile-identity__copy"><Text className="journal-heading" ariaRole="heading">{profile?.title ?? snapshot?.names?.[snapshot.actor] ?? '我的资料'}</Text>
             <Text className="journal-meta">{profile?.on ? `生日 ${profile.on} · ` : ''}{points} 积分</Text></View>
         </View>
         <ButtonBase variant="solid" onClick={() => start('profile')}>编辑资料</ButtonBase>

@@ -342,7 +342,7 @@ export default function ShoppingList({ open, inline, ...content }: ShoppingListP
           </ButtonBase>
         </View>
       ) : null}
-      <BottomSheet title="食材清单" open={open} onOpenChange={onOpenChange}>
+      <BottomSheet title="食材清单" open={open} onOpenChange={onOpenChange} dragToDismiss>
         <ShoppingContent {...content} checked={checked} onToggle={toggleIngredient} />
       </BottomSheet>
     </>

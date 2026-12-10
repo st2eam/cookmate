@@ -26,9 +26,9 @@
 
 .catalog {
   --catalog-paper: var(--beui-paper);
-  --catalog-gutter: 20PX;
+  --catalog-gutter: var(--beui-space-4);
   --catalog-photo-size: 56PX;
-  --catalog-card-gap: 8PX;
+  --catalog-card-gap: var(--beui-space-2);
   --catalog-columns: 1;
   display: flex;
   flex-direction: column;
@@ -51,15 +51,6 @@
   font: 650 24PX/1.25 system-ui, sans-serif;
   letter-spacing: -.025em;
   line-height: 1.2;
-}
-
-.catalog-header .beui-field,
-.catalog-header .beui-field__input {
-  min-height: 44PX;
-}
-
-.catalog-header .beui-field__input {
-  font-size: 16PX;
 }
 
 .catalog-menu {
@@ -116,8 +107,7 @@
 
 .catalog-results-head--recommendations .beui-button {
   flex: none;
-  min-height: 44PX;
-  padding-inline: 10PX;
+  padding-inline: var(--beui-space-2);
   color: var(--beui-accent);
   font-size: 14PX;
 }
@@ -193,7 +183,7 @@
   padding-top: 0;
 }
 
-.catalog-virtual-row--fade { animation: catalog-fade var(--beui-swap-time) linear both; }
+.catalog-virtual-row--fade { animation: catalog-fade var(--beui-swap-time) var(--beui-enter) both; }
 
 @keyframes catalog-fade {
   from { opacity: .45; }
@@ -215,7 +205,7 @@
   display: flex;
   min-width: 0;
   border: 1PX solid var(--beui-border);
-  border-radius: 12PX;
+  border-radius: var(--beui-card-radius);
   background: var(--catalog-paper);
 }
 
@@ -230,10 +220,10 @@
   justify-content: flex-start;
   width: auto;
   min-width: 0;
-  gap: 10PX;
+  gap: var(--beui-space-2);
   padding: 8PX 0 8PX 8PX;
   border: 0;
-  border-radius: 12PX 0 0 12PX;
+  border-radius: var(--beui-card-radius) 0 0 var(--beui-card-radius);
 }
 
 .catalog-card-media {
@@ -335,7 +325,7 @@
 @media (min-width: 560PX) {
   .catalog {
     --catalog-gutter: 20PX;
-    --catalog-card-gap: 12PX;
+    --catalog-card-gap: var(--beui-space-3);
   }
 
   .catalog-categories {

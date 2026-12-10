@@ -22,7 +22,7 @@
 }
 .journal-app .studio-frame .beui-tabs { display: block; border-color: var(--journal-line); }
 .journal-app .studio-frame .beui-tabs__list { gap: 24px; }
-.journal-app .studio-frame .beui-button--tab { min-width: 44PX; min-height: 44PX; padding-inline: 4PX; }
+.journal-app .studio-frame .beui-button--tab { --beui-tab-inset: var(--beui-space-1); }
 .journal-app .studio-frame .beui-button--tab::before { inset-inline: 4PX; height: 2PX; }
 .journal-app .studio-body { padding-top: 24px; }
 
@@ -53,7 +53,7 @@
   overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
-.journal-relation .beui-button { min-height: 44PX; font-size: 15PX; }
+.journal-relation .beui-button { font-size: 15PX; }
 .journal-relation .beui-button--solid { margin-top: 12px; }
 .journal-relation .beui-button--link { color: inherit; }
 .journal-relation--forest .beui-button--solid { color: var(--journal-ink); background: #fffaf0; }
@@ -70,7 +70,7 @@
 .journal-relation-modes { margin-top: 18px; }
 .journal-modules { display: grid; align-items: start; gap: 38px; margin-top: 46px; }
 .journal-panel, .journal-diary-card, .journal-empty {
-  display: grid; gap: 16px; padding: 24px; min-width: 0; border: 1PX solid var(--journal-line, #d7ddd3); border-radius: 12PX;
+  display: grid; gap: var(--beui-space-2); padding: var(--beui-space-4); min-width: 0; border: 1PX solid var(--journal-line, #d7ddd3); border-radius: var(--beui-card-radius);
   background: #fffdfa;
 }
 .journal-modules .journal-panel {
@@ -105,7 +105,6 @@
 }
 .journal-modules .journal-feed > .beui-button { padding-inline: 0; }
 .journal-modules .journal-feed > .beui-button > .journal-meta { flex-shrink: 0; }
-.journal-modules .journal-section-head .beui-button { min-width: 44PX; }
 .journal-modules .journal-idea {
   padding: 16px 28px;
   border: 0;
@@ -122,7 +121,7 @@
 .journal-stack { gap: 22px; }
 .journal-section-head, .journal-month-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
 .journal-month-controls { margin-top: 14px; font-variant-numeric: tabular-nums; }
-.journal-month-controls .beui-button { min-width: 44PX; min-height: 44PX; padding-inline: 0; font-size: 14PX; }
+.journal-month-controls .beui-button { padding-inline: 0; font-size: 14PX; }
 .journal-month { font-size: 15PX; font-weight: 650; color: var(--journal-ink); }
 .journal-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .journal-calendar {
@@ -144,7 +143,6 @@
   font-size: 14PX;
 }
 .journal-calendar .journal-meta { font-size: 13PX; }
-.journal-choices .beui-button, .journal-section-head .beui-button, .journal-field .beui-button { min-height: 44PX; }
 .journal-diary-card > .beui-button, .journal-place .beui-button, .journal-countdown .beui-button { padding-inline: 0; }
 .journal-diary-copy { display: grid; gap: 9px; min-width: 0; text-align: start; }
 .journal-preview-text { max-height: 3em; overflow: hidden; }
@@ -195,7 +193,6 @@
 .journal-diary-month > .journal-heading { margin-block: 8PX 2PX; }
 .journal-removed__row { display: flex; align-items: center; justify-content: space-between; gap: 8PX; }
 .journal-diary-card .beui-swipe { border-bottom: 0; }
-.journal-diary-card .beui-swipe__front > .beui-button--row { min-width: 0; }
 .journal-countdown--next { background: var(--beui-linen); border-radius: var(--beui-radius); padding-inline: 8PX; }
 .journal-countdown--next .journal-count { font-size: 20PX; font-variant-numeric: tabular-nums; }
 .journal-records-link { margin-top: 32px; }

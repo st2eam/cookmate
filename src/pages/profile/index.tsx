@@ -1,5 +1,5 @@
-import HomePage from '../home/index';
+import HomeView from '../home/HomeView';
 
 export default function ProfilePage() {
-  return <HomePage surface="profile" />;
+  return <HomeView surface="profile" />;
 }

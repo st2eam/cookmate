@@ -26,7 +26,7 @@ export default function Input({ value, placeholder, onChange, onCommit }: InputP
   }
 
   return (
-    <View className={`beui-field${focused ? ' beui-field--focused' : ''}`}>
+    <View className={`beui-field${focused ? ' beui-field--focused' : ''}${process.env.TARO_ENV === 'weapp' ? ' beui-field--touch' : ''}`}>
       <Icon name="search" size={16} />
       {process.env.TARO_ENV === 'h5' ? (
         <input ref={field} className="beui-field__input beui-field__native" type="text" role="searchbox"

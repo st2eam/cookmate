@@ -71,7 +71,6 @@
 
 .shopping-bar .beui-button {
   flex: 1 1 auto;
-  min-height: 44PX;
   padding-inline: 22px;
   font-size: 29px;
   white-space: nowrap;
@@ -99,7 +98,6 @@
 }
 
 .shopping-toolbar .beui-button {
-  min-height: 44PX;
   margin-left: auto;
   padding: 0 3PX 0 8PX;
   gap: 8PX;
@@ -130,8 +128,6 @@
 }
 
 .shopping-dish .beui-button {
-  min-height: 44PX;
-  min-width: 44PX;
   padding: 0 4PX;
   font-size: 14PX;
 }
@@ -149,7 +145,6 @@
 }
 
 .shopping-unlisted .beui-button {
-  min-height: 44PX;
   margin-right: 12PX;
   font-size: 14PX;
 }
@@ -193,7 +188,6 @@
   justify-content: flex-start;
   gap: 10PX;
   min-width: 0;
-  min-height: 44PX;
   padding: 6PX 2PX 6PX 0;
 }
 
@@ -253,7 +247,6 @@
 }
 
 .shopping-archive .beui-button {
-  min-height: 44PX;
   padding-inline: 2PX;
   font-size: 13PX;
 }

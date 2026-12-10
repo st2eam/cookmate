@@ -1,7 +1,7 @@
 .home-entries {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14PX;
+  gap: var(--beui-space-3);
   padding-block: 14PX 28PX;
 }
 
@@ -16,7 +16,7 @@
   overflow: hidden;
   padding: 0;
   border: 1PX solid var(--beui-border);
-  border-radius: 12PX;
+  border-radius: var(--beui-card-radius);
   background: var(--beui-paper);
 }
 
@@ -92,7 +92,7 @@
 }
 
 @media (min-width: 768PX) {
-  .home-entries { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20PX; }
+  .home-entries { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--beui-space-4); }
   .home-entry__caption { min-height: 55PX; padding-inline: 16PX; }
 }
 
@@ -142,7 +142,6 @@
 
 .home-toolbar { flex-wrap: wrap; }
 .home-toolbar > .beui-button,
-.home-content .together-actions > .beui-button { min-height: 44PX; }
 .home-row > .beui-button { flex-shrink: 0; }
 
 .home-row,
@@ -243,8 +242,7 @@
 
 .profile-lead .profile-avatar { width: 56PX; height: 56PX; flex: none; }
 .profile-lead .profile-initial { background: var(--beui-hover); color: var(--beui-accent); }
-.profile-lead .beui-button { min-height: 44PX; }
-.profile-identity > :last-child { min-width: 0; }
+.profile-identity__copy { min-width: 0; }
 .profile-backup .journal-field { max-width: 100%; }
 
 .profile-preference { min-width: 0; padding-block: 4PX; }

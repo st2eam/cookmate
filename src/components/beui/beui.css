@@ -14,17 +14,24 @@
   --beui-hover: #e8efe5;
   --beui-error: #922f28;
   --beui-error-surface: #f8eae5;
-  --beui-ease: cubic-bezier(.2, 0, 0, 1);
+  --beui-ease: cubic-bezier(.16, 1, .3, 1);
   --beui-enter: cubic-bezier(.16, 1, .3, 1);
-  --beui-sheet-time: 240ms;
   --beui-motion-fast: 120ms;
+  --beui-field-time: 200ms;
   --beui-swap-time: 140ms;
   --beui-step-time: 160ms;
   --beui-bar-time: 180ms;
   --beui-swipe-time: 180ms;
   --beui-scroll-thumb: #858e7b;
   --beui-heading-face: "Songti SC", "Noto Serif CJK SC", STSong, SimSun, Georgia, serif;
-  --beui-radius: 10PX;
+  --beui-radius: 12PX;
+  --beui-card-radius: 16PX;
+  --beui-control-size: 44PX;
+  --beui-space-1: 4PX;
+  --beui-space-2: 8PX;
+  --beui-space-3: 12PX;
+  --beui-space-4: 16PX;
+  --beui-space-6: 24PX;
   box-sizing: border-box;
   min-height: 100vh;
   color: var(--beui-foreground);
@@ -55,18 +62,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44PX;
-  min-width: 44PX;
+  min-height: var(--beui-control-size);
+  min-width: var(--beui-control-size);
   margin: 0;
-  padding: 0 28px;
-  border: 1px solid transparent;
-  border-radius: var(--beui-radius);
+  padding: 0 var(--beui-space-4);
+  border: 1PX solid transparent;
+  border-radius: 9999PX;
   color: inherit;
   background: transparent;
   font: inherit;
   line-height: 1.45;
   text-align: start;
-  transition: background-color var(--beui-motion-fast) var(--beui-ease), color var(--beui-motion-fast) var(--beui-ease);
+  transition: background-color var(--beui-motion-fast) var(--beui-ease),
+    color var(--beui-motion-fast) var(--beui-ease), transform var(--beui-motion-fast) var(--beui-ease);
 }
 
 .beui-button::after {
@@ -93,14 +101,13 @@
   display: flex;
   width: 100%;
   justify-content: space-between;
-  gap: 24px;
-  padding: 24px 12px;
+  gap: var(--beui-space-3);
+  padding: var(--beui-space-3) var(--beui-space-2);
   border-radius: 0;
 }
 
 .beui-button--link {
-  min-width: 0;
-  min-height: 44PX;
+  min-width: var(--beui-control-size);
   padding: 0;
   border-radius: 0;
   color: var(--beui-accent);
@@ -110,7 +117,7 @@
 }
 
 .beui-button--tab {
-  padding: 0 20px;
+  padding: 0 var(--beui-tab-inset, var(--beui-space-3));
   border-radius: 0;
   color: var(--beui-muted);
   white-space: nowrap;
@@ -118,11 +125,11 @@
 
 .beui-button--tab::before {
   position: absolute;
-  right: 20px;
+  right: var(--beui-tab-inset, var(--beui-space-3));
   bottom: 0;
-  left: 20px;
-  height: 4px;
-  border-radius: 4px;
+  left: var(--beui-tab-inset, var(--beui-space-3));
+  height: 2PX;
+  border-radius: 2PX;
   background: transparent;
   content: '';
   transition: background-color var(--beui-motion-fast) var(--beui-ease);
@@ -137,6 +144,24 @@
   background: var(--beui-accent);
 }
 
+.beui-tabs__list--moving .beui-button--selected::before {
+  background: transparent;
+}
+
+.beui-tabs__indicator {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 1PX;
+  height: 1PX;
+  border-radius: 2PX;
+  background: var(--beui-accent);
+  visibility: hidden;
+  transform-origin: top left;
+  pointer-events: none;
+}
+
 .beui-button--pressed,
 .beui-button:active:not([aria-disabled="true"]) {
   background: var(--beui-hover);
@@ -145,6 +170,11 @@
 .beui-button--solid.beui-button--pressed,
 .beui-button--solid:active:not([aria-disabled="true"]) {
   background: var(--beui-accent-pressed);
+}
+
+.beui-button--scale:active:not([aria-disabled="true"]),
+.beui-button--scale.beui-button--pressed {
+  transform: scale(.97);
 }
 
 .beui-button:focus-visible {
@@ -170,31 +200,37 @@
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 20px;
-  min-height: 96px;
-  padding-left: 28px;
+  gap: var(--beui-space-2);
+  min-height: var(--beui-control-size);
+  padding-left: var(--beui-space-3);
   border: 1PX solid var(--beui-control-border);
-  border-radius: var(--beui-radius);
+  border-radius: 9999PX;
   background: var(--beui-paper);
-  transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
+  transition: border-color var(--beui-field-time) var(--beui-ease), box-shadow var(--beui-field-time) var(--beui-ease);
 }
 
 .beui-field--focused {
   border-color: var(--beui-ring);
-  outline: 1PX solid var(--beui-ring);
+  box-shadow: 0 0 0 1PX var(--beui-ring);
 }
 
 .beui-field__input {
   flex: 1 1 auto;
   width: 0;
-  min-height: 84px;
-  margin-right: 14px;
+  min-height: calc(var(--beui-control-size) - 2PX);
+  margin-right: var(--beui-space-2);
   padding: 0;
   border: 0;
   outline: 0;
   color: var(--beui-foreground);
   background: transparent;
-  font-size: 32px;
+  font-size: 16PX;
+}
+
+.beui-field > .beui-button {
+  min-height: var(--beui-control-size);
+  padding-inline: var(--beui-space-3);
+  font-size: 14PX;
 }
 
 taro-input-core.beui-field__input {
@@ -257,9 +293,10 @@ taro-input-core.beui-field__input input {
 }
 
 .beui-tabs__list {
+  position: relative;
   display: inline-flex;
   min-width: 100%;
-  gap: 6px;
+  gap: var(--beui-space-1);
 }
 
 .beui-tabs--vertical {
@@ -287,14 +324,14 @@ taro-input-core.beui-field__input input {
   right: auto;
   bottom: 28%;
   left: 0;
-  width: 6px;
+  width: 2PX;
   height: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cookmate-surface {
-    --beui-sheet-time: 0ms;
     --beui-motion-fast: 0ms;
+    --beui-field-time: 0ms;
     --beui-swap-time: 0ms;
     --beui-step-time: 0ms;
     --beui-bar-time: 0ms;
@@ -303,16 +340,23 @@ taro-input-core.beui-field__input input {
   .beui-button, .beui-button--tab::before, .beui-field {
     transition: none;
   }
+  .cookmate-surface .beui-button:active { transform: none; }
 }
 
 .cookmate-surface.cookmate-reduce-motion {
-  --beui-sheet-time: 0ms;
   --beui-motion-fast: 0ms;
+  --beui-field-time: 0ms;
   --beui-swap-time: 0ms;
   --beui-step-time: 0ms;
   --beui-bar-time: 0ms;
   --beui-swipe-time: 0ms;
 }
+
+.cookmate-reduce-motion .beui-button:active,
+.cookmate-reduce-motion .beui-button--scale.beui-button--pressed { transform: none; }
+
+.beui-button--touch,
+.beui-field--touch { --beui-control-size: 48PX; }
 
 @media (hover: hover) and (pointer: fine) {
   .beui-button:not([disabled]):not([aria-disabled='true']):hover { background: var(--beui-hover); }
@@ -320,7 +364,7 @@ taro-input-core.beui-field__input input {
 }
 
 @media (pointer: coarse) {
-  .cookmate-surface .beui-button { min-height: 48PX; min-width: 48PX; }
+  .cookmate-surface { --beui-control-size: 48PX; }
 }
 
 @media (hover: hover) and (pointer: fine) {

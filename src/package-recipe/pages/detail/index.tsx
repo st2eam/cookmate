@@ -286,7 +286,7 @@ function CookingCards({ entry, data: { cover, steps, ingredientSections } }: { e
           {onCover ? '开始做' : isLast ? '回到菜谱' : '下一步'}
         </ButtonBase>
       </View>
-      <BottomSheet open={panel !== null} title={panel === 'ingredients' ? '配料' : '菜谱资料'}
+      <BottomSheet open={panel !== null} title={panel === 'ingredients' ? '配料' : '菜谱资料'} dragToDismiss
         onOpenChange={(open) => { if (!open) setPanel(null); }}>
         <View className="cooking-sheet-body">
           {panel === 'ingredients' ? <CookingIngredients sections={ingredients} inSheet /> : (
